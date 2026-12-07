@@ -87,7 +87,7 @@ export function PictogramSection() {
   const pct = (active.numerator / active.denominator) * 100
 
   return (
-    <section aria-labelledby="pictogram-title" className="shell section-y-tight">
+    <section id="spss" aria-labelledby="pictogram-title" className="shell section-y-tight">
       <SectionHeader
         id="pictogram-title"
         index="02"

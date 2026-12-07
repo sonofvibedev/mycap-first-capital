@@ -56,7 +56,7 @@ export function AbcParetoSection() {
   }
 
   return (
-    <section aria-labelledby="pareto-title" className="shell section-y">
+    <section id="abc" aria-labelledby="pareto-title" className="shell section-y">
       <SectionHeader
         id="pareto-title"
         index="04"
@@ -143,8 +143,8 @@ export function AbcParetoSection() {
             <defs>
               {/* Штриховка для группы B, чтобы различать не только цветом */}
               <pattern id="pareto-hatch-b" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                <rect width="6" height="6" fill="#0F1C3F" fillOpacity="0.16" />
-                <line x1="0" y1="0" x2="0" y2="6" stroke="#0F1C3F" strokeWidth="2" strokeOpacity="0.45" />
+                <rect width="6" height="6" fill="#182235" fillOpacity="0.16" />
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#182235" strokeWidth="2" strokeOpacity="0.45" />
               </pattern>
             </defs>
 
@@ -159,7 +159,7 @@ export function AbcParetoSection() {
                     x2={W - padR}
                     y1={y}
                     y2={y}
-                    stroke={is80 ? '#D94126' : '#0F1C3F'}
+                    stroke={is80 ? '#B54D3C' : '#182235'}
                     strokeOpacity={is80 ? 0.75 : 0.1}
                     strokeWidth={is80 ? 1.5 : 1}
                     strokeDasharray={is80 ? '6 5' : undefined}
@@ -169,7 +169,7 @@ export function AbcParetoSection() {
                     y={y + 4}
                     fontSize="11"
                     fontWeight={is80 ? 700 : 500}
-                    fill={is80 ? '#B3321B' : '#5A647B'}
+                    fill={is80 ? '#963A2C' : '#4B586E'}
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {pct}%
@@ -185,7 +185,7 @@ export function AbcParetoSection() {
               textAnchor="end"
               fontSize="11"
               fontWeight={700}
-              fill="#B3321B"
+              fill="#963A2C"
             >
               Порог Парето 80% · отсечка группы A (84,5% на A5)
             </text>
@@ -213,9 +213,9 @@ export function AbcParetoSection() {
               const h = padT + plotH - y
               const active = isHighlighted(item)
               const fill =
-                item.group === 'A' ? '#1E40AF' : item.group === 'B' ? 'url(#pareto-hatch-b)' : '#EFEBDF'
+                item.group === 'A' ? '#2B4C7E' : item.group === 'B' ? 'url(#pareto-hatch-b)' : '#ECE9E0'
               const stroke =
-                item.group === 'A' ? '#1E40AF' : item.group === 'B' ? '#0F1C3F' : '#5A647B'
+                item.group === 'A' ? '#2B4C7E' : item.group === 'B' ? '#182235' : '#4B586E'
 
               return (
                 <g
@@ -243,7 +243,7 @@ export function AbcParetoSection() {
                     textAnchor="middle"
                     fontSize="12"
                     fontWeight={700}
-                    fill="#0F1C3F"
+                    fill="#182235"
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {item.mentions}
@@ -256,7 +256,7 @@ export function AbcParetoSection() {
                     textAnchor="middle"
                     fontSize="11"
                     fontWeight={700}
-                    fill={item.group === 'A' ? '#1E40AF' : '#0F1C3F'}
+                    fill={item.group === 'A' ? '#2B4C7E' : '#182235'}
                   >
                     {item.code}
                   </text>
@@ -287,7 +287,7 @@ export function AbcParetoSection() {
             {/* Накопленная кривая % */}
             <polyline
               fill="none"
-              stroke="#0F1C3F"
+              stroke="#182235"
               strokeWidth={2.5}
               strokeLinejoin="round"
               strokeLinecap="round"
@@ -308,8 +308,8 @@ export function AbcParetoSection() {
                     cx={cx}
                     cy={cy}
                     r={hoveredCode === item.code ? 6.5 : 4.5}
-                    fill={item.code === 'A5' ? '#D94126' : '#FFD86B'}
-                    stroke="#0F1C3F"
+                    fill={item.code === 'A5' ? '#B54D3C' : '#E4C57A'}
+                    stroke="#182235"
                     strokeWidth={1.75}
                   />
                   <rect
@@ -320,7 +320,7 @@ export function AbcParetoSection() {
                     rx={4}
                     fill="#FFFFFF"
                     fillOpacity={0.94}
-                    stroke="#0F1C3F"
+                    stroke="#182235"
                     strokeOpacity={0.12}
                   />
                   <text
@@ -329,7 +329,7 @@ export function AbcParetoSection() {
                     textAnchor="middle"
                     fontSize="10.5"
                     fontWeight={700}
-                    fill="#0F1C3F"
+                    fill="#182235"
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {labelText}

@@ -12,7 +12,7 @@ import { SourceTag } from '@/components/ui/SourceTag'
  */
 export function QualityKpisSection() {
   return (
-    <section aria-labelledby="kpi-title" className="bg-ink py-20 text-white md:py-28">
+    <section id="kpi" aria-labelledby="kpi-title" className="bg-ink py-20 text-white md:py-28">
       <div className="shell">
         <SectionHeader
           id="kpi-title"

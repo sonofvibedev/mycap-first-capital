@@ -160,7 +160,7 @@ export function PilotModelExplorer() {
   if (!yTicks.includes(0)) yTicks.push(0)
 
   // Подписи прямо у правых концов кривых (с небольшим разведением по вертикали при пересечении)
-  const scenarioColors = ['#D94126', '#1E40AF', '#0F8A5F'] as const
+  const scenarioColors = ['#B54D3C', '#2B4C7E', '#2E6F5E'] as const
   const monthProgress = ((selectedMonth - 1) / (FORECAST_MONTHS - 1)) * 100
 
   // Ключевые маркеры Базового сценария (19-й и 54-й мес.)
@@ -169,7 +169,7 @@ export function PilotModelExplorer() {
   const baseM54 = baseRows[53] // 54-й месяц
 
   return (
-    <section aria-labelledby="economics-title" className="shell section-y-tight pt-10 md:pt-14">
+    <section id="model" aria-labelledby="economics-title" className="shell section-y-tight pt-10 md:pt-14">
       <SectionHeader
         id="economics-title"
         as="h1"
@@ -331,7 +331,7 @@ export function PilotModelExplorer() {
                     x2={W - padR}
                     y1={y}
                     y2={y}
-                    stroke="#0F1C3F"
+                    stroke="#182235"
                     strokeOpacity={isZero ? 0.65 : 0.08}
                     strokeWidth={isZero ? 1.75 : 1}
                     strokeDasharray={isZero ? undefined : '4 4'}
@@ -362,7 +362,7 @@ export function PilotModelExplorer() {
                     x2={x}
                     y1={padT}
                     y2={padT + plotH}
-                    stroke="#0F1C3F"
+                    stroke="#182235"
                     strokeOpacity={isBaseMilestone ? 0.16 : 0.06}
                     strokeDasharray={isBaseMilestone ? '3 3' : undefined}
                   />
@@ -372,7 +372,7 @@ export function PilotModelExplorer() {
                     textAnchor="middle"
                     fontSize="11"
                     fontWeight={isBaseMilestone ? 700 : 500}
-                    fill={isBaseMilestone ? '#1E40AF' : '#5A647B'}
+                    fill={isBaseMilestone ? '#2B4C7E' : '#4B586E'}
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {m}м
@@ -422,7 +422,7 @@ export function PilotModelExplorer() {
                 <path
                   d={buildPath(activeModel.rows)}
                   fill="none"
-                  stroke="#0F1C3F"
+                  stroke="#182235"
                   strokeWidth={3.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -432,7 +432,7 @@ export function PilotModelExplorer() {
                   y={Math.max(padT + 14, Math.min(padT + plotH - 8, yOfCash(activeModel.finalCash) - 10))}
                   fontSize="11.5"
                   fontWeight={700}
-                  fill="#0F1C3F"
+                  fill="#182235"
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
                   Ваш расчёт ({formatCompactByn(activeModel.finalCash)})
@@ -447,8 +447,8 @@ export function PilotModelExplorer() {
                   cx={xOfMonth(19)}
                   cy={yOfCash(baseM19.cash)}
                   r={5}
-                  fill="#FFD86B"
-                  stroke="#1E40AF"
+                  fill="#E4C57A"
+                  stroke="#2B4C7E"
                   strokeWidth={2}
                 />
                 <text
@@ -457,7 +457,7 @@ export function PilotModelExplorer() {
                   textAnchor="middle"
                   fontSize="10.5"
                   fontWeight={700}
-                  fill="#1E40AF"
+                  fill="#2B4C7E"
                 >
                   19м: мес. плюс (База)
                 </text>
@@ -470,7 +470,7 @@ export function PilotModelExplorer() {
                   cx={xOfMonth(54)}
                   cy={yOfCash(baseM54.cash)}
                   r={5.5}
-                  fill="#0F8A5F"
+                  fill="#2E6F5E"
                   stroke="#FFFFFF"
                   strokeWidth={2}
                 />
@@ -480,7 +480,7 @@ export function PilotModelExplorer() {
                   textAnchor="end"
                   fontSize="10.5"
                   fontWeight={700}
-                  fill="#0B6E4B"
+                  fill="#235749"
                 >
                   54м: окупаемость (База)
                 </text>
@@ -493,14 +493,14 @@ export function PilotModelExplorer() {
               x2={xOfMonth(selectedMonth)}
               y1={padT}
               y2={padT + plotH}
-              stroke="#0F1C3F"
+              stroke="#182235"
               strokeWidth={1.75}
             />
             <circle
               cx={xOfMonth(selectedMonth)}
               cy={yOfCash(monthRow.cash)}
               r={6.5}
-              fill={monthRow.cash >= 0 ? '#0F8A5F' : '#D94126'}
+              fill={monthRow.cash >= 0 ? '#2E6F5E' : '#B54D3C'}
               stroke="#FFFFFF"
               strokeWidth={2}
             />

@@ -62,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru" suppressHydrationWarning>
       <head>
+        <link rel="icon" href={assetPath('/icon.svg')} type="image/svg+xml" />
         <link
           rel="preload"
           href={assetPath(FONTS.manropeCyrillic)}

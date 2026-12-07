@@ -17,7 +17,7 @@ import { formatMoney, formatNumber } from '@/components/ui/format'
  */
 export function PilotFunnelAndBudget() {
   return (
-    <section aria-labelledby="pilot-budget-title" className="shell section-y">
+    <section id="budget" aria-labelledby="pilot-budget-title" className="shell section-y">
       <SectionHeader
         id="pilot-budget-title"
         index="02"

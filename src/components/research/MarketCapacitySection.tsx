@@ -23,7 +23,7 @@ export function MarketCapacitySection() {
   const pilotActivationsShare = (MARKET_CAPACITY.pilotTargetActivations / scenario.capacity) * 100
 
   return (
-    <section aria-labelledby="capacity-title" className="shell section-y">
+    <section id="capacity" aria-labelledby="capacity-title" className="shell section-y">
       <SectionHeader
         id="capacity-title"
         index="03"

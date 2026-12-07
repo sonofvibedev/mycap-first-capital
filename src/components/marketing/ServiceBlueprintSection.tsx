@@ -38,7 +38,7 @@ export function ServiceBlueprintSection() {
   const current = SERVICE_BLUEPRINT.find((s) => s.step === selectedStep) ?? SERVICE_BLUEPRINT[0]
 
   return (
-    <section aria-labelledby="blueprint-title" className="shell section-y">
+    <section id="blueprint" aria-labelledby="blueprint-title" className="shell section-y">
       <SectionHeader
         id="blueprint-title"
         index="02"

@@ -27,7 +27,7 @@ export function ChannelsAndAdPostSection() {
   const maxMentions = CHANNELS_Q27[0]?.mentions ?? 26
 
   return (
-    <section aria-labelledby="channels-title" className="shell section-y-tight">
+    <section id="channels" aria-labelledby="channels-title" className="shell section-y-tight">
       <SectionHeader
         id="channels-title"
         index="03"

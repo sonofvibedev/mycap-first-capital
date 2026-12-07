@@ -9,13 +9,14 @@ import { cn } from './cn'
 import { NAV_ITEMS, PRESENTATION_HREF, isActivePath, isPresentationPath } from './nav'
 
 /**
- * Плавающая шапка-«остров». На /presentation не рендерится (полноэкранный показ).
- * Десктоп (xl+): все 7 разделов + кнопка «Режим презентации».
+ * Плавающая шапка-«остров». Отображается на всех страницах сайта, включая /presentation и /app.
+ * Десктоп (xl+): все 8 разделов + кнопка «Презентация».
  * Ниже xl: гамбургер → полноэкранное меню с каскадным появлением ссылок.
  */
 export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const onPresentation = isPresentationPath(pathname)
 
   // Закрываем меню при смене маршрута
   useEffect(() => {
@@ -38,8 +39,6 @@ export function SiteHeader() {
     }
   }, [open])
 
-  if (isPresentationPath(pathname)) return null
-
   return (
     <header className="sticky top-0 z-30 px-3 pt-3 sm:px-4">
       <a
@@ -51,16 +50,16 @@ export function SiteHeader() {
 
       <div
         className={cn(
-          'relative z-20 mx-auto flex h-16 max-w-[80rem] items-center justify-between gap-4 rounded-full pl-4 pr-2 sm:pl-5',
-          'bg-surface/85 ring-1 ring-line backdrop-blur-xl shadow-soft',
+          'relative z-20 mx-auto flex h-16 max-w-[80rem] items-center justify-between gap-3 rounded-full pl-4 pr-2 sm:pl-5',
+          'bg-surface/90 ring-1 ring-line backdrop-blur-xl shadow-soft',
           open && 'bg-surface ring-transparent shadow-none',
         )}
       >
-        <Link href="/" prefetch={false} aria-label="MyCap — на главную" className="rounded-full">
+        <Link href="/" prefetch={false} aria-label="MyCap — на главную" className="shrink-0 rounded-full">
           <BrandWordmark />
         </Link>
 
-        <nav aria-label="Разделы сайта" className="hidden xl:block">
+        <nav aria-label="Разделы сайта" className="hidden min-w-0 xl:block">
           <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map((item) => {
               const active = isActivePath(pathname, item.href)
@@ -71,7 +70,7 @@ export function SiteHeader() {
                     prefetch={false}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'relative inline-flex h-10 items-center rounded-full px-3.5 text-[0.9375rem] font-medium transition-colors duration-300 ease-out-soft',
+                      'relative inline-flex h-10 items-center whitespace-nowrap rounded-full px-3 text-[0.875rem] font-medium transition-colors duration-300 ease-out-soft',
                       active ? 'bg-paper text-ink' : 'text-ink-2 hover:text-ink',
                     )}
                   >
@@ -86,21 +85,23 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href={PRESENTATION_HREF}
             prefetch={false}
+            aria-current={onPresentation ? 'page' : undefined}
             className={cn(
-              'group hidden h-12 items-center gap-2.5 rounded-full bg-ink py-1.5 pl-5 pr-1.5 text-[0.9375rem] font-semibold text-white sm:inline-flex',
-              'transition-[background-color,transform] duration-300 ease-out-soft hover:bg-accent active:scale-[0.98]',
+              'group hidden h-11 items-center gap-2 rounded-full py-1.5 pl-4 pr-1.5 text-[0.875rem] font-semibold text-white sm:inline-flex',
+              'transition-[background-color,transform] duration-300 ease-out-soft active:scale-[0.98]',
+              onPresentation ? 'bg-accent' : 'bg-ink hover:bg-accent',
             )}
           >
-            Режим презентации
+            Презентация
             <span
               aria-hidden="true"
-              className="flex size-9 items-center justify-center rounded-full bg-reserve text-ink transition-transform duration-500 ease-out-soft group-hover:scale-105"
+              className="flex size-8 items-center justify-center rounded-full bg-reserve text-reserve-ink transition-transform duration-500 ease-out-soft group-hover:scale-105"
             >
-              <Presentation size={17} strokeWidth={1.75} />
+              <Presentation size={16} strokeWidth={1.85} />
             </span>
           </Link>
 
@@ -110,7 +111,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
-            className="relative flex size-12 items-center justify-center rounded-full bg-paper text-ink xl:hidden"
+            className="relative flex size-11 items-center justify-center rounded-full bg-paper text-ink xl:hidden"
           >
             <span
               aria-hidden="true"
@@ -150,13 +151,13 @@ export function SiteHeader() {
                     href={item.href}
                     prefetch={false}
                     aria-current={active ? 'page' : undefined}
-                    className="flex items-baseline gap-4 py-4"
+                    className="flex items-baseline gap-4 py-3.5"
                   >
                     <span className={cn('num w-6 text-sm font-semibold', active ? 'text-accent' : 'text-ink-3')}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="flex flex-col">
-                      <span className={cn('text-[1.875rem] font-bold leading-tight tracking-[-0.03em]', active ? 'text-accent' : 'text-ink')}>
+                    <span className="flex min-w-0 flex-col">
+                      <span className={cn('text-[1.625rem] font-bold leading-tight tracking-[-0.03em] sm:text-[1.875rem]', active ? 'text-accent' : 'text-ink')}>
                         {item.label}
                       </span>
                       <span className="text-sm text-ink-3">{item.hint}</span>
@@ -169,10 +170,11 @@ export function SiteHeader() {
           <Link
             href={PRESENTATION_HREF}
             prefetch={false}
+            aria-current={onPresentation ? 'page' : undefined}
             className="mt-8 flex min-h-14 items-center justify-between rounded-full bg-ink py-2 pl-6 pr-2 text-base font-semibold text-white"
           >
-            Режим презентации
-            <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-reserve text-ink">
+            Презентация
+            <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-reserve text-reserve-ink">
               <Presentation size={18} strokeWidth={1.75} />
             </span>
           </Link>

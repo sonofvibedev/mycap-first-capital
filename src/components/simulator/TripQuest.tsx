@@ -172,11 +172,11 @@ export function TripQuest() {
   const walletSeg = buildWalletSegments(contribution, clampedRefund, step)
 
   return (
-    <div ref={cardTopRef} className="scroll-mt-24 space-y-8">
+    <div ref={cardTopRef} className="space-y-8">
       {/* ---------- Липкий прогресс-бар квеста (под один большой палец на 375px) ---------- */}
       <div className="sticky top-[5.25rem] z-20 rounded-[1.5rem] bg-surface/95 p-3 shadow-soft ring-1 ring-line backdrop-blur-xl sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <nav aria-label="Шаги квеста" className="grid flex-1 grid-cols-4 gap-1.5 sm:gap-2">
+          <nav aria-label="Шаги квеста" className="grid min-w-0 basis-full grid-cols-4 lg:flex-1 gap-1.5 sm:gap-2">
             {STEP_META.map((item) => {
               const isCurrent = step === item.step
               const isPassed = step > item.step
@@ -187,7 +187,7 @@ export function TripQuest() {
                   onClick={() => goToStep(item.step)}
                   aria-current={isCurrent ? 'step' : undefined}
                   className={cn(
-                    'flex min-h-[48px] flex-col items-start justify-center rounded-xl px-2.5 py-1.5 text-left transition-colors duration-300 ease-out-soft sm:flex-row sm:items-center sm:gap-2 sm:px-3.5',
+                    'flex min-h-[48px] min-w-0 flex-col items-center justify-center rounded-xl px-1 py-1.5 text-left transition-colors duration-300 ease-out-soft sm:flex-row sm:gap-2 sm:px-2',
                     isCurrent
                       ? 'bg-ink text-white'
                       : isPassed
@@ -207,7 +207,7 @@ export function TripQuest() {
                   >
                     {isPassed ? <Check size={12} strokeWidth={2.5} aria-hidden="true" /> : item.step}
                   </span>
-                  <span className="mt-0.5 truncate text-[0.75rem] font-semibold leading-tight sm:mt-0 sm:text-[0.8125rem]">
+                  <span className="mt-0.5 text-[0.75rem] font-semibold leading-tight sm:mt-0 sm:text-[0.8125rem]">
                     <span className="sm:hidden">{item.shortMobile}</span>
                     <span className="hidden sm:inline">{item.short}</span>
                   </span>
@@ -253,7 +253,7 @@ export function TripQuest() {
               {/* Крупные тап-пресеты под большой палец */}
               <div className="mt-7">
                 <p className="text-[0.875rem] font-semibold text-ink">Быстрый выбор взноса</p>
-                <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-6" role="group" aria-label="Пресеты взноса">
+                <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6" role="group" aria-label="Пресеты взноса">
                   {CONTRIBUTION_PRESETS.map((preset) => {
                     const active = contribution === preset.value
                     return (
@@ -263,7 +263,7 @@ export function TripQuest() {
                         aria-pressed={active}
                         onClick={() => handleContributionChange(preset.value)}
                         className={cn(
-                          'flex min-h-[56px] flex-col items-center justify-center rounded-2xl px-2 py-2 text-center transition-[background-color,box-shadow,transform] duration-300 ease-out-soft active:scale-[0.97]',
+                          'flex min-h-[56px] min-w-0 flex-col [overflow-wrap:anywhere] items-center justify-center rounded-2xl px-2 py-2 text-center transition-[background-color,box-shadow,transform] duration-300 ease-out-soft active:scale-[0.97]',
                           active
                             ? 'bg-ink text-white shadow-soft'
                             : 'bg-paper text-ink ring-1 ring-line hover:ring-line-strong',
@@ -335,7 +335,7 @@ export function TripQuest() {
             <aside className="flex flex-col justify-between rounded-[1.5rem] bg-paper p-5 sm:p-6 lg:col-span-5">
               <div>
                 <p className="eyebrow text-ink-3">Ваши 100 BYN сейчас</p>
-                <div className="mt-4 grid grid-cols-2 gap-4">
+                <div className="mt-4 grid grid-cols-1 gap-4 min-[375px]:grid-cols-2">
                   <div className="rounded-2xl bg-surface p-4 ring-1 ring-line">
                     <p className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink-3">
                       <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-accent" />
@@ -371,7 +371,7 @@ export function TripQuest() {
                       style={{ width: `${reserveAfterRound1}%` }}
                     />
                   </div>
-                  <div className="num mt-2 flex justify-between text-[0.75rem] text-ink-3">
+                  <div className="num mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 text-[0.75rem] text-ink-3">
                     <span>Обязательные 50</span>
                     <span>Взнос {walletSeg.netTrip}</span>
                     <span>Резерв {walletSeg.initialReserve}</span>
@@ -533,19 +533,19 @@ export function TripQuest() {
                 <p className="eyebrow text-ink-3">Проверка после траты 30 BYN</p>
 
                 <dl className="mt-4 divide-y divide-line text-[0.9375rem]">
-                  <div className="flex items-baseline justify-between py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3">
                     <dt className="text-ink-2">Резерв до траты</dt>
                     <dd className="num font-semibold text-ink">{formatMoney(reserveAfterRound1)}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3">
                     <dt className="text-ink-2">Срочная трата</dt>
                     <dd className="num font-semibold text-deficit-ink">−30&nbsp;BYN</dd>
                   </div>
-                  <div className="flex items-baseline justify-between py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3">
                     <dt className="text-ink-2">Возврат из цели</dt>
                     <dd className="num font-semibold text-accent">+{formatMoney(clampedRefund)}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between py-3.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3.5">
                     <dt className="font-semibold text-ink">Личный остаток до бонуса</dt>
                     <dd
                       className={cn(
@@ -644,7 +644,7 @@ export function TripQuest() {
 
                 <dl
                   className={cn(
-                    'mt-6 grid grid-cols-2 gap-3 border-t pt-4 text-[0.875rem]',
+                    'mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 border-t pt-4 text-[0.875rem]',
                     bonus === 'discount' ? 'border-white/15' : 'border-line',
                   )}
                 >
@@ -722,7 +722,7 @@ export function TripQuest() {
 
                 <dl
                   className={cn(
-                    'mt-6 grid grid-cols-2 gap-3 border-t pt-4 text-[0.875rem]',
+                    'mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 border-t pt-4 text-[0.875rem]',
                     bonus === 'cash' ? 'border-white/15' : 'border-line',
                   )}
                 >
@@ -797,7 +797,7 @@ export function TripQuest() {
             <div className="grid gap-6 lg:grid-cols-12">
               {/* Личный итог */}
               <div className="rounded-[1.5rem] bg-paper p-5 sm:p-6 lg:col-span-5">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="eyebrow text-ink-3">Ваш личный итог</p>
                   <span
                     className={cn(
@@ -816,7 +816,7 @@ export function TripQuest() {
 
                 <p
                   className={cn(
-                    'num mt-4 text-[3rem] font-bold leading-none tracking-[-0.04em]',
+                    'num mt-4 text-[2rem] sm:text-[3rem] font-bold leading-none tracking-[-0.04em]',
                     playerBalance < 0 ? 'text-deficit' : 'text-ink',
                   )}
                 >
@@ -827,23 +827,23 @@ export function TripQuest() {
                 </p>
 
                 <dl className="mt-5 divide-y divide-line text-[0.875rem]">
-                  <div className="flex justify-between py-2.5">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2.5">
                     <dt className="text-ink-2">Свободный пул (100 − 50)</dt>
                     <dd className="num font-semibold text-ink">50&nbsp;BYN</dd>
                   </div>
-                  <div className="flex justify-between py-2.5">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2.5">
                     <dt className="text-ink-2">Взнос на поездку</dt>
                     <dd className="num font-semibold text-ink">−{formatMoney(contribution)}</dd>
                   </div>
-                  <div className="flex justify-between py-2.5">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2.5">
                     <dt className="text-ink-2">Срочная трата (раунд 2)</dt>
                     <dd className="num font-semibold text-deficit-ink">−30&nbsp;BYN</dd>
                   </div>
-                  <div className="flex justify-between py-2.5">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2.5">
                     <dt className="text-ink-2">Возврат из взноса</dt>
                     <dd className="num font-semibold text-accent">+{formatMoney(clampedRefund)}</dd>
                   </div>
-                  <div className="flex justify-between py-2.5">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-2.5">
                     <dt className="text-ink-2">Приветственный бонус</dt>
                     <dd className="num font-semibold text-growth-ink">
                       {bonus === 'cash' ? '+16\u00A0BYN на счёт' : 'Скидка 20\u00A0BYN на билет'}
@@ -860,22 +860,22 @@ export function TripQuest() {
                     <SourceTag status="Учебный пример" source="раздельные личные счета" />
                   </div>
 
-                  <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-5">
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5 [&>div]:min-w-0">
                     <div>
                       <p className="text-[0.8125rem] text-ink-3">Собрано</p>
-                      <p className="num mt-1 text-[1.75rem] font-bold leading-none text-accent sm:text-[2.25rem]">
+                      <p className="num mt-1 text-[clamp(1.25rem,5vw,2rem)] font-bold leading-none text-accent [overflow-wrap:anywhere]">
                         {formatMoney(teamBoard.saved)}
                       </p>
                     </div>
                     <div>
                       <p className="text-[0.8125rem] text-ink-3">Билеты со скидкой</p>
-                      <p className="num mt-1 text-[1.75rem] font-bold leading-none text-ink sm:text-[2.25rem]">
+                      <p className="num mt-1 text-[clamp(1.25rem,5vw,2rem)] font-bold leading-none text-ink [overflow-wrap:anywhere]">
                         {formatMoney(teamBoard.cost)}
                       </p>
                     </div>
                     <div>
                       <p className="text-[0.8125rem] text-ink-3">Осталось собрать</p>
-                      <p className="num mt-1 text-[1.75rem] font-bold leading-none text-ink sm:text-[2.25rem]">
+                      <p className="num mt-1 text-[clamp(1.25rem,5vw,2rem)] font-bold leading-none text-ink [overflow-wrap:anywhere]">
                         {formatMoney(teamBoard.remaining)}
                       </p>
                     </div>

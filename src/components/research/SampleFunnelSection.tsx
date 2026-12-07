@@ -13,7 +13,7 @@ export function SampleFunnelSection() {
   const topCount = SAMPLE_FUNNEL[0]?.count ?? 115
 
   return (
-    <section aria-labelledby="research-title" className="shell section-y-tight pt-10 md:pt-14">
+    <section id="sample" aria-labelledby="research-title" className="shell section-y-tight pt-10 md:pt-14">
       <SectionHeader
         id="research-title"
         as="h1"

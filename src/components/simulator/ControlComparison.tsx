@@ -109,7 +109,7 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
       <div className="mt-7 grid gap-5 lg:grid-cols-2">
         {/* Ваша команда */}
         <div className="rounded-[1.25rem] bg-white/[0.06] p-5 ring-1 ring-white/15">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="eyebrow text-white/65">Ваш результат</span>
             <span
               className={cn(
@@ -127,7 +127,7 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
           </div>
 
           <dl className="mt-5 divide-y divide-white/10 text-[0.9375rem]">
-            <div className="flex items-baseline justify-between gap-3 py-3">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
               <dt className="text-white/70">Собрано на поездку</dt>
               <dd className="num text-lg font-bold text-white">
                 {formatMoney(playerBoard.saved)}{' '}
@@ -136,11 +136,11 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
                 </span>
               </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-3 py-3">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
               <dt className="text-white/70">Осталось добрать группе</dt>
               <dd className="num text-lg font-bold text-reserve">{formatMoney(playerBoard.remaining)}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-3 py-3">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
               <dt className="text-white/70">Ваш личный остаток</dt>
               <dd
                 className={cn(
@@ -151,7 +151,7 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
                 {formatMoney(playerYou.balance)}
               </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-3 py-3">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
               <dt className="text-white/70">Остатки тройки</dt>
               <dd className="num font-semibold text-white/90">
                 {playerBoard.members.map((m) => m.balance).join(' / ')} BYN
@@ -162,7 +162,7 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
 
         {/* Эталонный расчёт */}
         <div className="rounded-[1.25rem] bg-white/[0.04] p-5 ring-1 ring-white/10">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="eyebrow text-reserve">
               {showAlternative ? 'Альтернатива со скидкой' : 'Контрольный пример'}
             </span>
@@ -173,7 +173,7 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
           </div>
 
           <dl className="mt-5 divide-y divide-white/10 text-[0.9375rem]">
-            <div className="flex items-baseline justify-between gap-3 py-3">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
               <dt className="text-white/70">Собрано на поездку</dt>
               <dd className="num text-lg font-bold text-white">
                 {formatMoney(refBoard.saved)}{' '}
@@ -182,15 +182,15 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
                 </span>
               </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-3 py-3">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
               <dt className="text-white/70">Осталось добрать группе</dt>
               <dd className="num text-lg font-bold text-white">{formatMoney(refBoard.remaining)}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-3 py-3">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
               <dt className="text-white/70">Остаток 1-го участника</dt>
               <dd className="num text-lg font-bold text-white">{formatMoney(refYou.balance)}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-3 py-3">
+            <div className="flex flex-col gap-1 py-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
               <dt className="text-white/70">Остатки тройки</dt>
               <dd className="num font-semibold text-white/90">
                 {refBoard.members.map((m) => m.balance).join(' / ')} BYN

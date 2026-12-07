@@ -8,6 +8,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: '/', label: 'Главная', hint: 'Сто рублей до выплаты' },
+  { href: '/app', label: 'Приложение', hint: 'Интерактивное демо MyCap' },
   { href: '/research', label: 'Исследование', hint: 'Опрос 48 минских учащихся' },
   { href: '/marketing', label: 'Маркетинг', hint: '7P, каналы, ABC-анализ' },
   { href: '/economics', label: 'Экономика', hint: 'Пилот и модель на 60 месяцев' },
@@ -31,7 +32,7 @@ export function isActivePath(pathname: string | null | undefined, href: string):
   return p === href || p.startsWith(`${href}/`)
 }
 
-/** На /presentation шапка и футер скрываются: режим показа на проекторе. */
+/** Проверяет, открыта ли страница презентации (/presentation). */
 export function isPresentationPath(pathname: string | null | undefined): boolean {
   return isActivePath(pathname, PRESENTATION_HREF)
 }

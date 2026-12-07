@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Presentation } from 'lucide-react'
+import { ArrowUpRight, Presentation, Smartphone } from 'lucide-react'
 import { PHOTOS, PHOTO_ALTS } from '@/data/assets'
 import type { DataStatusTag } from '@/data/types'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -59,6 +59,16 @@ const CHAPTERS: ChapterLink[] = [
     status: 'Учебный пример',
     source: 'сцена 16 · командный разбор',
   },
+  {
+    num: '05',
+    href: '/app',
+    title: 'Интерактивное демо приложения',
+    metric: '5 экранов',
+    summary:
+      'Полноценный прототип MyCap: кошелёк 100 BYN, общая цель с тумблером приватности, бонусы 20 vs 16 BYN, журнал с квитанцией и профиль с финансовым паспортом.',
+    status: 'Учебный пример',
+    source: 'интерактивный прототип',
+  },
 ]
 
 /** Крупная фото-сцена (05.jpg) и плавный переход к основным разделам проекта. */
@@ -85,11 +95,11 @@ export function NextChapters() {
             При ошибке расчёта отвечает сервис, при спорном списании — банк-партнёр.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ButtonLink href="/presentation" variant="primary" icon={<Presentation size={17} strokeWidth={1.75} />}>
-              Открыть режим презентации
+            <ButtonLink href="/app" variant="primary" icon={<Smartphone size={17} strokeWidth={1.75} />}>
+              Открыть демо-приложение
             </ButtonLink>
-            <ButtonLink href="/materials" variant="secondary">
-              Материалы и SPSS
+            <ButtonLink href="/presentation" variant="secondary" icon={<Presentation size={17} strokeWidth={1.75} />}>
+              Презентация
             </ButtonLink>
           </div>
         </div>

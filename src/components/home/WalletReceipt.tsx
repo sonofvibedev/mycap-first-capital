@@ -18,7 +18,7 @@ function Row({
   strong?: boolean
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 py-2.5">
+    <div className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
       <dt className="min-w-0">
         <span className={cn('block text-[0.875rem]', strong ? 'font-semibold text-ink' : 'text-ink-2', tone === 'deficit' && 'font-semibold text-deficit-ink')}>
           {label}

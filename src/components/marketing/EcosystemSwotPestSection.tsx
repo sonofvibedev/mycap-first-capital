@@ -22,7 +22,7 @@ export function EcosystemSwotPestSection() {
   return (
     <>
       {/* ---------- 05. Экосистема партнёров ---------- */}
-      <section aria-labelledby="partners-title" className="shell section-y-tight">
+      <section id="partners" aria-labelledby="partners-title" className="shell section-y-tight">
         <SectionHeader
           id="partners-title"
           index="05"
@@ -97,7 +97,7 @@ export function EcosystemSwotPestSection() {
       </section>
 
       {/* ---------- 06. SWOT-матрица ---------- */}
-      <section aria-labelledby="swot-title" className="shell section-y-tight">
+      <section id="swot" aria-labelledby="swot-title" className="shell section-y-tight">
         <SectionHeader
           id="swot-title"
           index="06"
@@ -134,7 +134,7 @@ export function EcosystemSwotPestSection() {
       </section>
 
       {/* ---------- 07. PEST-анализ (тёмная контрастная глава) ---------- */}
-      <section aria-labelledby="pest-title" className="mt-12 bg-ink py-20 text-white md:py-24">
+      <section id="pest" aria-labelledby="pest-title" className="mt-12 bg-ink py-20 text-white md:py-24">
         <div className="shell">
           <SectionHeader
             id="pest-title"

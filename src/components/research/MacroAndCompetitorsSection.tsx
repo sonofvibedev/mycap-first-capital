@@ -53,7 +53,7 @@ export function MacroAndCompetitorsSection() {
       </section>
 
       {/* ---------- 05. Сравнительная матрица конкурентов ---------- */}
-      <section aria-labelledby="competitors-title" className="shell section-y">
+      <section id="competitors" aria-labelledby="competitors-title" className="shell section-y">
         <SectionHeader
           id="competitors-title"
           index="05"

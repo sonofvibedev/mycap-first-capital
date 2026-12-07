@@ -24,7 +24,7 @@ function Readout({ label, value, swatch, emphasis }: { label: string; value: num
         <span aria-hidden="true" className={cn('size-2.5 shrink-0 rounded-[3px]', swatch)} />
         {label}
       </p>
-      <p className={cn('num mt-1.5 font-bold tracking-[-0.03em]', emphasis ? 'text-[2.25rem] leading-none sm:text-[2.75rem]' : 'text-[1.75rem] leading-none sm:text-[2rem]')}>
+      <p className={cn('num mt-1.5 font-bold tracking-[-0.03em]', emphasis ? 'text-[1.35rem] leading-none sm:text-[2.25rem]' : 'text-[1.35rem] leading-none sm:text-[2rem]')}>
         {value}
         <span className="ml-1 text-[0.45em] font-semibold tracking-normal text-ink-3">BYN</span>
       </p>
@@ -89,7 +89,7 @@ export function WalletSimulator({ contribution, onContribution, urgentOn, onUrge
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* ---------- Кошелёк ---------- */}
           <div className="min-w-0 lg:col-span-7">
-            <div className="grid grid-cols-3 gap-4 border-b border-line pb-6">
+            <div className="grid grid-cols-1 gap-4 border-b sm:grid-cols-3 border-line pb-6">
               <Readout label="На поездку" value={s.contribution} swatch="bg-accent" emphasis />
               <Readout label="Личный резерв" value={s.reserve} swatch="bg-reserve" emphasis />
               <Readout label="Обязательные" value={W.mandatoryTotal} swatch="bg-hatch" />

@@ -3,7 +3,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
 import { SourceTag } from '@/components/ui/SourceTag'
 import { formatMoney } from '@/components/ui/format'
-import { Presentation, ArrowDown } from 'lucide-react'
+import { Presentation, ArrowDown, Smartphone } from 'lucide-react'
 import { W } from './model'
 
 /** Полноэкранный editorial-герой: фото сцены 01, слоган, вход в продукт. */
@@ -40,11 +40,14 @@ export function HomeHero() {
               обязательных расходов и резерва до следующей выплаты.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <ButtonLink href="#wallet" variant="onDark" icon={<ArrowDown size={18} strokeWidth={1.75} />}>
-                Смотреть симулятор кошелька
+              <ButtonLink href="/app" variant="onDark" icon={<Smartphone size={17} strokeWidth={1.75} />}>
+                Открыть приложение MyCap
+              </ButtonLink>
+              <ButtonLink href="#wallet" variant="ghostDark" icon={<ArrowDown size={18} strokeWidth={1.75} />}>
+                Симулятор 100 BYN
               </ButtonLink>
               <ButtonLink href="/presentation" variant="ghostDark" icon={<Presentation size={17} strokeWidth={1.75} />}>
-                Режим выступления
+                Презентация
               </ButtonLink>
             </div>
           </div>

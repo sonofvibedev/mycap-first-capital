@@ -19,24 +19,32 @@
   --color-white: #ffffff;
   --color-black: #000000;
 
-  --color-paper: #f7f5ee;        /* фон холста */
-  --color-paper-deep: #efebdf;   /* чередующиеся полосы, треки графиков */
+  --color-paper: #f6f4ef;        /* фон холста: молочная бумага */
+  --color-paper-deep: #ece9e0;   /* чередующиеся полосы, треки графиков */
   --color-surface: #ffffff;      /* карточки, квитанции, экраны прототипа */
-  --color-line: rgb(15 28 63 / 0.1);        /* тонкие границы и разделители */
-  --color-line-strong: rgb(15 28 63 / 0.18); /* оси графиков, активные границы */
+  --color-surface-soft: #fcfbf8; /* мягкие карточки на paper */
+  --color-line: rgb(24 34 53 / 0.1);        /* тонкие границы и разделители */
+  --color-line-strong: rgb(24 34 53 / 0.2); /* оси графиков, активные границы */
 
-  --color-ink: #0f1c3f;     /* основной текст, тёмные финтех-экраны */
-  --color-ink-2: #4a5568;   /* второстепенный текст */
-  --color-ink-3: #5a647b;   /* подписи, метаданные */
+  --color-ink: #182235;     /* основной текст, тёмные экраны (графитово-синий) */
+  --color-ink-2: #4b586e;   /* второстепенный текст (6.3:1 на paper) */
+  --color-ink-3: #5b677c;   /* подписи, метаданные (5.2:1 на paper, 4.8:1 на paper-deep) */
 
-  --color-accent: #1e40af;        /* кобальт: действие, взнос, «Опрос» */
-  --color-accent-strong: #203eb9; /* hover/active кобальта */
+  --color-accent: #2b4c7e;        /* сланец/деним: действие, взнос, «Опрос» */
+  --color-accent-strong: #233e68; /* hover/active */
+  --color-accent-soft: #e8eef6;   /* мягкий тинт под акцент */
 
-  --color-reserve: #ffd86b;   /* солнечный: ТОЛЬКО резерв и маркер выбора (фон, не текст) */
-  --color-deficit: #d94126;   /* коралл: ТОЛЬКО дефицит/нехватка (заливки, крупный текст ≥24px) */
-  --color-deficit-ink: #b3321b; /* коралл для мелкого текста (5.6:1 на paper) */
-  --color-growth: #0f8a5f;    /* изумруд: рост/подтверждение (заливки, иконки) */
-  --color-growth-ink: #0b6e4b; /* изумруд для мелкого текста (5.7:1 на paper) */
+  --color-reserve: #e4c57a;   /* охра: ТОЛЬКО резерв и маркер выбора (заливки) */
+  --color-reserve-soft: #f3e6be; /* янтарный фон плашек резерва */
+  --color-reserve-ink: #5c4309;  /* текст на reserve/reserve-soft (≥7:1) */
+  --color-deficit: #b54d3c;   /* терракота: дефицит/нехватка (заливки, крупный текст) */
+  --color-deficit-ink: #a3402f; /* терракота для мелкого текста (5.7:1 на paper) */
+  --color-deficit-soft: #fbece9; /* тинт под дефицит */
+  --color-deficit-on-dark: #f2a396; /* дефицит на bg-ink (≥7:1) */
+  --color-growth: #2e6f5e;    /* шалфей-изумруд: рост/подтверждение */
+  --color-growth-ink: #255c4e; /* для мелкого текста (7:1 на paper) */
+  --color-growth-soft: #e6f2ee; /* тинт под рост */
+  --color-on-dark-2: #c3cbd9;  /* вторичный текст на bg-ink (≥8:1) */
 
   /* ---------- Типографическая шкала (используй утилиты type-*) ---------- */
   --text-meta: 0.8125rem;
@@ -198,7 +206,7 @@
   background-color: var(--color-paper-deep);
   background-image: repeating-linear-gradient(
     -45deg,
-    rgb(15 28 63 / 0.16) 0 1.5px,
+    rgb(24 34 53 / 0.16) 0 1.5px,
     transparent 1.5px 6px
   );
 }
@@ -206,23 +214,23 @@
 /* Тонкая «бумажная» тень для поверхностей (без хард-теней) */
 @utility shadow-soft {
   box-shadow:
-    0 1px 1px rgb(15 28 63 / 0.04),
-    0 12px 32px -12px rgb(15 28 63 / 0.14);
+    0 1px 1px rgb(24 34 53 / 0.04),
+    0 12px 32px -12px rgb(24 34 53 / 0.14);
 }
 @utility shadow-float {
   box-shadow:
-    0 1px 2px rgb(15 28 63 / 0.05),
-    0 30px 60px -24px rgb(15 28 63 / 0.28);
+    0 1px 2px rgb(24 34 53 / 0.05),
+    0 30px 60px -24px rgb(24 34 53 / 0.28);
 }
 
 /* Скримы для текста поверх фото (чернильный, не чёрный и не неон) */
 @utility scrim-hero {
   background:
-    linear-gradient(to top, rgb(15 28 63 / 0.92) 0%, rgb(15 28 63 / 0.55) 38%, rgb(15 28 63 / 0) 70%),
-    linear-gradient(to right, rgb(15 28 63 / 0.45) 0%, rgb(15 28 63 / 0) 55%);
+    linear-gradient(to top, rgb(24 34 53 / 0.92) 0%, rgb(24 34 53 / 0.55) 38%, rgb(24 34 53 / 0) 70%),
+    linear-gradient(to right, rgb(24 34 53 / 0.45) 0%, rgb(24 34 53 / 0) 55%);
 }
 @utility scrim-bottom {
-  background: linear-gradient(to top, rgb(15 28 63 / 0.88) 0%, rgb(15 28 63 / 0.35) 45%, rgb(15 28 63 / 0) 75%);
+  background: linear-gradient(to top, rgb(24 34 53 / 0.88) 0%, rgb(24 34 53 / 0.35) 45%, rgb(24 34 53 / 0) 75%);
 }
 
 /* Перфорированный край квитанции */
@@ -294,8 +302,8 @@
   background: var(--color-surface);
   border: 0;
   box-shadow:
-    0 0 0 1px rgb(15 28 63 / 0.14),
-    0 6px 16px -4px rgb(15 28 63 / 0.35);
+    0 0 0 1px rgb(24 34 53 / 0.14),
+    0 6px 16px -4px rgb(24 34 53 / 0.35);
   transition: transform 0.3s var(--ease-spring);
 }
 .mc-range::-moz-range-thumb {
@@ -305,8 +313,8 @@
   background: var(--color-surface);
   border: 0;
   box-shadow:
-    0 0 0 1px rgb(15 28 63 / 0.14),
-    0 6px 16px -4px rgb(15 28 63 / 0.35);
+    0 0 0 1px rgb(24 34 53 / 0.14),
+    0 6px 16px -4px rgb(24 34 53 / 0.35);
 }
 .mc-range:active::-webkit-slider-thumb {
   transform: scale(1.12);
@@ -336,7 +344,7 @@
   background-color: var(--color-paper-deep);
   background-image: repeating-linear-gradient(
     -45deg,
-    rgb(15 28 63 / 0.2) 0 1.25px,
+    rgb(24 34 53 / 0.2) 0 1.25px,
     transparent 1.25px 5px
   );
 }
@@ -345,11 +353,11 @@
 }
 .mc-cell[data-kind="reserve"] {
   background-color: var(--color-reserve);
-  box-shadow: inset 0 0 0 1px rgb(15 28 63 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(24 34 53 / 0.08);
 }
 .mc-cell[data-kind="spent"] {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1.5px rgb(15 28 63 / 0.28);
+  box-shadow: inset 0 0 0 1.5px rgb(24 34 53 / 0.28);
   transform: scale(0.82);
 }
 .mc-cell[data-kind="deficit"] {

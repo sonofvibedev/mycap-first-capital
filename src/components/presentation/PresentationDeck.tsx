@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react'
 import { ChevronLeft, ChevronRight, Clock, Grid2X2, Mic, MonitorPlay } from 'lucide-react'
 import { PRESENTATION_SCENES, SPEAKERS } from '@/data/presentation'
@@ -14,7 +15,7 @@ import { MetricSplitScene } from './archetypes/MetricSplitScene'
 import { ScenesTocModal } from './ScenesTocModal'
 import { SpeakerPanel } from './SpeakerPanel'
 
-type DeckMode = 'viewer' | 'speaker'
+export type DeckMode = 'viewer' | 'speaker'
 
 function renderSceneByVariant(
   variant: LayoutVariant,
@@ -40,10 +41,9 @@ function renderSceneByVariant(
   }
 }
 
-export function PresentationDeck() {
+export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
   const [index, setIndex] = useState<number>(0)
-  const [mode, setMode] = useState<DeckMode>('viewer')
   const [notesTab, setNotesTab] = useState<'speech' | 'reserve'>('speech')
   const [tocOpen, setTocOpen] = useState<boolean>(false)
   const [speakerFilter, setSpeakerFilter] = useState<number | null>(null)
@@ -167,43 +167,31 @@ export function PresentationDeck() {
   return (
     <section aria-label="Презентация проекта MyCap" className="overflow-x-clip pb-12 pt-5 sm:pb-16 sm:pt-7">
       <div className="shell space-y-5">
-        {/* ---------- Верхняя панель презентации: переключатель режимов + оглавление ---------- */}
+        {/* ---------- Верхняя панель презентации ---------- */}
         <div className="flex flex-col gap-3 rounded-[1.5rem] bg-surface p-3 shadow-soft ring-1 ring-line sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-4 sm:py-2.5">
-          {/* Сегментированный переключатель 2 режимов */}
-          <div
-            role="group"
-            aria-label="Режим просмотра презентации"
-            className="flex flex-wrap gap-1 rounded-2xl bg-paper-deep p-1 sm:inline-flex sm:rounded-full"
-          >
-            <button
-              type="button"
-              aria-pressed={mode === 'viewer'}
-              onClick={() => setMode('viewer')}
-              className={cn(
-                'inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl px-3.5 py-1.5 text-[0.8125rem] font-semibold transition-colors sm:flex-initial sm:rounded-full',
-                mode === 'viewer'
-                  ? 'bg-surface text-ink shadow-soft'
-                  : 'text-ink-2 hover:text-ink',
-              )}
-            >
-              <MonitorPlay size={15} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
-              <span>Общий (Мультиборд / Зритель)</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={mode === 'speaker'}
-              onClick={() => setMode('speaker')}
-              className={cn(
-                'inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl px-3.5 py-1.5 text-[0.8125rem] font-semibold transition-colors sm:flex-initial sm:rounded-full',
-                mode === 'speaker'
-                  ? 'bg-ink text-white shadow-soft'
-                  : 'text-ink-2 hover:text-ink',
-              )}
-            >
-              <Mic size={15} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
-              <span>Режим выступающего</span>
-            </button>
-          </div>
+          {isSpeakerMode ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex min-h-[38px] items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-[0.8125rem] font-semibold text-white">
+                <Mic size={15} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
+                <span>Режим выступающего</span>
+              </span>
+              <Link
+                href="/presentation"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-paper px-3.5 py-1.5 text-[0.8125rem] font-semibold text-ink-2 ring-1 ring-line transition-colors hover:bg-paper-deep hover:text-ink"
+              >
+                <MonitorPlay size={14} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
+                <span>Версия для зрителей</span>
+              </Link>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2.5 px-1">
+              <MonitorPlay size={16} strokeWidth={1.85} aria-hidden="true" className="shrink-0 text-accent" />
+              <span className="text-[0.875rem] font-semibold text-ink">{scene.chapter}</span>
+              <span className="num text-[0.8125rem] font-medium text-ink-3">
+                {index + 1} / {total}
+              </span>
+            </div>
+          )}
 
           {/* Правая группа: в режиме выступающего — тайминг/сцена; всегда — кнопка оглавления «Сцены» */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 sm:justify-end">
@@ -217,9 +205,7 @@ export function PresentationDeck() {
                   {scene.timeRange}
                 </span>
               </div>
-            ) : (
-              <span className="text-[0.8125rem] font-medium text-ink-3 sm:px-1">{scene.chapter}</span>
-            )}
+            ) : null}
 
             <button
               type="button"
@@ -338,11 +324,14 @@ export function PresentationDeck() {
         speakerFilter={speakerFilter}
         onSpeakerFilterChange={setSpeakerFilter}
         onSelectScene={jumpTo}
-        onOpenReserve={() => {
-          setTocOpen(false)
-          setMode('speaker')
-          setNotesTab('reserve')
-        }}
+        onOpenReserve={
+          isSpeakerMode
+            ? () => {
+                setTocOpen(false)
+                setNotesTab('reserve')
+              }
+            : undefined
+        }
         onClose={() => setTocOpen(false)}
       />
     </section>

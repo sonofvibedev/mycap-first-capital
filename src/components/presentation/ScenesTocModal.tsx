@@ -11,7 +11,7 @@ export interface ScenesTocModalProps {
   speakerFilter: number | null
   onSpeakerFilterChange: (speakerId: number | null) => void
   onSelectScene: (index: number) => void
-  onOpenReserve: () => void
+  onOpenReserve?: () => void
   onClose: () => void
 }
 
@@ -141,14 +141,16 @@ export function ScenesTocModal({
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-[0.8125rem] text-ink-3">
             <span>Нажмите на любую сцену для перехода.</span>
-            <button
-              type="button"
-              onClick={onOpenReserve}
-              className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline"
-            >
-              Открыть «Резерв жюри» в режиме выступающего
-              <ArrowRight size={14} strokeWidth={1.85} aria-hidden="true" />
-            </button>
+            {isSpeakerMode && onOpenReserve ? (
+              <button
+                type="button"
+                onClick={onOpenReserve}
+                className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline"
+              >
+                Открыть «Резерв жюри»
+                <ArrowRight size={14} strokeWidth={1.85} aria-hidden="true" />
+              </button>
+            ) : null}
           </div>
         </div>
       </div>

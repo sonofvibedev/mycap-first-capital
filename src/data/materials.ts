@@ -1,0 +1,58 @@
+import type { MaterialItem } from './types'
+
+export const MATERIAL_ITEMS: MaterialItem[] = [
+  {
+    id: 'research-pdf',
+    title: 'Исследование аудитории пилота (отчёт с графиками)',
+    description:
+      'Четыре сводные диаграммы по минской подвыборке 48 учащихся (опыт накоплений 39/48, смена планов 41/48, приоритет функций Q20, категории бонусов Q21 и выбор формы выгоды 1 BYN в Q22).',
+    format: 'PDF · 91 КБ',
+    fileName: 'research.pdf',
+    kind: 'document',
+  },
+  {
+    id: 'questionnaire-docx',
+    title: 'Анкета первичного исследования MyCap',
+    description:
+      'Полный бланк опроса с логикой отбора (18–30 лет, Беларусь), формулировками одиночных и множественных вопросов о бюджете, непредвиденных тратах, каналах и цене.',
+    format: 'DOCX · 42 КБ',
+    fileName: 'questionnaire.docx',
+    kind: 'document',
+  },
+  {
+    id: 'results-xlsx',
+    title: 'Итоги исследования: частоты и перекрёстные таблицы',
+    description:
+      'Рабочая книга Excel с таблицами частот по общей выборке (107 анкет) и целевой подвыборке учащихся Минска (48 анкет), а также индикаторами множественных ответов.',
+    format: 'XLSX · 10 КБ',
+    fileName: 'results.xlsx',
+    kind: 'data',
+  },
+  {
+    id: 'spss-html',
+    title: 'Таблицы вывода IBM SPSS Statistics',
+    description:
+      'Оригинальный экспорт процедур FREQUENCIES (q5, q8, q15, q19), DESCRIPTIVES (индикаторы q21 и q27) и CROSSTABS (q15 × q19) по 48 валидным наблюдениям минской подвыборки.',
+    format: 'HTML · 70 КБ',
+    fileName: 'spss.html',
+    kind: 'data',
+  },
+  {
+    id: 'financial-model-html',
+    title: 'Автономная финансовая модель на 60 месяцев',
+    description:
+      'Первоисточник расчёта трёх сценариев (Осторожный, Базовый, Рост) с 14 редактируемыми параметрами, проверкой потребности пилота (47,6 тыс. BYN) и помесячной таблицей денежного потока.',
+    format: 'HTML · 10 КБ',
+    fileName: 'financial-model.html',
+    kind: 'interactive',
+  },
+  {
+    id: 'announcement-html',
+    title: 'Макет объявления для студенческого чата',
+    description:
+      'Готовый HTML-образец рекламного поста «Сколько можно отложить до стипендии?» с интерактивным раскрытием формулы расчёта резерва (300 − 100 − 150 = 50 BYN).',
+    format: 'HTML · 2 КБ',
+    fileName: 'announcement.html',
+    kind: 'interactive',
+  },
+]

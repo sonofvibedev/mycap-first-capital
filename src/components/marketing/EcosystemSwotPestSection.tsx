@@ -34,7 +34,7 @@ export function EcosystemSwotPestSection() {
         />
 
         {/* Честное предупреждение про гипотезы */}
-        <div className="mt-8 flex items-start gap-3.5 rounded-[1.25rem] bg-reserve/45 px-5 py-4 ring-1 ring-ink/15">
+        <div className="mt-8 flex items-start gap-3.5 rounded-[1.25rem] bg-reserve/45 px-5 py-4 ring-1 ring-white/15">
           <AlertTriangle size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-ink" />
           <p className="text-[0.9375rem] leading-relaxed text-ink">
             <span className="font-bold">Гипотезы пилота:</span> ни с одним банком, вузом, работодателем или торговой сетью
@@ -48,7 +48,7 @@ export function EcosystemSwotPestSection() {
             {PARTNER_HYPOTHESES.map((partner, idx) => (
               <Reveal key={partner.id} delay={idx * 60} className="py-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-reserve/65 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-ink">
+                  <span className="rounded-full bg-reserve/65 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-obsidian">
                     Гипотеза пилота
                   </span>
                   <SourceTag status={partner.status} />

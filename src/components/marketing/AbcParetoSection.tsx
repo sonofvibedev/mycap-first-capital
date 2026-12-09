@@ -12,7 +12,7 @@ import { formatPercent } from '@/components/ui/format'
 type GroupKey = AbcItem['group']
 
 const GROUP_BADGE: Record<GroupKey, string> = {
-  A: 'bg-accent text-white',
+  A: 'bg-accent text-obsidian',
   B: 'bg-ink text-white',
   C: 'bg-paper-deep text-ink ring-1 ring-line-strong',
 }
@@ -94,7 +94,7 @@ export function AbcParetoSection() {
                   <span
                     className={cn(
                       'rounded-full px-2.5 py-0.5 text-xs font-bold',
-                      isSelected ? 'bg-reserve text-ink' : GROUP_BADGE[grp.group],
+                      isSelected ? 'bg-reserve text-obsidian' : GROUP_BADGE[grp.group],
                     )}
                   >
                     Группа {grp.group} · {grp.codes}
@@ -143,8 +143,8 @@ export function AbcParetoSection() {
             <defs>
               {/* Штриховка для группы B, чтобы различать не только цветом */}
               <pattern id="pareto-hatch-b" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                <rect width="6" height="6" fill="#182235" fillOpacity="0.16" />
-                <line x1="0" y1="0" x2="0" y2="6" stroke="#182235" strokeWidth="2" strokeOpacity="0.45" />
+                <rect width="6" height="6" fill="#FFFFFF" fillOpacity="0.08" />
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#FFFFFF" strokeWidth="2" strokeOpacity="0.28" />
               </pattern>
             </defs>
 
@@ -159,8 +159,8 @@ export function AbcParetoSection() {
                     x2={W - padR}
                     y1={y}
                     y2={y}
-                    stroke={is80 ? '#B54D3C' : '#182235'}
-                    strokeOpacity={is80 ? 0.75 : 0.1}
+                    stroke={is80 ? '#F87171' : '#FFFFFF'}
+                    strokeOpacity={is80 ? 0.75 : 0.08}
                     strokeWidth={is80 ? 1.5 : 1}
                     strokeDasharray={is80 ? '6 5' : undefined}
                   />
@@ -169,7 +169,7 @@ export function AbcParetoSection() {
                     y={y + 4}
                     fontSize="11"
                     fontWeight={is80 ? 700 : 500}
-                    fill={is80 ? '#963A2C' : '#4B586E'}
+                    fill={is80 ? '#FECACA' : '#8CA39C'}
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {pct}%
@@ -185,7 +185,7 @@ export function AbcParetoSection() {
               textAnchor="end"
               fontSize="11"
               fontWeight={700}
-              fill="#963A2C"
+              fill="#FECACA"
             >
               Порог Парето 80% · отсечка группы A (84,5% на A5)
             </text>
@@ -198,7 +198,7 @@ export function AbcParetoSection() {
                 y={yBar(m) + 4}
                 textAnchor="end"
                 fontSize="11"
-                fill="#5A647B"
+                fill="#8CA39C"
                 style={{ fontVariantNumeric: 'tabular-nums' }}
               >
                 {m}
@@ -213,9 +213,9 @@ export function AbcParetoSection() {
               const h = padT + plotH - y
               const active = isHighlighted(item)
               const fill =
-                item.group === 'A' ? '#2B4C7E' : item.group === 'B' ? 'url(#pareto-hatch-b)' : '#ECE9E0'
+                item.group === 'A' ? '#10B981' : item.group === 'B' ? 'url(#pareto-hatch-b)' : '#1B2A26'
               const stroke =
-                item.group === 'A' ? '#2B4C7E' : item.group === 'B' ? '#182235' : '#4B586E'
+                item.group === 'A' ? '#34D399' : item.group === 'B' ? '#8CA39C' : '#475E57'
 
               return (
                 <g
@@ -243,7 +243,7 @@ export function AbcParetoSection() {
                     textAnchor="middle"
                     fontSize="12"
                     fontWeight={700}
-                    fill="#182235"
+                    fill="#F4F7F6"
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {item.mentions}
@@ -256,7 +256,7 @@ export function AbcParetoSection() {
                     textAnchor="middle"
                     fontSize="11"
                     fontWeight={700}
-                    fill={item.group === 'A' ? '#2B4C7E' : '#182235'}
+                    fill={item.group === 'A' ? '#34D399' : '#C5D1CD'}
                   >
                     {item.code}
                   </text>
@@ -265,7 +265,7 @@ export function AbcParetoSection() {
                     y={padT + plotH + 36}
                     textAnchor="middle"
                     fontSize="10.5"
-                    fill="#4A5568"
+                    fill="#C5D1CD"
                   >
                     {item.label.split(' ')[0]}
                   </text>
@@ -275,7 +275,7 @@ export function AbcParetoSection() {
                       y={padT + plotH + 50}
                       textAnchor="middle"
                       fontSize="10"
-                      fill="#5A647B"
+                      fill="#8CA39C"
                     >
                       {item.label.split(' ').slice(1).join(' ').slice(0, 14)}
                     </text>
@@ -287,7 +287,7 @@ export function AbcParetoSection() {
             {/* Накопленная кривая % */}
             <polyline
               fill="none"
-              stroke="#182235"
+              stroke="#E5B95C"
               strokeWidth={2.5}
               strokeLinejoin="round"
               strokeLinecap="round"
@@ -308,8 +308,8 @@ export function AbcParetoSection() {
                     cx={cx}
                     cy={cy}
                     r={hoveredCode === item.code ? 6.5 : 4.5}
-                    fill={item.code === 'A5' ? '#B54D3C' : '#E4C57A'}
-                    stroke="#182235"
+                    fill={item.code === 'A5' ? '#F87171' : '#E5B95C'}
+                    stroke="#050908"
                     strokeWidth={1.75}
                   />
                   <rect
@@ -318,10 +318,10 @@ export function AbcParetoSection() {
                     width={42}
                     height={15}
                     rx={4}
-                    fill="#FFFFFF"
+                    fill="#0B1512"
                     fillOpacity={0.94}
-                    stroke="#182235"
-                    strokeOpacity={0.12}
+                    stroke="#FFFFFF"
+                    strokeOpacity={0.14}
                   />
                   <text
                     x={cx}
@@ -329,7 +329,7 @@ export function AbcParetoSection() {
                     textAnchor="middle"
                     fontSize="10.5"
                     fontWeight={700}
-                    fill="#182235"
+                    fill="#F4F7F6"
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {labelText}
@@ -339,10 +339,10 @@ export function AbcParetoSection() {
             })}
 
             {/* Заголовок у левой и правой осей */}
-            <text x={padL} y={18} fontSize="11" fontWeight={600} fill="#5A647B">
+            <text x={padL} y={18} fontSize="11" fontWeight={600} fill="#8CA39C">
               Упоминания (из 71)
             </text>
-            <text x={W - padR} y={18} textAnchor="end" fontSize="11" fontWeight={600} fill="#5A647B">
+            <text x={W - padR} y={18} textAnchor="end" fontSize="11" fontWeight={600} fill="#8CA39C">
               Накопленная доля, %
             </text>
           </svg>

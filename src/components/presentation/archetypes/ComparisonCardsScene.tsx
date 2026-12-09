@@ -16,7 +16,7 @@ export function ComparisonCardsScene({ scene, links }: SceneRenderProps) {
   const rivals = COMPETITORS.slice(1, 4)
 
   return (
-    <article className="rounded-[2rem] bg-surface p-5 shadow-soft ring-1 ring-line sm:p-8 lg:p-10">
+    <article className="ambient-emerald rounded-[2rem] bg-surface p-5 shadow-float ring-1 ring-white/10 sm:p-8 lg:p-10">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
         <div className="min-w-0 max-w-[46rem]">
           <div className="flex flex-wrap items-center gap-2.5">

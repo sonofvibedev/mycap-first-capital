@@ -239,7 +239,7 @@ export function MacroAndCompetitorsSection() {
                               {row.name}
                             </span>
                             {row.isMyCap ? (
-                              <span className="inline-flex rounded-full bg-accent px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-white">
+                              <span className="inline-flex rounded-full bg-accent px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.08em] text-obsidian">
                                 Решение MyCap
                               </span>
                             ) : null}
@@ -290,7 +290,7 @@ export function MacroAndCompetitorsSection() {
                   <div>
                     <h3 className="text-[1.0625rem] font-bold text-ink">{row.name}</h3>
                     {row.isMyCap ? (
-                      <span className="mt-1 inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-white">
+                      <span className="mt-1 inline-flex rounded-full bg-accent px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-obsidian">
                         Решение MyCap
                       </span>
                     ) : null}

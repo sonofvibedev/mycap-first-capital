@@ -62,7 +62,7 @@ export function MarketCapacitySection() {
                 <span className="num truncate">128,4 тыс.</span>
               </div>
               <div
-                className="flex items-center bg-accent px-2.5 text-[0.75rem] font-semibold text-white"
+                className="flex items-center bg-accent px-2.5 text-[0.75rem] font-semibold text-obsidian"
                 style={{ width: `${(35200 / MARKET_CAPACITY.totalStudents) * 100}%` }}
               >
                 <span className="num truncate">35,2</span>
@@ -86,7 +86,7 @@ export function MarketCapacitySection() {
                     aria-hidden="true"
                     className={cn(
                       'mt-2 block h-1 w-8 rounded-full',
-                      idx === 0 ? 'bg-ink' : idx === 1 ? 'bg-accent' : 'bg-ink-3/40',
+                      idx === 0 ? 'bg-ink' : idx === 1 ? 'bg-accent' : 'bg-white/20',
                     )}
                   />
                 </div>

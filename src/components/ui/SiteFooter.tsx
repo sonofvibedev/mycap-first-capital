@@ -38,7 +38,7 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="mt-auto bg-ink text-white">
+    <footer className="mt-auto border-t border-line bg-obsidian text-white">
       <div className="shell grid gap-12 py-16 md:grid-cols-12 md:gap-8 md:py-20">
         <div className="md:col-span-5">
           <BrandWordmark tone="dark" />

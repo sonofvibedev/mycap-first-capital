@@ -20,7 +20,7 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
   const isCustomMarketing = !isProblem && !isReceipt && !isChannels && !isPilot
 
   return (
-    <article className="rounded-[2rem] bg-surface p-5 shadow-soft ring-1 ring-line sm:p-8 lg:p-10">
+    <article className="ambient-emerald rounded-[2rem] bg-surface p-5 shadow-float ring-1 ring-white/10 sm:p-8 lg:p-10">
       <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-10">
         {/* Левая колонка: крупная метрика + редакционные строки с разделителями */}
         <div className="min-w-0 lg:col-span-6">
@@ -85,7 +85,7 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
                         key={i}
                         className="flex items-start gap-2.5 rounded-xl bg-paper p-3 text-[0.875rem] ring-1 ring-line"
                       >
-                        <span className="num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.75rem] font-bold text-white">
+                        <span className="num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.75rem] font-bold text-obsidian">
                           {i + 1}
                         </span>
                         <span className="font-medium text-ink">{step.label}</span>
@@ -110,7 +110,7 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
                     <div
                       className={cn(
                         'h-full rounded-full',
-                        ch.priority === 'Основной' ? 'bg-accent' : 'bg-ink/40',
+                        ch.priority === 'Основной' ? 'bg-accent' : 'bg-white/20',
                       )}
                       style={{ width: `${(ch.mentions / 48) * 100}%` }}
                     />
@@ -256,7 +256,7 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
             scene.id === 'collaboration-card' ? (
               <div className="space-y-4">
                 <div className="rounded-[1.75rem] bg-paper-deep/90 p-2 ring-1 ring-line">
-                  <div className="overflow-hidden rounded-[calc(1.75rem-0.5rem)] bg-ink shadow-float ring-1 ring-ink/15">
+                  <div className="overflow-hidden rounded-[calc(1.75rem-0.5rem)] bg-ink shadow-float ring-1 ring-white/15">
                     {/* eslint-disable-next-line @next/next/no-img-element -- локальный мокап карты MyCap Card */}
                     <img
                       src={assetPath('/app-screens/mycap-card-front.jpg')}

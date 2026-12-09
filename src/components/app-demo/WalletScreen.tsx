@@ -176,7 +176,7 @@ export function WalletScreen({ state, dispatch }: WalletScreenProps) {
                 className={cn(
                   'min-h-9 rounded-full px-3 text-[0.75rem] font-semibold transition-colors',
                   active
-                    ? 'bg-ink text-white'
+                    ? 'bg-accent text-obsidian font-bold'
                     : 'bg-paper text-ink ring-1 ring-line hover:ring-line-strong',
                   disabled && 'cursor-not-allowed opacity-45',
                 )}
@@ -245,7 +245,7 @@ export function WalletScreen({ state, dispatch }: WalletScreenProps) {
                 <button
                   type="button"
                   onClick={() => dispatch({ type: 'setContribution', amount: w.maxSafeContribution })}
-                  className="mt-2.5 inline-flex min-h-9 items-center rounded-full bg-surface px-3.5 text-[0.75rem] font-semibold text-deficit-ink ring-1 ring-deficit/25 transition-colors hover:bg-white"
+                  className="mt-2.5 inline-flex min-h-9 items-center rounded-full bg-surface px-3.5 text-[0.75rem] font-semibold text-deficit-ink ring-1 ring-deficit/25 transition-colors hover:bg-surface-soft"
                 >
                   Снизить взнос до {formatMoney(w.maxSafeContribution)}
                 </button>
@@ -272,7 +272,7 @@ export function WalletScreen({ state, dispatch }: WalletScreenProps) {
           className={cn(
             'flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-[0.9375rem] font-semibold transition-colors',
             canConfirm
-              ? 'bg-accent text-white hover:bg-accent-strong active:scale-[0.99]'
+              ? 'bg-accent text-obsidian hover:bg-accent-strong active:scale-[0.99]'
               : 'cursor-not-allowed bg-paper-deep text-ink-3',
           )}
         >
@@ -298,7 +298,7 @@ export function WalletScreen({ state, dispatch }: WalletScreenProps) {
             <button
               type="button"
               onClick={() => dispatch({ type: 'navigate', screen: 'journal' })}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-[0.75rem] font-semibold text-growth-ink ring-1 ring-growth/20 hover:bg-white"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-[0.75rem] font-semibold text-growth-ink ring-1 ring-growth/20 hover:bg-surface-soft"
             >
               Квитанция
               <ArrowRight aria-hidden="true" size={13} strokeWidth={2} />

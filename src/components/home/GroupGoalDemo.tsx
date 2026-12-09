@@ -76,7 +76,7 @@ export function GroupGoalDemo({ contribution, onContribution }: GroupGoalDemoPro
               >
                 {myPct > 0 ? (
                   <div
-                    className="flex items-center overflow-hidden rounded-l-[0.625rem] bg-accent px-3 text-[0.8125rem] font-semibold text-white transition-[width] duration-500 ease-out-soft"
+                    className="flex items-center overflow-hidden rounded-l-[0.625rem] bg-accent px-3 text-[0.8125rem] font-semibold text-obsidian transition-[width] duration-500 ease-out-soft"
                     style={{ width: `${myPct}%` }}
                   >
                     <span className="truncate">
@@ -86,7 +86,7 @@ export function GroupGoalDemo({ contribution, onContribution }: GroupGoalDemoPro
                 ) : null}
                 <div
                   className={cn(
-                    'flex items-center overflow-hidden bg-growth px-3 text-[0.8125rem] font-semibold text-white transition-[width] duration-500 ease-out-soft',
+                    'flex items-center overflow-hidden bg-growth px-3 text-[0.8125rem] font-semibold text-obsidian transition-[width] duration-500 ease-out-soft',
                     myPct > 0 ? 'ml-[3px] rounded-r-[0.625rem]' : 'rounded-[0.625rem]',
                   )}
                   style={{ width: `${friendPct}%` }}
@@ -124,7 +124,7 @@ export function GroupGoalDemo({ contribution, onContribution }: GroupGoalDemoPro
                       onClick={() => onContribution(val)}
                       className={cn(
                         'min-h-10 rounded-full px-3.5 text-[0.8125rem] font-semibold transition-colors duration-300 ease-out-soft',
-                        active ? 'bg-reserve text-ink' : 'bg-white/10 text-white/85 hover:bg-white/15',
+                        active ? 'bg-reserve text-obsidian' : 'bg-white/10 text-white/85 hover:bg-white/15',
                       )}
                     >
                       <span className="num">{val} BYN</span>
@@ -152,7 +152,7 @@ export function GroupGoalDemo({ contribution, onContribution }: GroupGoalDemoPro
                     onClick={() => setView('owner')}
                     className={cn(
                       'inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[0.875rem] font-semibold transition-colors duration-300 ease-out-soft',
-                      view === 'owner' ? 'bg-white text-ink' : 'text-white/75 hover:text-white',
+                      view === 'owner' ? 'bg-accent text-obsidian font-bold' : 'text-white/75 hover:text-white',
                     )}
                   >
                     <Eye size={15} strokeWidth={1.85} aria-hidden="true" />
@@ -167,7 +167,7 @@ export function GroupGoalDemo({ contribution, onContribution }: GroupGoalDemoPro
                     onClick={() => setView('friend')}
                     className={cn(
                       'inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[0.875rem] font-semibold transition-colors duration-300 ease-out-soft',
-                      view === 'friend' ? 'bg-reserve text-ink' : 'text-white/75 hover:text-white',
+                      view === 'friend' ? 'bg-reserve text-obsidian' : 'text-white/75 hover:text-white',
                     )}
                   >
                     <Users size={15} strokeWidth={1.85} aria-hidden="true" />

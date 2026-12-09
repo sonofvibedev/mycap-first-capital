@@ -14,9 +14,9 @@ import { SourceTag } from '@/components/ui/SourceTag'
 import { formatPercent } from '@/components/ui/format'
 
 const PRIORITY_STYLE: Record<ChannelMetric['priority'], string> = {
-  Основной: 'bg-accent text-white',
+  Основной: 'bg-accent text-obsidian',
   Тест: 'bg-paper-deep text-ink ring-1 ring-line-strong',
-  Органический: 'bg-reserve text-ink',
+  Органический: 'bg-reserve text-obsidian',
 }
 
 /**
@@ -75,7 +75,7 @@ export function ChannelsAndAdPostSection() {
                       <div
                         className={cn(
                           'h-full rounded-full transition-[width] duration-500 ease-out-soft',
-                          ch.priority === 'Основной' ? 'bg-accent' : ch.priority === 'Органический' ? 'bg-growth' : 'bg-ink/70',
+                          ch.priority === 'Основной' ? 'bg-accent' : ch.priority === 'Органический' ? 'bg-growth' : 'bg-obsidian/80',
                         )}
                         style={{ width: `${barWidth}%` }}
                       />
@@ -161,8 +161,8 @@ export function ChannelsAndAdPostSection() {
                   className={cn(
                     'mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[0.8125rem] font-semibold transition-colors',
                     simulateSpend
-                      ? 'bg-reserve text-ink'
-                      : 'bg-paper-deep text-ink hover:bg-ink hover:text-white',
+                      ? 'bg-reserve text-obsidian'
+                      : 'bg-paper-deep text-ink hover:bg-surface-soft hover:text-ink',
                   )}
                 >
                   <Sparkles size={15} strokeWidth={1.75} />

@@ -12,40 +12,43 @@
   /* ---------- Шрифты ---------- */
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* ---------- Цвета: Nordic Fintech (Графит · Изумруд · Шампань-золото) ---------- */
+  /* ---------- Цвета: Obsidian Emerald Fintech (Обсидиан · Изумруд · Шампань-золото) ---------- */
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-white: #ffffff;
   --color-black: #000000;
 
-  --color-paper: #f4f6f8;        /* фон холста: холодно-светлая платина */
-  --color-paper-deep: #e6ebf1;   /* чередующиеся полосы, треки графиков */
-  --color-surface: #ffffff;      /* карточки, квитанции, экраны прототипа */
-  --color-surface-soft: #f9fafc; /* мягкие вложенные панели (Double-Bezel) */
-  --color-line: rgb(15 23 42 / 0.09);        /* тонкие границы и разделители */
-  --color-line-strong: rgb(15 23 42 / 0.18); /* оси графиков, активные границы */
+  --color-obsidian: #050908;      /* глубочайший обсидиан: подложки, рамка смартфона, текст на ярких кнопках */
+  --color-obsidian-card: #0b1512; /* выделенные тёмно-изумрудные spotlight-блоки */
 
-  --color-ink: #0f172a;     /* основной текст, тёмные экраны (глубокий полночный графит, 16.1:1 на paper) */
-  --color-ink-2: #334155;   /* второстепенный текст (9.1:1 на paper) */
-  --color-ink-3: #475569;   /* подписи, метаданные (6.5:1 на paper, 5.9:1 на paper-deep) */
+  --color-paper: #060a09;        /* фон холста: глубокий обсидиан с едва заметным изумрудным подтоном */
+  --color-paper-deep: #0b1210;   /* чередующиеся полосы, треки графиков, углублённые слоты */
+  --color-surface: #0f1715;      /* основные карточки, бенто-блоки, экраны прототипа */
+  --color-surface-soft: #15211e; /* вложенные панели (Double-Bezel), поля ввода, hover-состояния */
+  --color-line: rgb(255 255 255 / 0.08);         /* тонкие стеклянные границы и разделители */
+  --color-line-strong: rgb(52 211 153 / 0.30);   /* активные и фокусные границы с изумрудным бликом */
 
-  --color-accent: #0f766e;        /* финтех-изумруд: белая кнопка 5.4:1 и текст на paper 5.0:1 */
-  --color-accent-strong: #115e59; /* hover/active (7.0:1 с белым) */
-  --color-accent-soft: #ccfbf1;   /* мягкий мятно-изумрудный тинт */
-  --color-accent-vivid: #10b981;  /* яркая изумрудная точка логотипа MyCap. и акценты на bg-ink (8.1:1) */
+  --color-ink: #f4f7f6;     /* основной текст на тёмном холсте (17.8:1 на paper, 16.4:1 на surface) */
+  --color-ink-2: #c5d1cd;   /* второстепенный текст (12.1:1 на paper) */
+  --color-ink-3: #8ca39c;   /* подписи, метаданные (6.9:1 на paper, 5.8:1 на surface) */
 
-  --color-reserve: #d4a853;      /* шампань-золото в тон EMV-чипу карты (8.0:1 на bg-ink) */
-  --color-reserve-soft: #fef3c7; /* мягкий золотистый фон плашек резерва */
-  --color-reserve-ink: #78350f;  /* текст на reserve-soft (9.1:1) и reserve (4.6:1) */
-  --color-deficit: #dc2626;      /* кораллово-красный дефицит (4.8:1 с белым) */
-  --color-deficit-ink: #991b1b;  /* дефицит для мелкого текста (8.2:1 на paper, 7.4:1 на deficit-soft) */
-  --color-deficit-soft: #fee2e2; /* тинт под дефицит */
-  --color-deficit-on-dark: #fca5a5; /* дефицит на bg-ink (10.6:1) */
-  --color-growth: #10b981;       /* изумрудный индикатор роста/подтверждения */
-  --color-growth-ink: #065f46;   /* для мелкого текста (7.0:1 на paper, 6.9:1 на growth-soft) */
-  --color-growth-soft: #d1fae5;  /* тинт под рост */
-  --color-on-dark-2: #cbd5e1;    /* вторичный текст на bg-ink (11.5:1) */
+  --color-accent: #10b981;        /* фирменный финтех-изумруд: с text-obsidian 8.3:1, текст на paper 7.6:1 */
+  --color-accent-strong: #34d399; /* яркий изумрудный hover/active на тёмных поверхностях */
+  --color-accent-soft: rgb(16 185 129 / 0.14); /* полупрозрачная изумрудная подложка плашек */
+  --color-accent-vivid: #34d399;  /* светящаяся изумрудная точка логотипа MyCap. и акценты (10.4:1) */
+
+  --color-reserve: #e5b95c;      /* шампань-золото в тон EMV-чипу карты и логотипу (10.5:1 на paper) */
+  --color-reserve-soft: rgb(229 185 92 / 0.14); /* стеклянная золотистая плашка резерва */
+  --color-reserve-ink: #fde68a;  /* светлое золото для мелкого текста на reserve-soft (14.2:1) */
+  --color-deficit: #f87171;      /* кораллово-красный дефицит на тёмном */
+  --color-deficit-ink: #fecaca;  /* дефицит для мелкого текста (13.4:1 на paper) */
+  --color-deficit-soft: rgb(248 113 113 / 0.15); /* тинт под дефицит */
+  --color-deficit-on-dark: #fca5a5; /* дефицит на выделенных блоках */
+  --color-growth: #34d399;       /* изумрудный индикатор роста/подтверждения */
+  --color-growth-ink: #a7f3d0;   /* для мелкого текста (14.1:1 на paper) */
+  --color-growth-soft: rgb(52 211 153 / 0.15); /* тинт под рост */
+  --color-on-dark-2: #b8c7c2;    /* вторичный текст на тёмных карточках (10.8:1) */
 
   /* ---------- Типографическая шкала (используй утилиты type-*) ---------- */
   --text-meta: 0.8125rem;
@@ -80,6 +83,12 @@
     font-size: 1.0625rem;
     line-height: 1.6;
     font-feature-settings: "kern" 1;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(ellipse 80% 42% at 50% -8%, rgb(16 185 129 / 0.12), transparent 68%),
+      radial-gradient(rgb(255 255 255 / 0.032) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4 {
@@ -93,8 +102,8 @@
   }
 
   ::selection {
-    background: var(--color-accent-soft);
-    color: var(--color-ink);
+    background: rgb(16 185 129 / 0.28);
+    color: #ffffff;
   }
 
   :focus-visible {
@@ -201,36 +210,52 @@
   font-weight: 650;
 }
 
+/* Стеклянная карточка (Velora / Uplinq) */
+@utility glass-card {
+  background-color: rgb(15 23 21 / 0.78);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 18px 40px -16px rgb(0 0 0 / 0.65);
+}
+
+/* Деликатное изумрудное верхнее свечение */
+@utility ambient-emerald {
+  background-image: radial-gradient(95% 70% at 50% 0%, rgb(16 185 129 / 0.16), transparent 68%);
+}
+
 /* Штриховка «нетрогаемых» обязательных расходов */
 @utility bg-hatch {
   background-color: var(--color-paper-deep);
   background-image: repeating-linear-gradient(
     -45deg,
-    rgb(15 23 42 / 0.14) 0 1.5px,
+    rgb(255 255 255 / 0.11) 0 1.5px,
     transparent 1.5px 6px
   );
 }
 
-/* Мягкая студийная тень для поверхностей (без жёстких краёв) */
+/* Мягкая студийная тень для тёмных поверхностей (со спекулярной кромкой) */
 @utility shadow-soft {
   box-shadow:
-    0 1px 2px rgb(15 23 42 / 0.04),
-    0 12px 32px -12px rgb(15 23 42 / 0.12);
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 2px 6px rgb(0 0 0 / 0.35),
+    0 16px 36px -14px rgb(0 0 0 / 0.65);
 }
 @utility shadow-float {
   box-shadow:
-    0 2px 4px rgb(15 23 42 / 0.05),
-    0 28px 56px -20px rgb(15 23 42 / 0.24);
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 4px 12px rgb(0 0 0 / 0.45),
+    0 28px 64px -18px rgb(0 0 0 / 0.85);
 }
 
-/* Скримы для текста поверх фото (глубокий графит #0F172A) */
+/* Скримы для текста поверх фото (глубокий обсидиан #050908) */
 @utility scrim-hero {
   background:
-    linear-gradient(to top, rgb(15 23 42 / 0.95) 0%, rgb(15 23 42 / 0.68) 45%, rgb(15 23 42 / 0.22) 82%),
-    linear-gradient(to right, rgb(15 23 42 / 0.72) 0%, rgb(15 23 42 / 0.18) 60%);
+    linear-gradient(to top, rgb(5 9 8 / 0.96) 0%, rgb(5 9 8 / 0.72) 45%, rgb(5 9 8 / 0.30) 82%),
+    linear-gradient(to right, rgb(5 9 8 / 0.82) 0%, rgb(5 9 8 / 0.25) 60%);
 }
 @utility scrim-bottom {
-  background: linear-gradient(to top, rgb(15 23 42 / 0.9) 0%, rgb(15 23 42 / 0.38) 45%, rgb(15 23 42 / 0) 75%);
+  background: linear-gradient(to top, rgb(5 9 8 / 0.92) 0%, rgb(5 9 8 / 0.44) 45%, rgb(5 9 8 / 0) 75%);
 }
 
 /* Перфорированный край квитанции */
@@ -299,22 +324,22 @@
   height: 1.75rem;
   margin-top: -0.625rem;
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-accent-vivid);
   border: 0;
   box-shadow:
-    0 0 0 1px rgb(24 34 53 / 0.14),
-    0 6px 16px -4px rgb(24 34 53 / 0.35);
+    0 0 0 3px var(--color-obsidian),
+    0 0 18px rgb(16 185 129 / 0.55);
   transition: transform 0.3s var(--ease-spring);
 }
 .mc-range::-moz-range-thumb {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-accent-vivid);
   border: 0;
   box-shadow:
-    0 0 0 1px rgb(24 34 53 / 0.14),
-    0 6px 16px -4px rgb(24 34 53 / 0.35);
+    0 0 0 3px var(--color-obsidian),
+    0 0 18px rgb(16 185 129 / 0.55);
 }
 .mc-range:active::-webkit-slider-thumb {
   transform: scale(1.12);
@@ -344,7 +369,7 @@
   background-color: var(--color-paper-deep);
   background-image: repeating-linear-gradient(
     -45deg,
-    rgb(24 34 53 / 0.2) 0 1.25px,
+    rgb(255 255 255 / 0.16) 0 1.25px,
     transparent 1.25px 5px
   );
 }
@@ -353,11 +378,11 @@
 }
 .mc-cell[data-kind="reserve"] {
   background-color: var(--color-reserve);
-  box-shadow: inset 0 0 0 1px rgb(24 34 53 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 }
 .mc-cell[data-kind="spent"] {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1.5px rgb(24 34 53 / 0.28);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.22);
   transform: scale(0.82);
 }
 .mc-cell[data-kind="deficit"] {
@@ -487,6 +512,16 @@
     padding: 0.25rem 0.75rem !important;
     font-size: 0.75rem !important;
   }
+}
+
+/* ================= Выделенная тёмно-изумрудная поверхность bg-ink ================= */
+/* Вне @layer utilities, чтобы гарантированно перекрывать сгенерированный Tailwind bg-ink (#f4f7f6) */
+.bg-ink {
+  background-color: #0b1512;
+  background-image: radial-gradient(120% 90% at 50% 0%, rgb(16 185 129 / 0.14), transparent 65%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    0 0 0 1px rgb(16 185 129 / 0.16);
 }
 
 /* ================= Доступность движения ================= */

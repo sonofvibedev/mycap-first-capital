@@ -37,7 +37,7 @@ export function ScenesTocModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="toc-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-3 backdrop-blur-sm sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/80 p-3 backdrop-blur-sm sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -86,7 +86,7 @@ export function ScenesTocModal({
                 className={cn(
                   'min-h-[38px] rounded-full px-3.5 text-[0.8125rem] font-semibold transition-colors',
                   active
-                    ? 'bg-accent text-white'
+                    ? 'bg-accent text-obsidian'
                     : 'bg-paper text-ink ring-1 ring-line hover:ring-line-strong',
                 )}
               >

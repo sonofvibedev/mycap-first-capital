@@ -80,7 +80,7 @@ export function SpeakerPanel({
           onClick={() => onTabChange('reserve')}
           className={cn(
             'min-h-[42px] rounded-xl px-3 text-[0.8125rem] font-semibold transition-colors',
-            activeTab === 'reserve' ? 'bg-reserve text-reserve-ink' : 'bg-white/10 text-white hover:bg-white/15',
+            activeTab === 'reserve' ? 'bg-reserve text-obsidian font-bold' : 'bg-white/10 text-white hover:bg-white/15',
           )}
         >
           Резерв FAQ ({RESERVE_QA.length})
@@ -125,7 +125,7 @@ export function SpeakerPanel({
               <Link
                 href="/faq"
                 prefetch={false}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-reserve px-3.5 py-1.5 text-[0.8125rem] font-bold text-reserve-ink transition-opacity hover:opacity-90"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-reserve px-3.5 py-1.5 text-[0.8125rem] font-bold text-obsidian transition-opacity hover:opacity-90"
               >
                 <HelpCircle size={14} strokeWidth={1.9} aria-hidden="true" />
                 Все вопросы (/faq)

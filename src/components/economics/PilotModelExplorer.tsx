@@ -160,7 +160,7 @@ export function PilotModelExplorer() {
   if (!yTicks.includes(0)) yTicks.push(0)
 
   // Подписи прямо у правых концов кривых (с небольшим разведением по вертикали при пересечении)
-  const scenarioColors = ['#B54D3C', '#2B4C7E', '#2E6F5E'] as const
+  const scenarioColors = ['#F87171', '#E5B95C', '#34D399'] as const
   const monthProgress = ((selectedMonth - 1) / (FORECAST_MONTHS - 1)) * 100
 
   // Ключевые маркеры Базового сценария (19-й и 54-й мес.)
@@ -213,7 +213,7 @@ export function PilotModelExplorer() {
               <button
                 type="button"
                 onClick={resetToScenario}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-reserve/70 px-4 py-2 text-[0.875rem] font-semibold text-ink transition-colors hover:bg-reserve"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-reserve/70 px-4 py-2 text-[0.875rem] font-semibold text-obsidian transition-colors hover:bg-reserve"
               >
                 <RotateCcw size={15} strokeWidth={1.75} />
                 Сбросить к сценарию
@@ -226,7 +226,7 @@ export function PilotModelExplorer() {
               className={cn(
                 'inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-[0.875rem] font-semibold ring-1 transition-colors',
                 showEditor
-                  ? 'bg-accent text-white ring-accent'
+                  ? 'bg-accent text-obsidian ring-accent'
                   : 'bg-paper text-ink ring-line hover:bg-paper-deep',
               )}
             >
@@ -312,8 +312,8 @@ export function PilotModelExplorer() {
           </div>
         ) : null}
 
-        {/* Интерактивный 60-месячный график (инлайн-SVG) */}
-        <div className="mt-8 overflow-x-auto">
+        {/* Интерактивный 60-месячный график (инлайн-SVG в стиле Dark Obsidian Cash Flow) */}
+        <div className="mt-8 overflow-x-auto rounded-[1.5rem] bg-obsidian p-4 ring-1 ring-white/10">
           <svg
             viewBox={`0 0 ${W} ${H}`}
             role="img"
@@ -331,9 +331,9 @@ export function PilotModelExplorer() {
                     x2={W - padR}
                     y1={y}
                     y2={y}
-                    stroke="#182235"
-                    strokeOpacity={isZero ? 0.65 : 0.08}
-                    strokeWidth={isZero ? 1.75 : 1}
+                    stroke="#FFFFFF"
+                    strokeOpacity={isZero ? 0.42 : 0.08}
+                    strokeWidth={isZero ? 1.5 : 1}
                     strokeDasharray={isZero ? undefined : '4 4'}
                   />
                   <text
@@ -342,7 +342,7 @@ export function PilotModelExplorer() {
                     textAnchor="end"
                     fontSize="11"
                     fontWeight={isZero ? 700 : 500}
-                    fill={isZero ? '#0F1C3F' : '#5A647B'}
+                    fill={isZero ? '#F4F7F6' : '#8CA39C'}
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {tick === 0 ? '0 BYN' : `${formatNumber(tick / 1000, 0)} тыс.`}
@@ -362,8 +362,8 @@ export function PilotModelExplorer() {
                     x2={x}
                     y1={padT}
                     y2={padT + plotH}
-                    stroke="#182235"
-                    strokeOpacity={isBaseMilestone ? 0.16 : 0.06}
+                    stroke="#FFFFFF"
+                    strokeOpacity={isBaseMilestone ? 0.2 : 0.06}
                     strokeDasharray={isBaseMilestone ? '3 3' : undefined}
                   />
                   <text
@@ -372,7 +372,7 @@ export function PilotModelExplorer() {
                     textAnchor="middle"
                     fontSize="11"
                     fontWeight={isBaseMilestone ? 700 : 500}
-                    fill={isBaseMilestone ? '#2B4C7E' : '#4B586E'}
+                    fill={isBaseMilestone ? '#34D399' : '#8CA39C'}
                     style={{ fontVariantNumeric: 'tabular-nums' }}
                   >
                     {m}м
@@ -422,7 +422,7 @@ export function PilotModelExplorer() {
                 <path
                   d={buildPath(activeModel.rows)}
                   fill="none"
-                  stroke="#182235"
+                  stroke="#F4F7F6"
                   strokeWidth={3.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -432,7 +432,7 @@ export function PilotModelExplorer() {
                   y={Math.max(padT + 14, Math.min(padT + plotH - 8, yOfCash(activeModel.finalCash) - 10))}
                   fontSize="11.5"
                   fontWeight={700}
-                  fill="#182235"
+                  fill="#F4F7F6"
                   style={{ fontVariantNumeric: 'tabular-nums' }}
                 >
                   Ваш расчёт ({formatCompactByn(activeModel.finalCash)})
@@ -447,8 +447,8 @@ export function PilotModelExplorer() {
                   cx={xOfMonth(19)}
                   cy={yOfCash(baseM19.cash)}
                   r={5}
-                  fill="#E4C57A"
-                  stroke="#2B4C7E"
+                  fill="#E5B95C"
+                  stroke="#050908"
                   strokeWidth={2}
                 />
                 <text
@@ -457,7 +457,7 @@ export function PilotModelExplorer() {
                   textAnchor="middle"
                   fontSize="10.5"
                   fontWeight={700}
-                  fill="#2B4C7E"
+                  fill="#FDE68A"
                 >
                   19м: мес. плюс (База)
                 </text>
@@ -470,8 +470,8 @@ export function PilotModelExplorer() {
                   cx={xOfMonth(54)}
                   cy={yOfCash(baseM54.cash)}
                   r={5.5}
-                  fill="#2E6F5E"
-                  stroke="#FFFFFF"
+                  fill="#34D399"
+                  stroke="#050908"
                   strokeWidth={2}
                 />
                 <text
@@ -480,7 +480,7 @@ export function PilotModelExplorer() {
                   textAnchor="end"
                   fontSize="10.5"
                   fontWeight={700}
-                  fill="#235749"
+                  fill="#A7F3D0"
                 >
                   54м: окупаемость (База)
                 </text>
@@ -493,15 +493,16 @@ export function PilotModelExplorer() {
               x2={xOfMonth(selectedMonth)}
               y1={padT}
               y2={padT + plotH}
-              stroke="#182235"
+              stroke="#34D399"
+              strokeOpacity={0.55}
               strokeWidth={1.75}
             />
             <circle
               cx={xOfMonth(selectedMonth)}
               cy={yOfCash(monthRow.cash)}
               r={6.5}
-              fill={monthRow.cash >= 0 ? '#2E6F5E' : '#B54D3C'}
-              stroke="#FFFFFF"
+              fill={monthRow.cash >= 0 ? '#34D399' : '#F87171'}
+              stroke="#050908"
               strokeWidth={2}
             />
           </svg>
@@ -514,7 +515,7 @@ export function PilotModelExplorer() {
               Детализация по месяцу:{' '}
               <span className="num text-lg font-bold text-accent">{selectedMonth}-й месяц</span>
               {selectedMonth <= 3 ? (
-                <span className="ml-2 rounded-full bg-reserve/70 px-2.5 py-0.5 text-xs font-semibold text-ink">
+                <span className="ml-2 rounded-full bg-reserve/70 px-2.5 py-0.5 text-xs font-semibold text-obsidian">
                   Период пилота
                 </span>
               ) : null}

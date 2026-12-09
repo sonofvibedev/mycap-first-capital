@@ -140,7 +140,7 @@ export function NextChapters() {
                 <div className="flex justify-end md:col-span-1">
                   <span
                     aria-hidden="true"
-                    className="flex size-10 items-center justify-center rounded-full bg-surface text-ink ring-1 ring-line transition-transform duration-500 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-accent group-hover:text-white group-hover:ring-accent"
+                    className="flex size-10 items-center justify-center rounded-full bg-surface text-ink ring-1 ring-line transition-transform duration-500 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-accent group-hover:text-obsidian group-hover:ring-accent"
                   >
                     <ArrowUpRight size={18} strokeWidth={1.75} />
                   </span>

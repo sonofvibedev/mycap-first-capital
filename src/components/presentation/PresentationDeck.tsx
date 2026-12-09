@@ -375,7 +375,7 @@ export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
               type="button"
               onClick={goNext}
               disabled={index === total - 1}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-accent px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40 sm:flex-initial"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-accent px-6 text-[0.9375rem] font-semibold text-obsidian transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-40 sm:flex-initial"
             >
               Дальше
               <ChevronRight size={18} strokeWidth={1.85} aria-hidden="true" />
@@ -402,7 +402,7 @@ export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
                     active
                       ? 'bg-accent ring-2 ring-accent/25'
                       : i < index
-                        ? 'bg-ink/40 hover:bg-ink'
+                        ? 'bg-white/20 hover:bg-accent'
                         : 'bg-paper-deep hover:bg-line-strong',
                   )}
                 />

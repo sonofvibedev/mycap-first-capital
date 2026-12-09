@@ -61,7 +61,7 @@ export function DeepLinksBar({
                   ? 'bg-surface text-ink hover:bg-paper'
                   : 'bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15'
                 : isPrimary
-                  ? 'bg-accent text-white hover:bg-accent-strong'
+                  ? 'bg-accent text-obsidian hover:bg-accent-strong'
                   : 'bg-surface text-ink ring-1 ring-line hover:bg-paper-deep hover:ring-line-strong',
             )}
           >
@@ -255,6 +255,8 @@ export function AppScreenPreview({
         <img
           src={assetPath(srcPath)}
           alt={alt}
+          width={736}
+          height={1656}
           onError={() => setImgError(true)}
           className={cn('block h-auto w-full', imgError && 'hidden')}
         />

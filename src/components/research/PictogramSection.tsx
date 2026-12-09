@@ -35,13 +35,13 @@ function buildCells(stat: (typeof PICTOGRAM_STATS)[number]): PersonCell[] {
 
 const SLICE_STYLE: Record<SliceColor, { cell: string; legend: string; marker: 'solid' | 'ring' | 'dash' }> = {
   cobalt: {
-    cell: 'bg-accent text-white shadow-[inset_0_0_0_1px_rgb(30_64_175/0.25)]',
+    cell: 'bg-accent text-obsidian shadow-[inset_0_0_0_1px_rgb(5_9_8/0.25)]',
     legend: 'bg-accent',
     marker: 'solid',
   },
   amber: {
-    cell: 'bg-reserve text-ink shadow-[inset_0_0_0_1.5px_rgb(15_28_63/0.28)]',
-    legend: 'bg-reserve ring-1 ring-ink/25',
+    cell: 'bg-reserve text-obsidian shadow-[inset_0_0_0_1px_rgb(5_9_8/0.25)]',
+    legend: 'bg-reserve ring-1 ring-white/20',
     marker: 'ring',
   },
   muted: {

@@ -8,8 +8,8 @@ import { W } from './model'
 
 const FIXED = [
   { id: 'metro', label: 'Метро', detail: '10 поездок', amount: W.metro, swatch: 'bg-ink' },
-  { id: 'groceries', label: 'Продукты', detail: '8 базовых позиций', amount: W.groceries, swatch: 'bg-ink-2' },
-  { id: 'gap', label: 'Запас', detail: 'на разницу цены', amount: W.priceGap, swatch: 'bg-ink-3' },
+  { id: 'groceries', label: 'Продукты', detail: '8 базовых позиций', amount: W.groceries, swatch: 'bg-white/35' },
+  { id: 'gap', label: 'Запас', detail: 'на разницу цены', amount: W.priceGap, swatch: 'bg-white/20' },
 ] as const
 
 /** Визуальный разбор «100 BYN до выплаты» и сценарий срочной траты. */
@@ -96,10 +96,10 @@ export function ProblemBreakdown() {
             </svg>
             <p className="eyebrow text-ink-3">Свободные 50 BYN в примере</p>
             <div className="mt-3 flex h-12 gap-[3px] overflow-hidden rounded-[0.75rem]">
-              <div className="flex items-center bg-accent px-3 text-[0.8125rem] font-semibold text-white" style={{ width: freePct(W.defaultContribution) }}>
+              <div className="flex items-center bg-accent px-3 text-[0.8125rem] font-semibold text-obsidian" style={{ width: freePct(W.defaultContribution) }}>
                 Поездка&nbsp;<span className="num">{W.defaultContribution}</span>
               </div>
-              <div className="flex flex-1 items-center bg-reserve px-3 text-[0.8125rem] font-semibold text-ink">
+              <div className="flex flex-1 items-center bg-reserve px-3 text-[0.8125rem] font-semibold text-obsidian">
                 Резерв&nbsp;<span className="num">{W.defaultReserve}</span>
               </div>
             </div>

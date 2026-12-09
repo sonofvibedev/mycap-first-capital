@@ -3,6 +3,7 @@ import { Download, ExternalLink, FileSpreadsheet, FileText, Globe, ShieldCheck }
 import { PHOTO_ALTS, PHOTOS, assetPath } from '@/data/assets'
 import { MATERIAL_ITEMS } from '@/data/materials'
 import type { MaterialItem } from '@/data/types'
+import { IconBadge } from '@/components/ui/FintechIcons'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
 import { SourceTag } from '@/components/ui/SourceTag'
@@ -149,10 +150,10 @@ export default function MaterialsPage() {
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2.5">
-                            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-paper text-accent">
+                            <IconBadge tone={item.kind === 'data' ? 'gold' : 'emerald'} size="sm">
                               <KindIcon kind={item.kind} />
-                            </span>
-                            <span className="num rounded-full bg-paper-deep px-3 py-1 text-[0.75rem] font-semibold text-ink">
+                            </IconBadge>
+                            <span className="num rounded-full bg-paper-deep px-3 py-1 text-[0.75rem] font-semibold text-ink ring-1 ring-line">
                               {item.format}
                             </span>
                             <span className="truncate font-mono text-[0.75rem] text-ink-3">{item.fileName}</span>
@@ -168,7 +169,7 @@ export default function MaterialsPage() {
                               href={href}
                               target="_blank"
                               rel="noopener"
-                              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-accent px-5 text-[0.875rem] font-semibold text-white transition-colors hover:bg-accent-strong"
+                              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-accent px-5 text-[0.875rem] font-semibold text-obsidian transition-colors hover:bg-accent-strong"
                             >
                               Открыть
                               <ExternalLink size={15} strokeWidth={1.85} aria-hidden="true" />
@@ -180,7 +181,7 @@ export default function MaterialsPage() {
                             className={
                               openInline
                                 ? 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-paper px-5 text-[0.875rem] font-semibold text-ink ring-1 ring-line transition-colors hover:ring-line-strong'
-                                : 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-5 text-[0.875rem] font-semibold text-white transition-colors hover:bg-accent'
+                                : 'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-accent px-5 text-[0.875rem] font-bold text-obsidian transition-colors hover:bg-accent-vivid'
                             }
                           >
                             Скачать

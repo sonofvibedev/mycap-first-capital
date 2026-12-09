@@ -35,7 +35,7 @@ export function GoalsScreen({ state, dispatch }: GoalsScreenProps) {
             className={cn(
               'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-2.5 text-[0.8125rem] font-semibold transition-colors',
               state.perspective === 'owner'
-                ? 'bg-ink text-white shadow-soft'
+                ? 'bg-accent text-obsidian font-bold shadow-soft'
                 : 'text-ink-2 hover:text-ink',
             )}
           >
@@ -50,7 +50,7 @@ export function GoalsScreen({ state, dispatch }: GoalsScreenProps) {
             className={cn(
               'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-2.5 text-[0.8125rem] font-semibold transition-colors',
               state.perspective === 'friend'
-                ? 'bg-reserve text-reserve-ink shadow-soft'
+                ? 'bg-reserve text-obsidian font-bold shadow-soft'
                 : 'text-ink-2 hover:text-ink',
             )}
           >
@@ -92,7 +92,7 @@ export function GoalsScreen({ state, dispatch }: GoalsScreenProps) {
         >
           {myPct > 0 ? (
             <div
-              className="flex items-center justify-center overflow-hidden rounded-l-[0.375rem] bg-accent px-1 text-[0.6875rem] font-semibold text-white transition-[width] duration-300 ease-out-soft"
+              className="flex items-center justify-center overflow-hidden rounded-l-[0.375rem] bg-accent px-1 text-[0.6875rem] font-semibold text-obsidian transition-[width] duration-300 ease-out-soft"
               style={{ width: `${myPct}%` }}
             >
               <span className="truncate num">Вы · {goal.mine}</span>
@@ -100,7 +100,7 @@ export function GoalsScreen({ state, dispatch }: GoalsScreenProps) {
           ) : null}
           <div
             className={cn(
-              'flex items-center overflow-hidden bg-growth px-2 text-[0.75rem] font-semibold text-white transition-[width] duration-300 ease-out-soft',
+              'flex items-center overflow-hidden bg-growth px-2 text-[0.75rem] font-semibold text-obsidian transition-[width] duration-300 ease-out-soft',
               myPct > 0 ? 'ml-0.5 rounded-r-[0.375rem]' : 'rounded-[0.375rem]',
             )}
             style={{ width: `${friendPct}%` }}
@@ -170,7 +170,7 @@ export function GoalsScreen({ state, dispatch }: GoalsScreenProps) {
                   onClick={() => dispatch({ type: 'setContribution', amount: val })}
                   className={cn(
                     'min-h-8 rounded-full px-2.5 text-[0.75rem] font-semibold transition-colors',
-                    active ? 'bg-accent text-white' : 'bg-paper text-ink ring-1 ring-line',
+                    active ? 'bg-accent text-obsidian' : 'bg-paper text-ink ring-1 ring-line',
                     disabled && 'cursor-not-allowed opacity-45',
                   )}
                 >

@@ -30,7 +30,13 @@ export interface SourceTagProps {
 
 function Glyph({ kind, tone }: { kind: (typeof STATUS_META)[DataStatusTag]['glyph']; tone: 'light' | 'dark' }) {
   const color =
-    kind === 'dot' ? (tone === 'dark' ? 'text-reserve' : 'text-accent') : tone === 'dark' ? 'text-white' : 'text-ink'
+    kind === 'dot'
+      ? tone === 'dark'
+        ? 'text-reserve'
+        : 'text-accent-vivid'
+      : kind === 'diamond'
+        ? 'text-reserve'
+        : 'text-accent-vivid'
   return (
     <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" className={cn('shrink-0', color)}>
       {kind === 'dot' && <circle cx="5" cy="5" r="4" fill="currentColor" />}
@@ -66,8 +72,8 @@ export function SourceTag({ status, source, tone = 'light', className }: SourceT
       className={cn(
         'inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full py-1.5 pl-2.5 pr-3 text-[0.6875rem] leading-tight',
         tone === 'dark'
-          ? 'bg-white/10 text-white ring-1 ring-white/15'
-          : 'bg-surface text-ink ring-1 ring-line',
+          ? 'bg-white/[0.08] text-white ring-1 ring-white/15 backdrop-blur-sm'
+          : 'bg-surface-soft/90 text-ink ring-1 ring-line',
         className,
       )}
     >

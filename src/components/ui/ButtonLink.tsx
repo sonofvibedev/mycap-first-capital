@@ -22,20 +22,20 @@ export interface ButtonLinkProps {
 
 const VARIANTS: Record<NonNullable<ButtonLinkProps['variant']>, { root: string; icon: string }> = {
   primary: {
-    root: 'bg-accent text-white hover:bg-accent-strong',
-    icon: 'bg-white/15 text-white',
+    root: 'bg-accent text-obsidian font-bold shadow-[0_0_26px_-6px_rgb(16_185_129/0.55)] hover:bg-accent-vivid',
+    icon: 'bg-obsidian/15 text-obsidian',
   },
   secondary: {
-    root: 'bg-surface text-ink ring-1 ring-line hover:ring-line-strong',
-    icon: 'bg-paper-deep text-ink',
+    root: 'bg-surface text-ink ring-1 ring-line hover:bg-surface-soft hover:ring-line-strong',
+    icon: 'bg-surface-soft text-accent-vivid ring-1 ring-white/10',
   },
   onDark: {
-    root: 'bg-white text-ink hover:bg-paper',
-    icon: 'bg-ink text-white',
+    root: 'bg-accent text-obsidian font-bold shadow-[0_0_24px_-6px_rgb(16_185_129/0.5)] hover:bg-accent-vivid',
+    icon: 'bg-obsidian/15 text-obsidian',
   },
   ghostDark: {
-    root: 'bg-white/10 text-white ring-1 ring-white/25 backdrop-blur-sm hover:bg-white/15',
-    icon: 'bg-white/15 text-white',
+    root: 'bg-white/[0.07] text-white ring-1 ring-white/15 backdrop-blur-md hover:bg-white/[0.12] hover:ring-accent/40',
+    icon: 'bg-white/10 text-accent-vivid',
   },
 }
 

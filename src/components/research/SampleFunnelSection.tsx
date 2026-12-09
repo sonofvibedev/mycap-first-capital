@@ -82,7 +82,7 @@ export function SampleFunnelSection() {
                       className={
                         isTarget
                           ? 'h-full rounded-full bg-accent transition-[width] duration-500 ease-out-soft'
-                          : 'h-full rounded-full bg-ink/80 transition-[width] duration-500 ease-out-soft'
+                          : 'h-full rounded-full bg-obsidian/85 transition-[width] duration-500 ease-out-soft'
                       }
                       style={{ width: `${widthPct}%` }}
                     />

@@ -74,27 +74,27 @@ export function LiveWalletScreen({
 
   return (
     <div className="space-y-3.5 p-3.5 text-ink">
-      {/* Баланс и резерв */}
-      <div className="rounded-2xl bg-surface p-3.5 ring-1 ring-line">
+      {/* Баланс и резерв (Velora Emerald Glass Card) */}
+      <div className="rounded-2xl bg-gradient-to-br from-[#0f211c] via-[#0d1815] to-[#0a1210] p-4 ring-1 ring-accent/25 shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_14px_30px_-14px_rgba(0,0,0,0.75)]">
         <div className="flex items-center justify-between gap-2 text-[0.6875rem] text-ink-3">
-          <span className="font-semibold uppercase tracking-[0.08em]">Личный счёт · Банк-партнёр</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-paper px-2 py-0.5 font-semibold text-ink-2">
+          <span className="font-semibold uppercase tracking-[0.08em] text-accent-vivid">Личный счёт · Банк-партнёр</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.07] px-2.5 py-0.5 font-semibold text-ink-2 ring-1 ring-white/10">
             <Lock size={10} aria-hidden="true" />
             {profile.permissions.hideBalance ? 'Скрыт от друзей' : 'Виден вам'}
           </span>
         </div>
 
-        <p className="num mt-2 text-[1.75rem] font-bold leading-none tracking-[-0.03em] text-ink">
+        <p className="num mt-2.5 text-[1.9rem] font-extrabold leading-none tracking-[-0.03em] text-white">
           {formatByn(profile.balance)}
         </p>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 text-[0.75rem]">
-          <div className="rounded-xl bg-reserve-soft/80 px-2.5 py-2 text-reserve-ink">
-            <span className="block text-[0.6875rem] opacity-80">Порог резерва</span>
+        <div className="mt-3.5 grid grid-cols-2 gap-2 text-[0.75rem]">
+          <div className="rounded-xl bg-reserve-soft px-2.5 py-2 text-reserve-ink ring-1 ring-reserve/25">
+            <span className="block text-[0.6875rem] opacity-85">Порог резерва</span>
             <span className="num font-bold">{formatByn(profile.reserveFloor)}</span>
           </div>
-          <div className="rounded-xl bg-accent-soft px-2.5 py-2 text-accent">
-            <span className="block text-[0.6875rem] opacity-80">Свободно на цели</span>
+          <div className="rounded-xl bg-accent-soft px-2.5 py-2 text-accent-vivid ring-1 ring-accent/25">
+            <span className="block text-[0.6875rem] opacity-85">Свободно на цели</span>
             <span className="num font-bold">{formatByn(freeToSpend)}</span>
           </div>
         </div>
@@ -118,7 +118,7 @@ export function LiveWalletScreen({
                 alt="Банковская карта MyCap Card (MyCap × Банк-партнёр)"
                 className="aspect-[1.586/1] w-full object-cover opacity-55"
               />
-              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/90 via-ink/35 to-transparent p-3">
+              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-obsidian/95 via-obsidian/45 to-transparent p-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.6875rem] font-semibold text-white backdrop-blur-sm">
                   <CreditCard size={12} className="text-accent-vivid" aria-hidden="true" />
                   MyCap Card · ожидание выпуска
@@ -136,7 +136,7 @@ export function LiveWalletScreen({
               type="button"
               disabled={busy}
               onClick={() => void onAction('consent', 'POST', { granted: true })}
-              className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-accent px-4 text-[0.8125rem] font-bold text-white transition-colors hover:bg-accent-strong disabled:opacity-50"
+              className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-accent px-4 text-[0.8125rem] font-bold text-obsidian transition-colors hover:bg-accent-strong disabled:opacity-50"
             >
               <ShieldCheck size={15} aria-hidden="true" />
               Подтвердить счёт и выпустить MyCap Card
@@ -165,7 +165,7 @@ export function LiveWalletScreen({
             </div>
 
             {/* Мокап карты в точной банковской пропорции 1.586:1 */}
-            <div className="relative overflow-hidden rounded-xl bg-ink shadow-float ring-1 ring-ink/15">
+            <div className="relative overflow-hidden rounded-xl bg-obsidian shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85),0_0_24px_-6px_rgb(16_185_129/0.3)] ring-1 ring-white/15">
               {/* eslint-disable-next-line @next/next/no-img-element -- локальный мокап карты */}
               <img
                 src={assetPath('/app-screens/mycap-card-front.jpg')}
@@ -221,7 +221,7 @@ export function LiveWalletScreen({
                   type="button"
                   disabled={busy}
                   onClick={() => void onAction('payroll', 'POST', {}, true)}
-                  className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-accent px-3 text-[0.75rem] font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+                  className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-accent px-3 text-[0.75rem] font-bold text-obsidian hover:bg-accent-strong disabled:opacity-50"
                 >
                   Получить ЗП +{employer.demoSalary} BYN (0%)
                 </button>
@@ -246,7 +246,7 @@ export function LiveWalletScreen({
               }
               className={cn(
                 'rounded-full px-2.5 py-0.5 text-[0.6875rem] font-bold transition-colors',
-                profile.permissions.autoSave ? 'bg-growth text-white' : 'bg-paper-deep text-ink-3',
+                profile.permissions.autoSave ? 'bg-growth text-obsidian' : 'bg-paper-deep text-ink-3',
               )}
             >
               {profile.permissions.autoSave ? 'Включено' : 'Выключено'}
@@ -264,7 +264,7 @@ export function LiveWalletScreen({
                   onClick={() => handleSavePolicy({ mode: 'percent', value: pct }, card.goalId)}
                   className={cn(
                     'rounded-full px-2.5 py-1 text-[0.75rem] font-semibold transition-colors',
-                    active ? 'bg-accent text-white' : 'bg-paper text-ink-2 ring-1 ring-line',
+                    active ? 'bg-accent text-obsidian' : 'bg-paper text-ink-2 ring-1 ring-line',
                   )}
                 >
                   {pct}%
@@ -281,7 +281,7 @@ export function LiveWalletScreen({
                   onClick={() => handleSavePolicy({ mode: 'roundup', value: step }, card.goalId)}
                   className={cn(
                     'rounded-full px-2.5 py-1 text-[0.75rem] font-semibold transition-colors',
-                    active ? 'bg-accent text-white' : 'bg-paper text-ink-2 ring-1 ring-line',
+                    active ? 'bg-accent text-obsidian' : 'bg-paper text-ink-2 ring-1 ring-line',
                   )}
                 >
                   Округл. {step} BYN
@@ -348,7 +348,7 @@ export function LiveWalletScreen({
             onClick={() =>
               void onAction('purchases', 'POST', { amount: Math.round(purchaseByn * 100), partnerId }, true)
             }
-            className="inline-flex min-h-9 w-full items-center justify-center rounded-full bg-accent px-4 text-[0.75rem] font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+            className="inline-flex min-h-9 w-full items-center justify-center rounded-full bg-accent px-4 text-[0.75rem] font-bold text-obsidian hover:bg-accent-strong disabled:opacity-50"
           >
             Оплатить {purchaseByn} BYN картой
           </button>
@@ -466,7 +466,7 @@ export function LiveGoalsScreen({
           type="button"
           disabled={busy}
           onClick={handleCreate}
-          className="mt-2.5 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-full bg-accent px-4 text-[0.75rem] font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+          className="mt-2.5 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-full bg-accent px-4 text-[0.75rem] font-bold text-obsidian hover:bg-accent-strong disabled:opacity-50"
         >
           <Plus size={14} aria-hidden="true" />
           Добавить цель ({targetByn} BYN)
@@ -553,7 +553,7 @@ export function LiveGoalsScreen({
                         true,
                       )
                     }
-                    className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-ink px-3 text-[0.75rem] font-semibold text-white hover:bg-accent disabled:opacity-40"
+                    className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-accent px-3 text-[0.75rem] font-bold text-obsidian hover:bg-accent-vivid disabled:opacity-40"
                   >
                     Внести {contribByn} BYN
                   </button>
@@ -789,7 +789,7 @@ export function LiveProfileScreen({
                 ...(nickname.trim() ? { nickname: nickname.trim() } : {}),
               })
             }
-            className="inline-flex min-h-8 w-full items-center justify-center rounded-full bg-ink px-3 text-[0.75rem] font-semibold text-white hover:bg-accent disabled:opacity-50"
+            className="inline-flex min-h-8 w-full items-center justify-center rounded-full bg-accent px-3 text-[0.75rem] font-bold text-obsidian hover:bg-accent-vivid disabled:opacity-50"
           >
             Сохранить профиль
           </button>
@@ -825,7 +825,7 @@ export function LiveProfileScreen({
             onClick={() => void onAction('consent', 'POST', { granted: !profile.bankConsentAt })}
             className={cn(
               'inline-flex min-h-8 w-full items-center justify-center rounded-full px-3 text-[0.75rem] font-semibold',
-              profile.bankConsentAt ? 'bg-growth-soft text-growth-ink' : 'bg-accent text-white',
+              profile.bankConsentAt ? 'bg-growth-soft text-growth-ink' : 'bg-accent text-obsidian',
             )}
           >
             {profile.bankConsentAt ? 'Согласие на счёт активно (отозвать)' : 'Подтвердить открытие счёта'}
@@ -858,7 +858,7 @@ export function LiveProfileScreen({
           onClick={() => void onAction('employment', 'POST', { employed: !employer })}
           className={cn(
             'mt-2.5 inline-flex min-h-8 w-full items-center justify-center rounded-full px-3 text-[0.75rem] font-bold transition-colors',
-            employer ? 'bg-paper-deep text-ink' : 'bg-accent text-white hover:bg-accent-strong',
+            employer ? 'bg-paper-deep text-ink' : 'bg-accent text-obsidian hover:bg-accent-strong',
           )}
         >
           {employer ? 'Снять статус сотрудника' : 'Устроен у работодателя-участника'}

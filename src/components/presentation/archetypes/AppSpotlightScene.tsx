@@ -29,7 +29,7 @@ export function AppSpotlightScene({ scene, links }: SceneRenderProps) {
   const callouts = (links.appCallout ?? []).flatMap((step) => (step ? [step] : []))
 
   return (
-    <article className="rounded-[2rem] bg-paper-deep p-5 ring-1 ring-line sm:p-8 lg:p-10">
+    <article className="ambient-emerald rounded-[2rem] bg-paper-deep p-5 shadow-float ring-1 ring-white/10 sm:p-8 lg:p-10">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Левая колонка: главный тезис, метрика, пронумерованные шаги 1 -> 2 -> 3 */}
         <div className="min-w-0 lg:col-span-7">
@@ -57,7 +57,7 @@ export function AppSpotlightScene({ scene, links }: SceneRenderProps) {
                   key={i}
                   className="flex items-center gap-3.5 rounded-2xl bg-surface p-3.5 shadow-soft ring-1 ring-line"
                 >
-                  <span className="num inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-[0.875rem] font-bold text-white">
+                  <span className="num inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-[0.875rem] font-bold text-obsidian">
                     {i + 1}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -117,10 +117,10 @@ export function AppSpotlightScene({ scene, links }: SceneRenderProps) {
                   <div className="bg-hatch flex w-1/2 items-center justify-center text-[0.75rem] font-bold text-ink-2">
                     50 база
                   </div>
-                  <div className="flex w-1/5 items-center justify-center bg-accent text-[0.75rem] font-bold text-white">
+                  <div className="flex w-1/5 items-center justify-center bg-accent text-[0.75rem] font-bold text-obsidian">
                     20
                   </div>
-                  <div className="flex w-[30%] items-center justify-center bg-reserve text-[0.75rem] font-bold text-reserve-ink">
+                  <div className="flex w-[30%] items-center justify-center bg-reserve text-[0.75rem] font-bold text-obsidian">
                     30 резерв
                   </div>
                 </div>

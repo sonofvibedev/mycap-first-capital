@@ -76,14 +76,14 @@ const SEGMENT_META: Record<
   trip: {
     label: 'Взнос на поездку',
     short: 'Поездка',
-    barClass: 'bg-accent text-white',
+    barClass: 'bg-accent text-obsidian',
     badgeClass: 'bg-accent',
     textClass: 'text-accent',
   },
   reserve: {
     label: 'Свободный резерв',
     short: 'Резерв',
-    barClass: 'bg-reserve text-reserve-ink',
+    barClass: 'bg-reserve text-obsidian font-bold',
     badgeClass: 'bg-reserve',
     textClass: 'text-reserve-ink',
   },
@@ -237,7 +237,7 @@ export function WalletSimulator({ contribution, onContribution, urgentOn, onUrge
                             style={{ width: `${step.share}%` }}
                             className={cn(
                               'h-full rounded-full transition-[width] duration-500 ease-out-soft',
-                              step.tone === 'neutral' && 'bg-ink/25',
+                              step.tone === 'neutral' && 'bg-white/15',
                               step.tone === 'fixed' && 'bg-hatch',
                               step.tone === 'trip' && 'bg-accent',
                               step.tone === 'reserve' && 'bg-reserve',
@@ -280,7 +280,7 @@ export function WalletSimulator({ contribution, onContribution, urgentOn, onUrge
                       <span
                         className={cn(
                           'num rounded-full px-2.5 py-0.5 text-[0.8125rem] font-bold',
-                          s.deficit > 0 ? 'bg-deficit text-white' : 'bg-growth text-white',
+                          s.deficit > 0 ? 'bg-deficit text-obsidian' : 'bg-growth text-obsidian',
                         )}
                       >
                         {s.deficit > 0 ? `Дефицит −${s.deficit} BYN` : `Остаток резерва ${s.reserveAfterShock} BYN`}

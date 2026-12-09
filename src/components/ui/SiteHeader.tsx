@@ -3,8 +3,8 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { Presentation } from 'lucide-react'
 import { BrandWordmark } from './BrandMark'
+import { FxPresentationIcon } from './FintechIcons'
 import { cn } from './cn'
 import { NAV_ITEMS, PRESENTATION_HREF, isActivePath, isPresentationPath } from './nav'
 
@@ -46,7 +46,7 @@ export function SiteHeader() {
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-bold focus:text-obsidian"
       >
         Перейти к содержанию
       </a>
@@ -54,7 +54,7 @@ export function SiteHeader() {
       <div
         className={cn(
           'relative z-20 mx-auto flex h-14 max-w-[80rem] items-center justify-between gap-3 rounded-full pl-3.5 pr-1.5 sm:h-16 sm:pl-5 sm:pr-2',
-          'bg-surface/92 ring-1 ring-line backdrop-blur-xl shadow-soft',
+          'bg-surface/85 ring-1 ring-white/10 backdrop-blur-xl shadow-soft',
           open && 'bg-surface ring-transparent shadow-none',
         )}
       >
@@ -74,12 +74,12 @@ export function SiteHeader() {
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       'relative inline-flex h-10 items-center whitespace-nowrap rounded-full px-3 text-[0.875rem] font-medium transition-colors duration-300 ease-out-soft',
-                      active ? 'bg-paper text-ink' : 'text-ink-2 hover:text-ink',
+                      active ? 'bg-surface-soft text-ink ring-1 ring-accent/25' : 'text-ink-2 hover:text-ink',
                     )}
                   >
                     {item.label}
                     {active ? (
-                      <span aria-hidden="true" className="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent" />
+                      <span aria-hidden="true" className="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent-vivid" />
                     ) : null}
                   </Link>
                 </li>
@@ -94,17 +94,19 @@ export function SiteHeader() {
             prefetch={false}
             aria-current={onPresentation ? 'page' : undefined}
             className={cn(
-              'group hidden h-11 items-center gap-2 rounded-full py-1.5 pl-4 pr-1.5 text-[0.875rem] font-semibold text-white sm:inline-flex',
-              'transition-[background-color,transform] duration-300 ease-out-soft active:scale-[0.98]',
-              onPresentation ? 'bg-accent' : 'bg-ink hover:bg-accent',
+              'group hidden h-11 items-center gap-2 rounded-full py-1.5 pl-4 pr-1.5 text-[0.875rem] font-bold text-obsidian sm:inline-flex',
+              'transition-[background-color,box-shadow,transform] duration-300 ease-out-soft active:scale-[0.98]',
+              onPresentation
+                ? 'bg-accent-vivid shadow-[0_0_24px_-4px_rgb(52_211_153/0.55)]'
+                : 'bg-accent shadow-[0_0_20px_-4px_rgb(16_185_129/0.45)] hover:bg-accent-vivid',
             )}
           >
             Презентация
             <span
               aria-hidden="true"
-              className="flex size-8 items-center justify-center rounded-full bg-reserve text-reserve-ink transition-transform duration-500 ease-out-soft group-hover:scale-105"
+              className="flex size-8 items-center justify-center rounded-full bg-obsidian/15 text-obsidian transition-transform duration-500 ease-out-soft group-hover:scale-105"
             >
-              <Presentation size={16} strokeWidth={1.85} />
+              <FxPresentationIcon size={16} strokeWidth={1.85} />
             </span>
           </Link>
 
@@ -174,11 +176,11 @@ export function SiteHeader() {
             href={PRESENTATION_HREF}
             prefetch={false}
             aria-current={onPresentation ? 'page' : undefined}
-            className="mt-8 flex min-h-14 items-center justify-between rounded-full bg-ink py-2 pl-6 pr-2 text-base font-semibold text-white"
+            className="mt-8 flex min-h-14 items-center justify-between rounded-full bg-accent py-2 pl-6 pr-2 text-base font-bold text-obsidian shadow-[0_0_24px_-4px_rgb(16_185_129/0.45)]"
           >
             Презентация
-            <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-reserve text-reserve-ink">
-              <Presentation size={18} strokeWidth={1.75} />
+            <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-obsidian/15 text-obsidian">
+              <FxPresentationIcon size={18} strokeWidth={1.75} />
             </span>
           </Link>
         </nav>

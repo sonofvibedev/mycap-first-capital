@@ -35,7 +35,7 @@ export function BonusesScreen({ state, dispatch }: BonusesScreenProps) {
             className={cn(
               'flex min-h-24 flex-col justify-between rounded-[1rem] p-3 text-left transition-all',
               state.bonus === 'discount'
-                ? 'bg-accent text-white shadow-soft'
+                ? 'bg-accent text-obsidian shadow-soft'
                 : 'bg-surface text-ink ring-1 ring-line hover:ring-line-strong',
             )}
           >
@@ -58,7 +58,7 @@ export function BonusesScreen({ state, dispatch }: BonusesScreenProps) {
             className={cn(
               'flex min-h-24 flex-col justify-between rounded-[1rem] p-3 text-left transition-all',
               state.bonus === 'cash'
-                ? 'bg-reserve text-reserve-ink shadow-soft'
+                ? 'bg-reserve text-obsidian font-bold shadow-soft'
                 : 'bg-surface text-ink ring-1 ring-line hover:ring-line-strong',
             )}
           >
@@ -145,7 +145,7 @@ export function BonusesScreen({ state, dispatch }: BonusesScreenProps) {
                   className={cn(
                     'shrink-0 rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold',
                     selected
-                      ? 'bg-accent text-white'
+                      ? 'bg-accent text-obsidian'
                       : 'bg-paper text-ink-2 ring-1 ring-line',
                   )}
                 >

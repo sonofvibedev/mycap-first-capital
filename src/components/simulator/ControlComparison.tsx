@@ -73,7 +73,7 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
             className={cn(
               'min-h-[48px] rounded-full px-5 text-left text-[0.875rem] font-semibold transition-colors duration-300 ease-out-soft sm:text-center',
               !showAlternative
-                ? 'bg-white text-ink'
+                ? 'bg-accent text-obsidian font-bold'
                 : 'bg-white/10 text-white/80 ring-1 ring-white/15 hover:bg-white/15',
             )}
           >
@@ -86,7 +86,7 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
             className={cn(
               'min-h-[48px] rounded-full px-5 text-left text-[0.875rem] font-semibold transition-colors duration-300 ease-out-soft sm:text-center',
               showAlternative
-                ? 'bg-reserve text-ink'
+                ? 'bg-reserve text-obsidian'
                 : 'bg-white/10 text-white/80 ring-1 ring-white/15 hover:bg-white/15',
             )}
           >
@@ -114,7 +114,7 @@ export function ControlComparison({ playerBoard, onLoadControl }: ControlCompari
             <span
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] font-semibold',
-                playerYou.isSolvent ? 'bg-growth/25 text-white' : 'bg-deficit/30 text-white',
+                playerYou.isSolvent ? 'bg-growth/25 text-obsidian' : 'bg-deficit/30 text-obsidian',
               )}
             >
               {playerYou.isSolvent ? (

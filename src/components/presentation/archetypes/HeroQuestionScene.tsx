@@ -26,7 +26,7 @@ export function HeroQuestionScene({ scene, links, isSpeakerMode }: SceneRenderPr
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div aria-hidden="true" className="scrim-hero absolute inset-0" />
-        <div aria-hidden="true" className="absolute inset-0 bg-ink/35" />
+        <div aria-hidden="true" className="absolute inset-0 bg-obsidian/55" />
 
         <div className="relative z-10 flex min-h-[26rem] flex-col justify-between gap-8 p-5 sm:min-h-[30rem] sm:p-8 lg:min-h-[34rem] lg:p-12">
           {/* Верхняя полоса: только тема и честный статус данных */}
@@ -56,7 +56,7 @@ export function HeroQuestionScene({ scene, links, isSpeakerMode }: SceneRenderPr
             {/* Правый лаконичный акцент: структура решения (без буллитов) */}
             <div className={isSpeakerMode ? 'min-w-0' : 'min-w-0 lg:col-span-5'}>
               {isFinish ? (
-                <dl className="grid grid-cols-1 gap-3 rounded-[1.25rem] bg-ink/80 p-4 backdrop-blur-md ring-1 ring-white/15 sm:grid-cols-3 sm:p-5">
+                <dl className="grid grid-cols-1 gap-3 rounded-[1.25rem] bg-obsidian/85 p-4 backdrop-blur-md ring-1 ring-white/15 sm:grid-cols-3 sm:p-5">
                   <div className="min-w-0">
                     <dt className="text-[0.75rem] text-on-dark-2">Смена планов</dt>
                     <dd className="num mt-1 text-[1.125rem] font-bold text-white sm:text-[1.375rem]">41 из 48</dd>
@@ -73,7 +73,7 @@ export function HeroQuestionScene({ scene, links, isSpeakerMode }: SceneRenderPr
                   </div>
                 </dl>
               ) : (
-                <div className="rounded-[1.25rem] bg-ink/80 p-4 backdrop-blur-md ring-1 ring-white/15 sm:p-5">
+                <div className="rounded-[1.25rem] bg-obsidian/85 p-4 backdrop-blur-md ring-1 ring-white/15 sm:p-5">
                   <div className="flex items-center justify-between text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-on-dark-2">
                     <span>Бюджет на 5 дней</span>
                     <span className="num">{WALLET_DEFAULTS.totalBudget} BYN</span>

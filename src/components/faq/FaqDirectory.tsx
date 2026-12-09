@@ -16,7 +16,7 @@ function highlightMatch(text: string, query: string): ReactNode {
   if (parts.length === 1) return text
   return parts.map((part, i) =>
     part.toLowerCase() === trimmed.toLowerCase() ? (
-      <mark key={i} className="rounded bg-reserve px-0.5 text-ink">
+      <mark key={i} className="rounded bg-reserve px-0.5 text-obsidian">
         {part}
       </mark>
     ) : (
@@ -214,7 +214,7 @@ export function FaqDirectory() {
                   className={cn(
                     'inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[0.875rem] font-semibold transition-colors',
                     active
-                      ? 'bg-accent text-white'
+                      ? 'bg-accent text-obsidian'
                       : 'bg-paper text-ink ring-1 ring-line hover:ring-line-strong',
                   )}
                 >
@@ -274,7 +274,7 @@ export function FaqDirectory() {
           <button
             type="button"
             onClick={handleReset}
-            className="mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-accent-strong"
+            className="mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-semibold text-obsidian transition-colors hover:bg-accent-strong"
           >
             Сбросить поиск и показать все 30 ответов
           </button>
@@ -313,7 +313,7 @@ export function FaqDirectory() {
                       aria-hidden="true"
                       className={cn(
                         'mt-1 flex size-9 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-transform duration-300 ease-out-soft group-hover:bg-paper-deep',
-                        isOpen && 'rotate-180 bg-ink text-white group-hover:bg-ink',
+                        isOpen && 'rotate-180 bg-accent text-obsidian group-hover:bg-accent-vivid',
                       )}
                     >
                       <ChevronDown size={18} strokeWidth={1.85} />

@@ -1,6 +1,7 @@
-import { ArrowDown, Presentation, ShieldCheck, Smartphone } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { assetPath, PHOTOS, PHOTO_ALTS } from '@/data/assets'
 import { ButtonLink } from '@/components/ui/ButtonLink'
+import { FxPresentationIcon, FxShieldReserveIcon, FxWalletIcon } from '@/components/ui/FintechIcons'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
 import { SourceTag } from '@/components/ui/SourceTag'
 import { formatMoney } from '@/components/ui/format'
@@ -51,7 +52,7 @@ export function HomeHero() {
               <div className="mt-4 rounded-2xl bg-white/[0.07] p-3.5 ring-1 ring-white/12 sm:mt-5 sm:p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[0.75rem]">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-                    <ShieldCheck size={14} className="text-accent-vivid" aria-hidden="true" />
+                    <FxShieldReserveIcon size={15} className="text-accent-vivid" />
                     Учебный пример недели до стипендии ({formatMoney(W.totalBudget)})
                   </span>
                   <span className="num font-semibold text-reserve">{W.horizonDays} учебных дней</span>
@@ -75,7 +76,7 @@ export function HomeHero() {
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
-                <ButtonLink href="/app" variant="primary" icon={<Smartphone size={17} strokeWidth={1.75} />}>
+                <ButtonLink href="/app" variant="primary" icon={<FxWalletIcon size={17} strokeWidth={1.75} />}>
                   Открыть приложение
                 </ButtonLink>
                 <ButtonLink href="#wallet" variant="ghostDark" icon={<ArrowDown size={17} strokeWidth={1.75} />}>
@@ -84,7 +85,7 @@ export function HomeHero() {
                 <ButtonLink
                   href="/presentation"
                   variant="ghostDark"
-                  icon={<Presentation size={16} strokeWidth={1.75} />}
+                  icon={<FxPresentationIcon size={16} strokeWidth={1.75} />}
                   className="hidden sm:inline-flex"
                 >
                   Презентация
@@ -97,8 +98,8 @@ export function HomeHero() {
               aria-label="Карта MyCap Card и сводка бюджета"
               className="min-w-0 md:col-span-5"
             >
-              <div className="rounded-[1.75rem] bg-white/[0.06] p-2 ring-1 ring-white/12">
-                <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-ink ring-1 ring-white/10 shadow-float md:transition-transform md:duration-500 md:hover:scale-[1.01]">
+              <div className="rounded-[1.75rem] bg-white/[0.05] p-2 ring-1 ring-accent/20 shadow-[0_0_56px_-18px_rgb(16_185_129/0.35)]">
+                <div className="overflow-hidden rounded-[calc(1.75rem-0.375rem)] bg-obsidian ring-1 ring-white/10 shadow-float md:transition-transform md:duration-500 md:hover:scale-[1.01]">
                   {/* eslint-disable-next-line @next/next/no-img-element -- локальный ассет через assetPath */}
                   <img
                     src={assetPath('/app-screens/mycap-card-front.jpg')}
@@ -109,7 +110,7 @@ export function HomeHero() {
                   />
                 </div>
 
-                <div className="mt-2 hidden items-center justify-between gap-3 rounded-2xl bg-surface/95 px-4 py-3 text-ink sm:flex">
+                <div className="mt-2 hidden items-center justify-between gap-3 rounded-2xl bg-surface/95 px-4 py-3 text-ink ring-1 ring-line sm:flex">
                   <div>
                     <p className="text-[0.75rem] font-semibold text-ink-3">MyCap Card · Банк-партнёр</p>
                     <p className="mt-0.5 text-[0.875rem] font-bold text-ink">

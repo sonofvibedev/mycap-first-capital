@@ -134,7 +134,7 @@ export function DataFocusScene({ scene, links }: SceneRenderProps) {
   const q8 = PICTOGRAM_STATS[1]
 
   return (
-    <article className="rounded-[2rem] bg-surface p-5 shadow-soft ring-1 ring-line sm:p-8 lg:p-10">
+    <article className="ambient-emerald rounded-[2rem] bg-surface p-5 shadow-float ring-1 ring-white/10 sm:p-8 lg:p-10">
       {/* Верхний заголовок-вывод */}
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
         <div className="min-w-0 max-w-[44rem]">
@@ -256,7 +256,7 @@ export function DataFocusScene({ scene, links }: SceneRenderProps) {
                       </div>
                       <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface">
                         <div
-                          className={cn('h-full rounded-full', isBase ? 'bg-accent' : 'bg-ink/40')}
+                          className={cn('h-full rounded-full', isBase ? 'bg-accent' : 'bg-white/20')}
                           style={{ width: `${sc.percent}%` }}
                         />
                       </div>
@@ -314,7 +314,7 @@ export function DataFocusScene({ scene, links }: SceneRenderProps) {
                         <span
                           className={cn(
                             'num inline-flex size-7 items-center justify-center rounded-full text-[0.8125rem] font-bold',
-                            isActivation ? 'bg-growth text-white' : 'bg-ink text-white',
+                            isActivation ? 'bg-growth text-obsidian' : 'bg-ink text-white',
                           )}
                         >
                           {step.step}

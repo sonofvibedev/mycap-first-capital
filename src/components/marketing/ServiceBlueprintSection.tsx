@@ -24,7 +24,7 @@ const OWNER_STYLE: Record<
     icon: Building2,
   },
   Совместно: {
-    badge: 'bg-reserve/70 text-ink ring-1 ring-ink/15',
+    badge: 'bg-reserve/70 text-obsidian ring-1 ring-white/15',
     icon: Handshake,
   },
 }

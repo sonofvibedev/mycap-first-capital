@@ -245,7 +245,7 @@ export function ProfileScreen({ state, dispatch }: ProfileScreenProps) {
           className={cn(
             'mt-3 flex min-h-11 w-full items-center justify-center rounded-full px-4 text-[0.8125rem] font-semibold transition-colors',
             state.passportConsent
-              ? 'bg-ink text-white hover:bg-accent'
+              ? 'bg-accent text-obsidian font-bold hover:bg-accent-vivid'
               : 'cursor-not-allowed bg-paper-deep text-ink-3',
           )}
         >

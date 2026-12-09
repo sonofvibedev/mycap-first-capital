@@ -216,7 +216,7 @@ export function AppDemoWorkbench() {
                   }}
                   className={cn(
                     'min-h-10 rounded-full px-3.5 text-[0.75rem] font-semibold transition-colors',
-                    active ? 'bg-accent text-white' : 'bg-surface text-ink ring-1 ring-line',
+                    active ? 'bg-accent text-obsidian' : 'bg-surface text-ink ring-1 ring-line',
                   )}
                 >
                   {p.label}
@@ -297,7 +297,7 @@ export function AppDemoWorkbench() {
                       <span
                         className={cn(
                           'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full',
-                          active ? 'bg-accent text-white' : 'bg-surface text-ink-3 ring-1 ring-line',
+                          active ? 'bg-accent text-obsidian' : 'bg-surface text-ink-3 ring-1 ring-line',
                         )}
                       >
                         <Icon size={15} aria-hidden="true" />

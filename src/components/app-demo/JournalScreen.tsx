@@ -36,7 +36,7 @@ export function JournalScreen({ state, dispatch }: JournalScreenProps) {
             <button
               type="button"
               onClick={() => dispatch({ type: 'navigate', screen: 'wallet' })}
-              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-[0.8125rem] font-semibold text-white hover:bg-accent-strong"
+              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-[0.8125rem] font-semibold text-obsidian hover:bg-accent-strong"
             >
               Перейти в Кошелёк
               <ArrowRight aria-hidden="true" size={14} strokeWidth={2} />

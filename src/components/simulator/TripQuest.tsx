@@ -318,7 +318,7 @@ export function TripQuest() {
                 type="button"
                 disabled={busy}
                 onClick={() => void handleCreateRoom('live')}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[0.9375rem] font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-accent px-5 text-[0.9375rem] font-bold text-obsidian hover:bg-accent-strong disabled:opacity-50"
               >
                 <Users size={17} aria-hidden="true" />
                 Создать сетевую комнату
@@ -359,7 +359,7 @@ export function TripQuest() {
                   type="button"
                   disabled={busy || joinCode.length !== 4}
                   onClick={() => void handleJoinRoom()}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-reserve px-5 text-[0.9375rem] font-bold text-reserve-ink hover:opacity-95 disabled:opacity-40"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-reserve px-5 text-[0.9375rem] font-bold text-obsidian hover:opacity-95 disabled:opacity-40"
                 >
                   Войти
                 </button>
@@ -446,7 +446,7 @@ export function TripQuest() {
                   type="button"
                   disabled={busy || room.members.length < SIMULATOR_CONFIG.minTeamSize}
                   onClick={() => void handleStartRoom()}
-                  className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-bold text-white hover:bg-accent-strong disabled:opacity-45"
+                  className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-bold text-obsidian hover:bg-accent-strong disabled:opacity-45"
                 >
                   <Play size={16} aria-hidden="true" />
                   Начать День 1 ({room.members.length}/{room.size})
@@ -522,7 +522,7 @@ export function TripQuest() {
                                 onClick={() => setR1Amount(v)}
                                 className={cn(
                                   'rounded-2xl p-2.5 text-left transition-colors ring-1',
-                                  active ? 'bg-accent text-white ring-accent' : 'bg-surface text-ink ring-line hover:bg-paper-deep',
+                                  active ? 'bg-accent text-obsidian ring-accent' : 'bg-surface text-ink ring-line hover:bg-paper-deep',
                                 )}
                               >
                                 <span className="num block text-[1rem] font-bold">{v} BYN</span>
@@ -537,7 +537,7 @@ export function TripQuest() {
                           type="button"
                           disabled={busy}
                           onClick={() => void handleSubmitTurn({ round: 1, amount: r1Amount * 100 })}
-                          className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 text-[0.9375rem] font-bold text-white hover:bg-accent disabled:opacity-50"
+                          className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 text-[0.9375rem] font-bold text-obsidian shadow-[0_0_20px_-4px_rgb(16_185_129/0.45)] hover:bg-accent-vivid disabled:opacity-50"
                         >
                           Отложить {r1Amount} BYN в цель (оставить {Math.max(0, me.balance / 100 - r1Amount)} BYN в резерве)
                         </button>
@@ -629,7 +629,7 @@ export function TripQuest() {
                                 percent: r2Percent,
                               })
                             }
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-[0.875rem] font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-[0.875rem] font-bold text-obsidian hover:bg-accent-strong disabled:opacity-50"
                           >
                             <ShoppingBag size={15} aria-hidden="true" />
                             Оплатить {fmtByn(previewChargedKop)} (+{fmtByn(previewAutoSaveKop)} в цель)
@@ -676,7 +676,7 @@ export function TripQuest() {
                           type="button"
                           disabled={busy}
                           onClick={() => void handleSubmitTurn({ round: 3 })}
-                          className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-[0.9375rem] font-bold text-white hover:bg-accent disabled:opacity-50"
+                          className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[0.9375rem] font-bold text-obsidian shadow-[0_0_20px_-4px_rgb(16_185_129/0.45)] hover:bg-accent-vivid disabled:opacity-50"
                         >
                           Принять расчёт Дня 3
                         </button>
@@ -737,7 +737,7 @@ export function TripQuest() {
                           type="button"
                           disabled={busy}
                           onClick={() => void handleSubmitTurn({ round: 4, bonus: r4Bonus })}
-                          className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[0.9375rem] font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+                          className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 text-[0.9375rem] font-bold text-obsidian hover:bg-accent-strong disabled:opacity-50"
                         >
                           Завершить и посмотреть разбор итога
                         </button>
@@ -823,7 +823,7 @@ export function TripQuest() {
               <button
                 type="button"
                 onClick={handleExit}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-6 text-[0.9375rem] font-bold text-white hover:bg-accent"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 text-[0.9375rem] font-bold text-obsidian shadow-[0_0_20px_-4px_rgb(16_185_129/0.45)] hover:bg-accent-vivid"
               >
                 <RotateCcw size={15} aria-hidden="true" />
                 Пройти ещё раз с другой стратегией

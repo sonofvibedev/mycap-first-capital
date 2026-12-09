@@ -88,7 +88,7 @@ export function InteractiveCtaScene({ scene, links }: SceneRenderProps) {
                   className={cn(
                     'min-h-[44px] rounded-xl px-3.5 py-2 text-left text-[0.875rem] font-semibold transition-colors',
                     strategy === 'cash'
-                      ? 'bg-reserve text-reserve-ink'
+                      ? 'bg-reserve text-obsidian font-bold'
                       : 'bg-white/10 text-white hover:bg-white/15',
                   )}
                 >
@@ -101,7 +101,7 @@ export function InteractiveCtaScene({ scene, links }: SceneRenderProps) {
                   className={cn(
                     'min-h-[44px] rounded-xl px-3.5 py-2 text-left text-[0.875rem] font-semibold transition-colors',
                     strategy === 'discount'
-                      ? 'bg-reserve text-reserve-ink'
+                      ? 'bg-reserve text-obsidian font-bold'
                       : 'bg-white/10 text-white hover:bg-white/15',
                   )}
                 >
@@ -147,7 +147,7 @@ export function InteractiveCtaScene({ scene, links }: SceneRenderProps) {
                   key={i}
                   className="flex items-center gap-3 rounded-2xl bg-white/[0.08] p-3.5 ring-1 ring-white/15"
                 >
-                  <span className="num inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-reserve text-[0.875rem] font-bold text-reserve-ink">
+                  <span className="num inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-reserve text-[0.875rem] font-bold text-obsidian">
                     {i + 1}
                   </span>
                   <span className="text-[0.9375rem] font-medium text-white">{step.label}</span>
@@ -164,7 +164,7 @@ export function InteractiveCtaScene({ scene, links }: SceneRenderProps) {
                   key={stage.label}
                   className={cn(
                     'flex flex-col justify-between rounded-2xl p-4 ring-1',
-                    idx === 2 ? 'bg-accent text-white ring-white/25' : 'bg-white/[0.07] ring-white/15',
+                    idx === 2 ? 'bg-accent text-obsidian ring-white/25' : 'bg-white/[0.07] ring-white/15',
                   )}
                 >
                   <div className="flex items-baseline justify-between gap-2">

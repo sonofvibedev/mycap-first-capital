@@ -9,14 +9,15 @@ import { cn } from '@/components/ui/cn'
 import { AppScreenPreview, DeepLinksBar, getPhotoAlt, type SceneRenderProps } from '../ScenePrimitives'
 
 /**
- * Архетип 2: metric-split (сцены 02 `problem`, 06 `receipt`, 10 `channels`, 15 `pilot`).
- * Крупная метрика/история слева + визуальная композиция (фото, экран квитанции или полосы) без буллит-списков.
+ * Архетип 2: metric-split (сцены `problem`, `receipt`, `channels`, `pilot`, `collaboration-card`, `services-mix`).
+ * Крупная метрика/история слева + визуальная композиция справа.
  */
 export function MetricSplitScene({ scene, links }: SceneRenderProps) {
   const isProblem = scene.id === 'problem'
   const isReceipt = scene.id === 'receipt'
   const isChannels = scene.id === 'channels'
   const isPilot = scene.id === 'pilot'
+  const isCustomMarketing = !isProblem && !isReceipt && !isChannels && !isPilot
 
   return (
     <article className="rounded-[2rem] bg-surface p-5 shadow-soft ring-1 ring-line sm:p-8 lg:p-10">
@@ -44,7 +45,6 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
             <p className="mt-2 text-[1rem] leading-snug text-ink-2 sm:text-[1.125rem]">{scene.headlineLabel}</p>
           </div>
 
-          {/* Редакционная лента фактов (divide-y divide-line, без буллит-точек) */}
           {isProblem ? (
             <dl className="divide-y divide-line text-[0.9375rem]">
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-3">
@@ -81,16 +81,16 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
                   {links.appCallout
                     .flatMap((step) => (step ? [step] : []))
                     .map((step, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-2.5 rounded-xl bg-paper p-3 text-[0.875rem] ring-1 ring-line"
-                    >
-                      <span className="num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.75rem] font-bold text-white">
-                        {i + 1}
-                      </span>
-                      <span className="font-medium text-ink">{step.label}</span>
-                    </div>
-                  ))}
+                      <div
+                        key={i}
+                        className="flex items-start gap-2.5 rounded-xl bg-paper p-3 text-[0.875rem] ring-1 ring-line"
+                      >
+                        <span className="num inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-[0.75rem] font-bold text-white">
+                          {i + 1}
+                        </span>
+                        <span className="font-medium text-ink">{step.label}</span>
+                      </div>
+                    ))}
                 </div>
               ) : null}
             </div>
@@ -133,9 +133,7 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-3">
                 <dt className="text-ink-2">Коммуникации + поощрения</dt>
-                <dd className="num font-bold text-ink">
-                  4 720 + 5 394 = 10 114 BYN
-                </dd>
+                <dd className="num font-bold text-ink">4 720 + 5 394 = 10 114 BYN</dd>
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-3">
                 <dt className="text-ink-2">Контроль качества и сверки</dt>
@@ -146,6 +144,19 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
             </dl>
           ) : null}
 
+          {isCustomMarketing ? (
+            <ul className="divide-y divide-line text-[0.9375rem]">
+              {scene.bullets.map((bullet, idx) => (
+                <li key={idx} className="flex items-start gap-3 py-3 text-ink-2">
+                  <span className="num mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[0.75rem] font-bold text-accent">
+                    0{idx + 1}
+                  </span>
+                  <span className="leading-snug text-ink">{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
           <DeepLinksBar links={links.deepLinks} className="mt-6" />
         </div>
 
@@ -153,10 +164,7 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
         <div className="min-w-0 lg:col-span-6">
           {isReceipt ? (
             <div className="rounded-[1.5rem] bg-paper-deep p-5 sm:p-6">
-              <AppScreenPreview
-                screen="receipt"
-                alt="Экран квитанции учебного перевода MyCap на 30 BYN"
-              />
+              <AppScreenPreview screen="receipt" alt="Экран квитанции учебного перевода MyCap на 30 BYN" />
             </div>
           ) : null}
 
@@ -240,6 +248,25 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
                     {PILOT_TOTALS.cacPerActivatedUser.toFixed(2).replace('.', ',')} BYN
                   </p>
                 </div>
+              </div>
+            </div>
+          ) : null}
+
+          {isCustomMarketing ? (
+            <div className="space-y-4">
+              <div className="overflow-hidden rounded-[1.5rem] bg-paper-deep ring-1 ring-line">
+                {/* eslint-disable-next-line @next/next/no-img-element -- статический экспорт */}
+                <img
+                  src={assetPath(scene.id === 'collaboration-card' ? '/app-screens/chat-preview.jpg' : scene.photo)}
+                  alt={getPhotoAlt(scene.photo, scene.title)}
+                  width={1448}
+                  height={1086}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+              <div className="rounded-[1.25rem] bg-paper p-4 ring-1 ring-line">
+                <p className="eyebrow text-accent">{scene.chapter}</p>
+                <p className="mt-1 text-[0.9375rem] font-semibold text-ink">{scene.headlineLabel}</p>
               </div>
             </div>
           ) : null}

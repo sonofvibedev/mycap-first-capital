@@ -71,7 +71,7 @@ export const QUICK_SCENARIOS: readonly QuickScenario[] = [
     id: 'urgent',
     title: 'Срочная трата 30 BYN',
     caption: 'Проверка резерва при взносе 30 BYN → дефицит 10 BYN',
-    watchNote: 'На экране видно 10 терракотовых клеток нехватки. Сдвиньте взнос до 20 BYN — дефицит станет 0 BYN.',
+    watchNote: 'После срочной траты не хватает 10 BYN. Сдвиньте взнос до 20 BYN — дефицит станет 0 BYN.',
     screen: 'wallet',
     actions: [
       { type: 'reset' },

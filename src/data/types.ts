@@ -58,6 +58,13 @@ export interface MacroStatItem {
   note: string
 }
 
+export type CompetitorCriterion = 'custody' | 'groupMechanics' | 'reserveCheck' | 'entryBarrier' | 'verdict'
+export interface ComparisonCell {
+  status: 'yes' | 'partial' | 'no'
+  shortLabel: string
+  detail: string
+}
+
 export interface CompetitorRow {
   name: string
   isMyCap?: boolean

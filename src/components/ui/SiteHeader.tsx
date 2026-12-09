@@ -40,7 +40,10 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-30 px-3 pt-3 sm:px-4">
+    <header
+      data-presentation-chrome={onPresentation ? 'true' : undefined}
+      className="sticky top-0 z-30 px-3 pt-3 sm:px-4"
+    >
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"

@@ -4,3 +4,6 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+.env.local
+lectures/
+Инструменты Codex — 2026-12-09.txt

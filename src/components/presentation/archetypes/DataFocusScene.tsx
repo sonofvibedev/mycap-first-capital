@@ -379,6 +379,21 @@ export function DataFocusScene({ scene, links }: SceneRenderProps) {
             </p>
           </div>
         ) : null}
+        {!isSurvey && !isMarket && !isFunnel && !isEconomics ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {scene.bullets.map((bullet, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col justify-between rounded-[1.5rem] bg-paper p-5 ring-1 ring-line"
+              >
+                <span className="num inline-flex size-7 items-center justify-center rounded-full bg-accent-soft text-[0.75rem] font-bold text-accent">
+                  0{idx + 1}
+                </span>
+                <p className="mt-3 text-[0.9375rem] font-medium leading-relaxed text-ink">{bullet}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       {/* Сравнительный блок для ABC на сцене 13 не здесь, а в AppSpotlight; здесь только deepLinks */}

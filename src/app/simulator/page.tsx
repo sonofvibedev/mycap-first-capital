@@ -100,7 +100,7 @@ export default function SimulatorPage() {
           <div>
             <p className="eyebrow text-ink-3">Что посмотреть дальше</p>
             <h2 className="type-h3 mt-2 max-w-[34ch]">
-              Эта же механика в слайдах защиты и ответах жюри
+              Эта же механика в презентации и ответах на частые вопросы
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -108,7 +108,7 @@ export default function SimulatorPage() {
               Открыть презентацию
             </ButtonLink>
             <ButtonLink href="/faq" variant="secondary">
-              30 ответов жюри
+              Частые вопросы
             </ButtonLink>
           </div>
         </div>

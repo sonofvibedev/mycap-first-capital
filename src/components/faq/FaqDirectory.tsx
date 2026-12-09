@@ -149,7 +149,7 @@ export function FaqDirectory() {
         {/* Поиск */}
         <div className="relative">
           <label htmlFor="faq-search" className="sr-only">
-            Поиск по 30 вопросам и ответам жюри
+            Поиск по вопросам и ответам FAQ
           </label>
           <Search
             size={20}

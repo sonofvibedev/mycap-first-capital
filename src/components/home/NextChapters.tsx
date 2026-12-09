@@ -128,8 +128,8 @@ export function NextChapters() {
                   <h3 className="type-h3 transition-colors group-hover:text-accent">{ch.title}</h3>
                 </div>
 
-                <div className="md:col-span-2">
-                  <p className="num text-[1.625rem] font-bold leading-none tracking-[-0.03em] text-ink">{ch.metric}</p>
+                <div className="min-w-0 md:col-span-2">
+                  <p className="num text-[1.25rem] font-bold leading-tight tracking-[-0.03em] text-ink lg:text-[1.5rem]">{ch.metric}</p>
                 </div>
 
                 <div className="md:col-span-5">

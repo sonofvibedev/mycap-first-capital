@@ -93,17 +93,11 @@ function AppScreenFallbackContent({ screen }: { screen: AppScreenPngKey }) {
           </p>
           <p className="mt-1 text-[0.75rem] text-ink-2">Обязательные {WALLET_DEFAULTS.mandatoryTotal} BYN защищены</p>
 
-          {/* Мини-сетка 100 клеток */}
-          <div className="mt-3 grid grid-cols-10 gap-1" aria-hidden="true">
-            {Array.from({ length: 100 }).map((_, idx) => (
-              <span
-                key={idx}
-                className={cn(
-                  'aspect-square rounded-[2px]',
-                  idx < 50 ? 'bg-hatch' : idx < 70 ? 'bg-accent' : 'bg-reserve',
-                )}
-              />
-            ))}
+          {/* Компактная полоса бюджета вместо 100 клеток */}
+          <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-paper-deep ring-1 ring-line" aria-hidden="true">
+            <span className="h-full w-1/2 bg-hatch" />
+            <span className="h-full w-1/5 bg-accent" />
+            <span className="h-full w-[30%] bg-reserve" />
           </div>
         </div>
 

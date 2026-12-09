@@ -1,11 +1,19 @@
+import { balanceAfter, groupTotals } from '../lib/domain/budget'
 import { GROUP_GOAL_DEMO, WALLET_DEFAULTS } from './product'
 
 /** Учебная модель кошелька на 100 BYN (сверено с WALLET_DEFAULTS из @/data/product). */
 export const W = WALLET_DEFAULTS
 export const G = GROUP_GOAL_DEMO
 
+export type WalletSegment = { kind: CellKind; amount: number; percent: number; share: number }
+
 export interface WalletState {
+  income: number
+  mandatory: number
   contribution: number
+  shockExpense: number
+  reserveAfterShock: number
+  segments: WalletSegment[]
   reserve: number
   urgent: number
   /** Сколько клеток резерва уйдёт на срочную трату */
@@ -23,50 +31,42 @@ export function clampContribution(v: number): number {
   return Math.min(W.maxContribution, Math.max(W.minContribution, Math.round(v)))
 }
 
-export function computeWallet(contribution: number): WalletState {
+export function computeWallet(contribution: number, shockOn = true): WalletState {
   const c = clampContribution(contribution)
-  const reserve = W.freePool - c
-  const urgent = W.urgentExpense
+  const reserve = balanceAfter(W.totalBudget, W.mandatoryTotal, c)
+  const urgent = shockOn ? W.urgentExpense : 0
   const spent = Math.min(reserve, urgent)
   const deficit = Math.max(0, urgent - reserve)
+  const reserveAfterShock = Math.max(0, balanceAfter(reserve, spent))
+  const amounts = { fixed: W.mandatoryTotal, trip: c, reserve: reserveAfterShock, spent }
+  const segments = (Object.keys(amounts) as CellKind[]).map(kind => ({
+    kind, amount: amounts[kind], percent: 100 * amounts[kind] / W.totalBudget, share: amounts[kind] / W.totalBudget,
+  }))
   return {
+    income: W.totalBudget, mandatory: W.mandatoryTotal, shockExpense: urgent, reserveAfterShock, segments,
     contribution: c,
     reserve,
     urgent,
     spent,
     deficit,
-    reserveAfter: Math.max(0, reserve - urgent),
-    maxSafeContribution: W.freePool - urgent,
+    reserveAfter: reserveAfterShock,
+    maxSafeContribution: balanceAfter(W.freePool, W.urgentExpense),
   }
 }
 
 export type CellKind = 'fixed' | 'trip' | 'reserve' | 'spent'
 
-/** 100 клеток: 0–49 обязательные, далее взнос, затем резерв; при срочной трате — хвост резерва «тратится». */
+/** Адаптер для текущей сетки до подключения каскада в интерфейсе. */
 export function buildCells(state: WalletState, urgentOn: boolean): CellKind[] {
-  const cells: CellKind[] = []
-  const fixed = W.mandatoryTotal
-  for (let i = 0; i < W.totalBudget; i++) {
-    if (i < fixed) cells.push('fixed')
-    else if (i < fixed + state.contribution) cells.push('trip')
-    else cells.push('reserve')
-  }
-  if (urgentOn) {
-    for (let k = 0; k < state.spent; k++) cells[W.totalBudget - 1 - k] = 'spent'
-  }
-  return cells
+  return computeWallet(state.contribution, urgentOn).segments.flatMap(({ kind, amount }) =>
+    Array<CellKind>(amount).fill(kind),
+  )
 }
 
 export function groupProgress(contribution: number) {
   const mine = clampContribution(contribution)
   const friend = G.friendContribution
-  const total = mine + friend
-  return {
-    mine,
-    friend,
-    total,
-    target: G.targetAmount,
-    left: Math.max(0, G.targetAmount - total),
-    pct: Math.min(100, (total / G.targetAmount) * 100),
-  }
+  const target = G.targetAmount
+  const { total, remaining, percent } = groupTotals(target, [mine, friend])
+  return { mine, friend, total, target, left: remaining, pct: percent }
 }

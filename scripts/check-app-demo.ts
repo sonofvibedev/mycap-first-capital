@@ -1,5 +1,4 @@
-// pnpm exec tsc scripts/check-app-demo.ts --outDir .next/demo-check --target es2020 --module commonjs --skipLibCheck
-// node .next/demo-check/scripts/check-app-demo.js
+// Run pnpm build, then pnpm exec tsx scripts/check-app-demo.ts
 import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
 import {
@@ -69,7 +68,7 @@ assert.equal(appBonus(state).ticket, 40)
 dispatch({ type: 'chooseBonus', bonus: 'cash' })
 assert.deepEqual(appBonus(state), { ticket: 60, payout: 16, promo: null })
 
-assert.equal(PRESENTATION_SCENES.length, 17)
+assert.equal(PRESENTATION_SCENES.length, 21)
 assert.deepEqual(Object.keys(PRESENTATION_LINKS).sort(), PRESENTATION_SCENES.map(s => s.id).sort())
 const layouts = new Set<string>()
 let previous
@@ -82,10 +81,9 @@ for (const { index, id } of PRESENTATION_SCENES) {
   assert(deepLinks.length)
   for (const { href } of deepLinks) {
     const [route, anchor] = href.split('#')
-    if (route === '/app') continue // Страница появится на этапе вёрстки демо.
-    const html = readFileSync('out' + route.replace(/\/$/, '') + '/index.html', 'utf8')
+    const html = readFileSync('.next/server/app/' + (route === '/' ? 'index' : route.slice(1)) + '.html', 'utf8')
     if (anchor) assert.equal(html.split(' id="' + anchor + '"').length, 2, href)
   }
 }
 assert.equal(layouts.size, 6)
-console.log('Demo, receipts, privacy, 17 scenes and exported anchors OK')
+console.log('Demo, receipts, privacy, 21 scenes and built anchors OK')

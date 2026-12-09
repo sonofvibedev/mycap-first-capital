@@ -112,72 +112,71 @@ export function ChannelsAndAdPostSection() {
               <SourceTag status={STUDENT_CHAT_POST.status} source="реальное объявление" />
             </div>
 
-            {/* Имитация сообщения в Telegram-канале студсовета */}
-            <div className="mt-5 rounded-[1.5rem] bg-paper p-5 ring-1 ring-line">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[0.8125rem] font-bold text-accent">{STUDENT_CHAT_POST.brandHeader}</span>
-                <span className="text-[0.75rem] text-ink-3">{STUDENT_CHAT_POST.slogan}</span>
+            {/* Имитация сообщения в Telegram-канале студсовета: визуальная карточка вместо простыни текста */}
+            <div className="mt-5 overflow-hidden rounded-[1.5rem] bg-paper ring-1 ring-line">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-line bg-paper-deep">
+                {/* eslint-disable-next-line @next/next/no-img-element -- статический путь через assetPath */}
+                <img
+                  src={assetPath('/app-screens/chat-preview.jpg')}
+                  alt="Превью приложения MyCap: карта-коллаба, защита резерва и расчёт взноса"
+                  className="h-full w-full object-cover"
+                />
               </div>
 
-              <h4 className="type-h3 mt-3">{STUDENT_CHAT_POST.headline}</h4>
-              <p className="eyebrow mt-4 text-ink-3">{STUDENT_CHAT_POST.sectionLabel}</p>
+              <div className="p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[0.8125rem] font-bold text-accent">{STUDENT_CHAT_POST.brandHeader}</span>
+                  <span className="text-[0.75rem] text-ink-3">{STUDENT_CHAT_POST.slogan}</span>
+                </div>
 
-              <dl className="mt-3 divide-y divide-line border-y border-line text-[0.9375rem]">
-                {STUDENT_CHAT_POST.calculationRows.map((row, idx) => {
-                  const isLast = idx === STUDENT_CHAT_POST.calculationRows.length - 1
-                  const displayedValue =
-                    isLast && simulateSpend ? 'до 20 BYN' : row.value
-                  return (
-                    <div key={row.label} className="flex items-baseline justify-between gap-3 py-2.5">
-                      <dt className={isLast ? 'font-semibold text-ink' : 'text-ink-2'}>{row.label}</dt>
-                      <dd
-                        className={cn(
-                          'num font-bold',
-                          isLast ? (simulateSpend ? 'text-deficit-ink' : 'text-accent') : 'text-ink',
-                        )}
-                      >
-                        {displayedValue}
-                      </dd>
-                    </div>
-                  )
-                })}
-                {simulateSpend ? (
-                  <div className="flex items-baseline justify-between gap-3 py-2.5 text-[0.875rem]">
-                    <dt className="text-deficit-ink">Внезапная трата (пример)</dt>
-                    <dd className="num font-semibold text-deficit-ink">−30 BYN</dd>
+                <h4 className="type-h3 mt-2.5">{STUDENT_CHAT_POST.headline}</h4>
+
+                {/* Компактная живая строка расчёта вместо длинного текстового блока */}
+                <div className="mt-3.5 grid grid-cols-3 gap-2 rounded-[1rem] bg-surface p-3 text-center ring-1 ring-line">
+                  <div>
+                    <p className="text-[0.6875rem] font-medium text-ink-3">Бюджет</p>
+                    <p className="num mt-0.5 text-[0.9375rem] font-bold text-ink">300 BYN</p>
                   </div>
-                ) : null}
-              </dl>
+                  <div className="border-x border-line">
+                    <p className="text-[0.6875rem] font-medium text-ink-3">Резерв + база</p>
+                    <p className="num mt-0.5 text-[0.9375rem] font-bold text-ink">250 BYN</p>
+                  </div>
+                  <div>
+                    <p className="text-[0.6875rem] font-medium text-ink-3">Доступно</p>
+                    <p
+                      className={cn(
+                        'num mt-0.5 text-[0.9375rem] font-bold',
+                        simulateSpend ? 'text-deficit-ink' : 'text-accent',
+                      )}
+                    >
+                      {simulateSpend ? 'до 20 BYN' : 'до 50 BYN'}
+                    </p>
+                  </div>
+                </div>
 
-              <p className="mt-4 text-[0.875rem] leading-relaxed text-ink-2">{STUDENT_CHAT_POST.bodyText}</p>
+                {/* Интерактивная проверка формулы прямо в превью */}
+                <button
+                  type="button"
+                  onClick={() => setSimulateSpend((v) => !v)}
+                  className={cn(
+                    'mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[0.8125rem] font-semibold transition-colors',
+                    simulateSpend
+                      ? 'bg-reserve text-ink'
+                      : 'bg-paper-deep text-ink hover:bg-ink hover:text-white',
+                  )}
+                >
+                  <Sparkles size={15} strokeWidth={1.75} />
+                  {simulateSpend ? 'Вернуть исходный расчёт (до 50 BYN)' : 'Проверить: внезапная трата −30 BYN'}
+                </button>
 
-              {/* Интерактивная проверка формулы прямо в превью */}
-              <button
-                type="button"
-                onClick={() => setSimulateSpend((v) => !v)}
-                className={cn(
-                  'mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[0.875rem] font-semibold transition-colors',
-                  simulateSpend
-                    ? 'bg-reserve text-ink'
-                    : 'bg-paper-deep text-ink hover:bg-ink hover:text-white',
-                )}
-              >
-                <Sparkles size={15} strokeWidth={1.75} />
-                {simulateSpend ? 'Вернуть исходные 300 − 100 − 150' : 'Проверить: появилась трата 30 BYN'}
-              </button>
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  <ButtonLink href="/simulator" variant="primary" className="w-full justify-between">
+                    {STUDENT_CHAT_POST.ctaText}
+                  </ButtonLink>
+                </div>
 
-              <div className="mt-3 rounded-[1rem] bg-surface px-4 py-3 text-[0.8125rem] leading-relaxed text-ink-2 ring-1 ring-line">
-                <span className="num font-semibold text-ink">Формула: </span>
-                {STUDENT_CHAT_POST.expandedFormula}
+                <p className="mt-3 text-[0.75rem] text-ink-3">{STUDENT_CHAT_POST.disclaimer}</p>
               </div>
-
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <ButtonLink href="/simulator" variant="primary" className="w-full justify-between">
-                  {STUDENT_CHAT_POST.ctaText}
-                </ButtonLink>
-              </div>
-
-              <p className="mt-4 text-[0.75rem] text-ink-3">{STUDENT_CHAT_POST.disclaimer}</p>
             </div>
 
             {/* Паспорт рекламного объявления */}

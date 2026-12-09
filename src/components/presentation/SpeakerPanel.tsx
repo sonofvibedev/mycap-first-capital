@@ -59,7 +59,7 @@ export function SpeakerPanel({
         </div>
       </div>
 
-      {/* Вкладки: Реплика и cue / Резерв жюри */}
+      {/* Вкладки: Реплика и cue / Резерв FAQ */}
       <div className="grid grid-cols-2 gap-2 border-b border-white/10 p-3" role="tablist">
         <button
           type="button"
@@ -83,7 +83,7 @@ export function SpeakerPanel({
             activeTab === 'reserve' ? 'bg-reserve text-reserve-ink' : 'bg-white/10 text-white hover:bg-white/15',
           )}
         >
-          Резерв жюри ({RESERVE_QA.length})
+          Резерв FAQ ({RESERVE_QA.length})
         </button>
       </div>
 
@@ -120,7 +120,7 @@ export function SpeakerPanel({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[0.8125rem] leading-relaxed text-on-dark-2">
-                Три резервных ответа на главные вопросы жюри:
+                Три резервных ответа на частые вопросы:
               </p>
               <Link
                 href="/faq"

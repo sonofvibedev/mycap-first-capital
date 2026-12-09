@@ -1,22 +1,32 @@
+import { balanceAfter, groupTotals } from '../lib/domain/budget'
+import { WALLET_DEFAULTS } from './product'
 import type { DataStatusTag } from './types'
 
 export const SIMULATOR_CONFIG = {
-  startBudget: 100,
-  mandatoryExpenses: 50,
-  metro: 11.4,
-  groceries: 38.03,
-  priceGap: 0.57,
-  freePool: 50,
+  startBudget: WALLET_DEFAULTS.totalBudget,
+  mandatoryExpenses: WALLET_DEFAULTS.mandatoryTotal,
+  metro: WALLET_DEFAULTS.metro,
+  groceries: WALLET_DEFAULTS.groceries,
+  priceGap: WALLET_DEFAULTS.priceGap,
+  freePool: WALLET_DEFAULTS.freePool,
   ticketPrice: 60,
-  urgentShock: 30,
+  urgentShock: WALLET_DEFAULTS.urgentExpense,
   partnerDiscount: 20,
   cashBonus: 16,
   minContribution: 0,
-  maxContribution: 50,
+  maxContribution: WALLET_DEFAULTS.maxContribution,
   minTeamSize: 2,
   maxTeamSize: 4,
   defaultTeamSize: 3,
   status: 'Учебный пример' as DataStatusTag,
+} as const
+
+/** Условия кооперативного сценария. Денежные поля API выражены в копейках. */
+export const QUEST_RULES = {
+  rounds: ['Взнос', 'Покупка по карте', 'Внезапная трата', 'Бонус или зарплата'],
+  defaultGoal: 'Поездка с друзьями',
+  reserveFloor: 1000,
+  salaryPayment: 1600,
 } as const
 
 export type SimulatorBonusChoice = 'cash' | 'discount'
@@ -62,7 +72,7 @@ export function computeBalance(
   decision: Pick<SimulatorDecision, 'contribution' | 'expense' | 'refund' | 'bonus'>,
 ): number {
   const cashPayout = decision.bonus === 'cash' ? SIMULATOR_CONFIG.cashBonus : 0
-  return SIMULATOR_CONFIG.freePool - decision.contribution - decision.expense + decision.refund + cashPayout
+  return balanceAfter(SIMULATOR_CONFIG.freePool + decision.refund + cashPayout, decision.contribution, decision.expense)
 }
 
 /**
@@ -105,10 +115,9 @@ export function computeTeamBoard(
     }
   })
 
-  const saved = members.reduce((sum, m) => sum + m.netGoalContribution, 0)
   const cost = members.reduce((sum, m) => sum + m.ticketAfterDiscount, 0)
-  const remaining = Math.max(0, cost - saved)
-  const coveredPercent = cost > 0 ? Math.min(100, Math.round((100 * saved) / cost)) : 0
+  const { total: saved, remaining, percent } = groupTotals(cost, members.map(m => m.netGoalContribution))
+  const coveredPercent = Math.round(percent)
   const solventCount = members.filter((m) => m.isSolvent).length
 
   return {

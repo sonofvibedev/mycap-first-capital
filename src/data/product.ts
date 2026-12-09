@@ -186,3 +186,5 @@ export const ALT_STRATEGIES: WalletStrategyOption[] = [
     status: 'Учебный пример',
   },
 ]
+
+export { CARD_CONFIG, EMPLOYER_CONFIG, PARTNER_OFFERS } from './partner-card-config'

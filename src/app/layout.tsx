@@ -5,7 +5,12 @@ import { SiteHeader } from '@/components/ui/SiteHeader'
 import { SiteFooter } from '@/components/ui/SiteFooter'
 import './globals.css'
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://mycap.vercel.app')
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'MyCap — Первый капитал · БГЭУ',
     template: '%s · MyCap — Первый капитал',
@@ -18,6 +23,20 @@ export const metadata: Metadata = {
     description: 'Понемногу на своё: расчёт взноса с резервом и совместная цель на личных счетах.',
     locale: 'ru_RU',
     type: 'website',
+    images: [
+      {
+        url: assetPath('/app-screens/chat-preview.jpg'),
+        width: 1200,
+        height: 675,
+        alt: 'MyCap «Первый капитал» — превью мобильного приложения и карты-коллабы',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MyCap — Первый капитал · БГЭУ',
+    description: 'Понемногу на своё: расчёт взноса с резервом и совместная цель на личных счетах.',
+    images: [assetPath('/app-screens/chat-preview.jpg')],
   },
 }
 

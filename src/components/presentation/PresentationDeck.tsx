@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react'
-import { ChevronLeft, ChevronRight, Clock, Grid2X2, Mic, MonitorPlay } from 'lucide-react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from 'react'
+import { ArrowLeft, ChevronLeft, ChevronRight, Clock, Grid2X2, Mic, MonitorPlay } from 'lucide-react'
 import { PRESENTATION_SCENES, SPEAKERS } from '@/data/presentation'
 import { PRESENTATION_LINKS, type LayoutVariant } from '@/data/presentation-links'
 import { cn } from '@/components/ui/cn'
@@ -43,16 +43,68 @@ function renderSceneByVariant(
 
 export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const contentRef = useRef<HTMLDivElement | null>(null)
   const [index, setIndex] = useState<number>(0)
   const [notesTab, setNotesTab] = useState<'speech' | 'reserve'>('speech')
   const [tocOpen, setTocOpen] = useState<boolean>(false)
   const [speakerFilter, setSpeakerFilter] = useState<number | null>(null)
+  const [isCompactLandscape, setIsCompactLandscape] = useState<boolean>(false)
+  const [fitBox, setFitBox] = useState<{ scale: number; width: number; height: number } | null>(null)
 
   const total = PRESENTATION_SCENES.length
   const scene = PRESENTATION_SCENES[index] ?? PRESENTATION_SCENES[0]
   const links = PRESENTATION_LINKS[scene.id] ?? { layoutVariant: 'metric-split', deepLinks: [] }
   const activeSpeaker = SPEAKERS.find((s) => s.id === scene.speaker) ?? SPEAKERS[0]
   const isSpeakerMode = mode === 'speaker'
+
+  // Отслеживание горизонтальной мобильной ориентации (height <= 540px) для точного масштабирования без обрезки
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(orientation: landscape) and (max-height: 540px)')
+    const sync = () => setIsCompactLandscape(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    window.addEventListener('resize', sync)
+    return () => {
+      mq.removeEventListener('change', sync)
+      window.removeEventListener('resize', sync)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    if (!isCompactLandscape || isSpeakerMode) {
+      setFitBox(null)
+      return
+    }
+    const stage = stageRef.current
+    const content = contentRef.current
+    if (!stage || !content) return
+
+    const measure = () => {
+      const stageW = stage.clientWidth
+      const stageH = stage.clientHeight
+      const contentW = Math.max(content.scrollWidth, content.offsetWidth, 1)
+      const contentH = Math.max(content.scrollHeight, content.offsetHeight, 1)
+      if (stageW <= 0 || stageH <= 0) return
+      const scale = Math.min(1, (stageW - 4) / contentW, (stageH - 4) / contentH)
+      setFitBox({
+        scale,
+        width: Math.floor(contentW * scale),
+        height: Math.floor(contentH * scale),
+      })
+    }
+
+    measure()
+    const raf = window.requestAnimationFrame(measure)
+    const ro = new ResizeObserver(measure)
+    ro.observe(stage)
+    ro.observe(content)
+    return () => {
+      window.cancelAnimationFrame(raf)
+      ro.disconnect()
+    }
+  }, [isCompactLandscape, isSpeakerMode, index])
 
   // Восстановление сцены из URL-хэша (#scene-16, #16 или #game)
   useEffect(() => {
@@ -165,26 +217,39 @@ export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
   const progressPct = ((index + 1) / total) * 100
 
   return (
-    <section aria-label="Презентация проекта MyCap" className="overflow-x-clip pb-12 pt-5 sm:pb-16 sm:pt-7">
-      <div className="shell space-y-5">
+    <section
+      aria-label="Презентация проекта MyCap"
+      data-presentation-deck="true"
+      className="mc-deck overflow-x-clip pb-12 pt-5 sm:pb-16 sm:pt-7"
+    >
+      <div className="mc-deck-shell shell space-y-5">
         {/* ---------- Верхняя панель презентации ---------- */}
-        <div className="flex flex-col gap-3 rounded-[1.5rem] bg-surface p-3 shadow-soft ring-1 ring-line sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-4 sm:py-2.5">
+        <div className="mc-deck-topbar flex flex-col gap-3 rounded-[1.5rem] bg-surface p-3 shadow-soft ring-1 ring-line sm:flex-row sm:items-center sm:justify-between sm:rounded-full sm:px-4 sm:py-2.5">
           {isSpeakerMode ? (
             <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/"
+                prefetch={false}
+                className="mc-deck-home-link hidden min-h-[28px] items-center gap-1 rounded-full bg-paper px-2.5 py-1 text-[0.75rem] font-semibold text-ink-2 ring-1 ring-line hover:text-ink"
+              >
+                <ArrowLeft size={13} strokeWidth={1.85} aria-hidden="true" />
+                <span>Сайт</span>
+              </Link>
               <span className="inline-flex min-h-[38px] items-center gap-2 rounded-full bg-ink px-3.5 py-1.5 text-[0.8125rem] font-semibold text-white">
                 <Mic size={15} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
                 <span>Режим выступающего</span>
               </span>
-              <Link
-                href="/presentation"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-paper px-3.5 py-1.5 text-[0.8125rem] font-semibold text-ink-2 ring-1 ring-line transition-colors hover:bg-paper-deep hover:text-ink"
-              >
-                <MonitorPlay size={14} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
-                <span>Версия для зрителей</span>
-              </Link>
             </div>
           ) : (
             <div className="flex items-center gap-2.5 px-1">
+              <Link
+                href="/"
+                prefetch={false}
+                className="mc-deck-home-link hidden min-h-[28px] items-center gap-1 rounded-full bg-paper px-2.5 py-1 text-[0.75rem] font-semibold text-ink-2 ring-1 ring-line hover:text-ink"
+              >
+                <ArrowLeft size={13} strokeWidth={1.85} aria-hidden="true" />
+                <span>Сайт</span>
+              </Link>
               <MonitorPlay size={16} strokeWidth={1.85} aria-hidden="true" className="shrink-0 text-accent" />
               <span className="text-[0.875rem] font-semibold text-ink">{scene.chapter}</span>
               <span className="num text-[0.8125rem] font-medium text-ink-3">
@@ -221,7 +286,7 @@ export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
         </div>
 
         {/* Тонкая полоса прогресса */}
-        <div className="h-1 w-full overflow-hidden rounded-full bg-paper-deep" aria-hidden="true">
+        <div className="mc-deck-progress h-1 w-full overflow-hidden rounded-full bg-paper-deep" aria-hidden="true">
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-500 ease-out-soft"
             style={{ width: `${progressPct}%` }}
@@ -231,21 +296,51 @@ export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
         {/* ---------- Основная область: Сцена + (в режиме выступающего) шпаргалка ---------- */}
         <div
           className={cn(
-            'grid items-start gap-6',
+            'mc-deck-stage grid items-start gap-6',
             isSpeakerMode ? 'lg:grid-cols-[minmax(0,1fr)_23rem] xl:grid-cols-[minmax(0,1fr)_25.5rem]' : 'grid-cols-1',
           )}
         >
           <div
+            ref={stageRef}
             aria-live="polite"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="min-w-0"
+            className={cn(
+              'mc-deck-scene min-w-0',
+              isCompactLandscape && !isSpeakerMode && 'flex items-center justify-center overflow-hidden',
+            )}
           >
-            {renderSceneByVariant(links.layoutVariant, {
-              scene,
-              links,
-              isSpeakerMode,
-            })}
+            {isCompactLandscape && !isSpeakerMode ? (
+              <div
+                style={
+                  fitBox
+                    ? { width: `${fitBox.width}px`, height: `${fitBox.height}px`, position: 'relative' }
+                    : { width: '100%', height: '100%', position: 'relative' }
+                }
+              >
+                <div
+                  ref={contentRef}
+                  className="mc-landscape-canvas"
+                  style={{
+                    width: '1080px',
+                    transformOrigin: 'top left',
+                    transform: fitBox ? `scale(${fitBox.scale})` : 'scale(0.5)',
+                  }}
+                >
+                  {renderSceneByVariant(links.layoutVariant, {
+                    scene,
+                    links,
+                    isSpeakerMode,
+                  })}
+                </div>
+              </div>
+            ) : (
+              renderSceneByVariant(links.layoutVariant, {
+                scene,
+                links,
+                isSpeakerMode,
+              })
+            )}
           </div>
 
           {isSpeakerMode ? (
@@ -260,7 +355,7 @@ export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
         </div>
 
         {/* ---------- Нижняя панель навигации по сценам ---------- */}
-        <div className="flex flex-col gap-3 rounded-[1.5rem] bg-surface p-3.5 shadow-soft ring-1 ring-line sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="mc-deck-bottombar flex flex-col gap-3 rounded-[1.5rem] bg-surface p-3.5 shadow-soft ring-1 ring-line sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -282,9 +377,9 @@ export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
             </button>
           </div>
 
-          {/* 17-сегментная кликабельная полоса сцен */}
+          {/* Кликабельная полоса сцен */}
           <nav
-            aria-label="Быстрый переход по 17 сценам"
+            aria-label={`Быстрый переход по ${total} сценам`}
             className="flex flex-1 items-center gap-1 sm:max-w-[34rem]"
           >
             {PRESENTATION_SCENES.map((s, i) => {

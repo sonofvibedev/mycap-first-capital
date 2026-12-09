@@ -1,3 +1,4 @@
+import type { ComparisonCell, CompetitorCriterion } from './types'
 import type {
   CompetitorRow,
   DataStatusTag,
@@ -190,7 +191,7 @@ export const MACRO_STATS: MacroStatItem[] = [
   },
 ]
 
-export const COMPETITORS: CompetitorRow[] = [
+const competitorDetails: CompetitorRow[] = [
   {
     name: 'MyCap «Первый капитал»',
     isMyCap: true,
@@ -233,6 +234,23 @@ export const COMPETITORS: CompetitorRow[] = [
     verdict: 'Привычный базовый способ, но без автоматического пересчёта плана при срыве бюджета',
   },
 ]
+
+export const COMPETITOR_CRITERIA = ['custody', 'groupMechanics', 'reserveCheck', 'entryBarrier', 'verdict'] as const
+const summaries = [
+  [['yes','Личные счета'],['yes','Общая шкала'],['yes','До взноса'],['partial','Новый счёт'],['yes','Общий план с резервом']],
+  [['yes','Личный счёт'],['no','Личная цель'],['no','Без проверки'],['partial','Клиентам БСБ'],['partial','Личная копилка']],
+  [['no','Общий кошелёк'],['yes','Сбор и чат'],['no','Без проверки'],['partial','Регистрация'],['partial','Разовый сбор']],
+  [['yes','Личный счёт'],['no','Личная цель'],['no','Без проверки'],['partial','По тарифам'],['partial','Автонакопление']],
+  [['yes','Личный счёт'],['partial','Ручная сверка'],['partial','Ручной расчёт'],['yes','Без регистрации'],['partial','Ручной учёт']],
+] as const
+
+export const COMPETITORS = competitorDetails.map((row, i) => ({
+  ...row,
+  criteria: Object.fromEntries(COMPETITOR_CRITERIA.map((key, j) => {
+    const [status, shortLabel] = summaries[i][j]
+    return [key, { status, shortLabel, detail: row[key] }]
+  })) as Record<CompetitorCriterion, ComparisonCell>,
+}))
 
 export const SURVEY_FEATURE_PREFERENCES_Q20 = [
   { label: 'Кэшбэк на цель', count: 19, denominator: 48 },

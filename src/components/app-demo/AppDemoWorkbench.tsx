@@ -1,119 +1,153 @@
 'use client'
 
-import { useEffect, useReducer, useState } from 'react'
-import { ChevronDown, ChevronUp, Presentation, RotateCcw, Sparkles } from 'lucide-react'
-import { appDemoReducer, initialAppDemoState } from '@/data/app-demo'
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
+import { Briefcase, ChevronDown, ChevronUp, Presentation, RotateCcw, Sparkles, User, UserPlus } from 'lucide-react'
+import { appDemoReducer, initialAppDemoState, type AppScreen } from '@/data/app-demo'
+import type { AccountView, Preset } from '@/lib/domain/account'
+import { accountRequest, startDemo } from '@/lib/supabase/app-client'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { SourceTag } from '@/components/ui/SourceTag'
 import { cn } from '@/components/ui/cn'
 import { BonusesScreen } from './BonusesScreen'
 import { GoalsScreen } from './GoalsScreen'
 import { JournalScreen } from './JournalScreen'
+import {
+  LiveBonusesScreen,
+  LiveGoalsScreen,
+  LiveJournalScreen,
+  LiveProfileScreen,
+  LiveWalletScreen,
+  type LiveAction,
+} from './LiveMiniAppScreens'
 import { PhoneFrame } from './PhoneFrame'
 import { ProfileScreen } from './ProfileScreen'
 import { WalletScreen } from './WalletScreen'
-import {
-  QUICK_SCENARIOS,
-  SCREEN_META_MAP,
-  detectActiveScenario,
-  isAppScreen,
-  runScenario,
-  type ScenarioId,
-} from './scenarios'
+import { SCREEN_META_MAP, isAppScreen } from './scenarios'
 
-const PROMO_CODES = new Set(['A1', 'A2', 'A3', 'A5'])
+const PRESETS: readonly { id: Preset; label: string; hint: string; icon: typeof User }[] = [
+  { id: 'student', label: 'Студент', hint: 'Базовый учебный счёт и карта-коллаба', icon: User },
+  { id: 'employee', label: 'У работодателя', hint: 'ООО «ТехноСтарт» · карта 2-в-1 (ЗП 0% + бонусы)', icon: Briefcase },
+  { id: 'custom', label: 'Свой профиль', hint: 'Чистый профиль: ФИО, ник, фото и разрешения', icon: UserPlus },
+]
 
 export function AppDemoWorkbench() {
-  const [state, dispatch] = useReducer(appDemoReducer, initialAppDemoState)
+  const [fallbackState, dispatch] = useReducer(appDemoReducer, initialAppDemoState)
+  const [screen, setScreen] = useState<AppScreen>('wallet')
   const [captureMode, setCaptureMode] = useState(false)
-  const [mobileScenariosOpen, setMobileScenariosOpen] = useState(false)
-  const [selectedScenario, setSelectedScenario] = useState<ScenarioId | null>(null)
+  const [mobilePanelOpen, setMobilePanelOpen] = useState(false)
 
-  // Поддержка query-параметров: ?screen=wallet|goals|bonuses|journal|profile, ?scenario=..., ?capture=1
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const capture = params.get('capture')
-    if (capture === '1' || capture === 'true') {
-      setCaptureMode(true)
-    }
+  const [account, setAccount] = useState<AccountView | null>(null)
+  const [activePreset, setActivePreset] = useState<Preset>('student')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const pendingKeyRef = useRef<string | null>(null)
 
-    const scenario = params.get('scenario')
-    if (
-      scenario === 'urgent' ||
-      scenario === 'receipt' ||
-      scenario === 'friend' ||
-      scenario === 'bonus' ||
-      scenario === 'passport' ||
-      scenario === 'reset'
-    ) {
-      runScenario(dispatch, scenario)
-      setSelectedScenario(scenario === 'reset' ? null : scenario)
-    }
-
-    const screen = params.get('screen')
-    if (isAppScreen(screen)) {
-      dispatch({ type: 'navigate', screen })
-    }
-
-    const contributionParam = params.get('contribution')
-    if (contributionParam !== null && contributionParam !== '') {
-      const amount = Number(contributionParam)
-      if (Number.isFinite(amount)) {
-        dispatch({ type: 'setContribution', amount })
-      }
-    }
-
-    if (params.get('urgent') === '1') {
-      dispatch({ type: 'setUrgent', active: true })
-    }
-
-    if (params.get('transfer') === '1') {
-      dispatch({ type: 'confirmTransfer' })
-    }
-
-    const view = params.get('view')
-    if (view === 'owner' || view === 'friend') {
-      dispatch({ type: 'setPerspective', view })
-    }
-
-    const bonus = params.get('bonus')
-    if (bonus === 'discount' || bonus === 'cash') {
-      dispatch({ type: 'chooseBonus', bonus })
-    }
-
-    const promo = params.get('promo')
-    if (promo && PROMO_CODES.has(promo)) {
-      dispatch({ type: 'previewPromo', category: promo as 'A1' | 'A2' | 'A3' | 'A5' })
+  const initPreset = useCallback(async (preset: Preset) => {
+    setBusy(true)
+    setError(null)
+    try {
+      const view = await startDemo(preset)
+      setAccount(view)
+      setActivePreset(preset)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Не удалось создать учебную сессию')
+    } finally {
+      setBusy(false)
     }
   }, [])
 
-  const screenMeta = SCREEN_META_MAP[state.screen]
-  const activeScenarioId = selectedScenario ?? detectActiveScenario(state)
-  const activeScenario = QUICK_SCENARIOS.find((s) => s.id === activeScenarioId) ?? null
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('capture') === '1' || params.get('capture') === 'true') {
+      setCaptureMode(true)
+    }
+    const scr = params.get('screen')
+    if (isAppScreen(scr)) {
+      setScreen(scr)
+      dispatch({ type: 'navigate', screen: scr })
+    }
 
-  function handleScenario(id: ScenarioId) {
-    runScenario(dispatch, id)
-    setSelectedScenario(id === 'reset' ? null : id)
-    setMobileScenariosOpen(false)
+    let cancelled = false
+    ;(async () => {
+      setBusy(true)
+      try {
+        const view = await accountRequest('me', 'GET')
+        if (!cancelled) {
+          setAccount(view)
+          setActivePreset(view.profile.employmentStatus === 'employed' ? 'employee' : 'student')
+        }
+      } catch {
+        try {
+          const view = await startDemo('student')
+          if (!cancelled) {
+            setAccount(view)
+            setActivePreset('student')
+          }
+        } catch (e) {
+          if (!cancelled) {
+            setError(e instanceof Error ? e.message : 'Бэкенд недоступен, используется локальный предпросмотр')
+          }
+        }
+      } finally {
+        if (!cancelled) setBusy(false)
+      }
+    })()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const runLiveAction: LiveAction = useCallback(async (path, method, input, needsIdempotency) => {
+    setBusy(true)
+    setError(null)
+    const key = needsIdempotency ? (pendingKeyRef.current ?? crypto.randomUUID()) : undefined
+    if (key) pendingKeyRef.current = key
+    try {
+      const next = await accountRequest(path, method, input, key)
+      pendingKeyRef.current = null
+      setAccount(next)
+    } catch (e) {
+      pendingKeyRef.current = null
+      setError(e instanceof Error ? e.message : 'Операция не выполнена')
+    } finally {
+      setBusy(false)
+    }
+  }, [])
+
+  const handleReset = () => {
+    void initPreset(activePreset)
   }
 
-  function handleReset() {
-    dispatch({ type: 'reset' })
-    setSelectedScenario(null)
-  }
+  const screenMeta = SCREEN_META_MAP[screen]
 
   function renderScreen() {
-    switch (state.screen) {
+    if (captureMode || !account) {
+      switch (screen) {
+        case 'wallet':
+          return <WalletScreen state={fallbackState} dispatch={dispatch} />
+        case 'goals':
+          return <GoalsScreen state={fallbackState} dispatch={dispatch} />
+        case 'bonuses':
+          return <BonusesScreen state={fallbackState} dispatch={dispatch} />
+        case 'journal':
+          return <JournalScreen state={fallbackState} dispatch={dispatch} />
+        case 'profile':
+          return <ProfileScreen state={fallbackState} dispatch={dispatch} />
+      }
+    }
+
+    switch (screen) {
       case 'wallet':
-        return <WalletScreen state={state} dispatch={dispatch} />
+        return <LiveWalletScreen account={account} busy={busy} onAction={runLiveAction} />
       case 'goals':
-        return <GoalsScreen state={state} dispatch={dispatch} />
+        return <LiveGoalsScreen account={account} busy={busy} onAction={runLiveAction} />
       case 'bonuses':
-        return <BonusesScreen state={state} dispatch={dispatch} />
+        return <LiveBonusesScreen account={account} />
       case 'journal':
-        return <JournalScreen state={state} dispatch={dispatch} />
+        return <LiveJournalScreen account={account} />
       case 'profile':
-        return <ProfileScreen state={state} dispatch={dispatch} />
+        return <LiveProfileScreen account={account} busy={busy} onAction={runLiveAction} />
     }
   }
 
@@ -122,12 +156,9 @@ export function AppDemoWorkbench() {
       <section aria-label="Скриншот-режим прототипа MyCap" className="fixed inset-0 z-50 overflow-y-auto bg-paper px-4 py-8">
         <div className="mx-auto flex max-w-fit flex-col items-center">
           <PhoneFrame
-            activeScreen={state.screen}
-            journalCount={state.journal.length}
-            onSelectScreen={(screen) => {
-              dispatch({ type: 'navigate', screen })
-              setSelectedScenario(null)
-            }}
+            activeScreen={screen}
+            journalCount={account?.transactions.length ?? fallbackState.journal.length}
+            onSelectScreen={setScreen}
             onReset={handleReset}
             captureMode
           >
@@ -140,19 +171,19 @@ export function AppDemoWorkbench() {
 
   return (
     <section aria-label="Интерактивный прототип приложения MyCap" className="bg-paper lg:py-10">
-      {/* Мобильная раскрывающаяся плашка сценариев (< lg) */}
+      {/* Мобильная плашка переключения пресетов (< lg) */}
       <div className="border-b border-line bg-paper px-3.5 py-2.5 lg:hidden">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
-            aria-expanded={mobileScenariosOpen}
-            aria-controls="mobile-scenarios-drawer"
-            onClick={() => setMobileScenariosOpen((v) => !v)}
+            aria-expanded={mobilePanelOpen}
+            aria-controls="mobile-presets-drawer"
+            onClick={() => setMobilePanelOpen((v) => !v)}
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-3.5 text-[0.8125rem] font-semibold text-ink ring-1 ring-line"
           >
             <Sparkles aria-hidden="true" size={14} strokeWidth={1.85} className="text-accent" />
-            <span>Сценарии</span>
-            {mobileScenariosOpen ? (
+            <span>Роль входа</span>
+            {mobilePanelOpen ? (
               <ChevronUp aria-hidden="true" size={15} strokeWidth={1.85} />
             ) : (
               <ChevronDown aria-hidden="true" size={15} strokeWidth={1.85} />
@@ -161,32 +192,34 @@ export function AppDemoWorkbench() {
 
           <button
             type="button"
+            disabled={busy}
             onClick={handleReset}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-paper-deep px-3.5 text-[0.8125rem] font-semibold text-ink-2 hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-paper-deep px-3.5 text-[0.8125rem] font-semibold text-ink-2 hover:text-ink disabled:opacity-50"
           >
             <RotateCcw aria-hidden="true" size={14} strokeWidth={1.85} />
             <span>Сбросить</span>
           </button>
         </div>
 
-        <div id="mobile-scenarios-drawer" hidden={!mobileScenariosOpen} className="mt-3 space-y-2 pb-1">
-          <p className="text-[0.75rem] leading-snug text-ink-2">{screenMeta.watchFor}</p>
+        <div id="mobile-presets-drawer" hidden={!mobilePanelOpen} className="mt-3 space-y-2 pb-1">
           <div className="flex flex-wrap gap-1.5">
-            {QUICK_SCENARIOS.map((sc) => {
-              const active = activeScenarioId === sc.id
+            {PRESETS.map((p) => {
+              const active = activePreset === p.id
               return (
                 <button
-                  key={sc.id}
+                  key={p.id}
                   type="button"
-                  onClick={() => handleScenario(sc.id)}
+                  disabled={busy}
+                  onClick={() => {
+                    void initPreset(p.id)
+                    setMobilePanelOpen(false)
+                  }}
                   className={cn(
-                    'min-h-10 rounded-full px-3 text-[0.75rem] font-semibold transition-colors',
-                    active
-                      ? 'bg-accent text-white'
-                      : 'bg-surface text-ink ring-1 ring-line',
+                    'min-h-10 rounded-full px-3.5 text-[0.75rem] font-semibold transition-colors',
+                    active ? 'bg-accent text-white' : 'bg-surface text-ink ring-1 ring-line',
                   )}
                 >
-                  {sc.title}
+                  {p.label}
                 </button>
               )
             })}
@@ -194,95 +227,84 @@ export function AppDemoWorkbench() {
         </div>
       </div>
 
-      {/* Основная сетка: на мобилке полноэкранно, на десктопе — смартфон + колонка сценариев */}
+      {/* Основная сетка */}
       <div className="lg:mx-auto lg:w-full lg:max-w-[80rem] lg:px-[clamp(1.25rem,4vw,3rem)]">
         <div className="lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:justify-center lg:gap-12 xl:gap-16">
-          {/* Левая колонка — смартфон + подпись под рамкой */}
+          {/* Смартфон */}
           <div className="min-w-0 lg:flex lg:flex-col lg:items-center">
+            {error ? (
+              <div
+                role="alert"
+                className="mx-3.5 mb-3 max-w-[390px] rounded-2xl bg-deficit-soft px-4 py-2.5 text-[0.8125rem] font-semibold text-deficit-ink ring-1 ring-deficit/25 lg:mx-0"
+              >
+                {error}
+              </div>
+            ) : null}
+
             <PhoneFrame
-              activeScreen={state.screen}
-              journalCount={state.journal.length}
-              onSelectScreen={(screen) => {
-                dispatch({ type: 'navigate', screen })
-                setSelectedScenario(null)
-              }}
+              activeScreen={screen}
+              journalCount={account?.transactions.length ?? fallbackState.journal.length}
+              onSelectScreen={setScreen}
               onReset={handleReset}
             >
               {renderScreen()}
             </PhoneFrame>
 
             <div className="mt-4 hidden items-center justify-center gap-2 lg:flex">
-              <SourceTag status="Учебный пример" source="Прототип. Данные учебные" />
+              <SourceTag status="Учебный пример" source={account ? 'Живой API /api/app/*' : 'Локальный режим'} />
             </div>
           </div>
 
-          {/* Правая колонка — описание активного экрана и быстрые сценарии (только desktop lg+) */}
-          <aside
-            aria-label="Описание экрана и быстрые сценарии"
-            className="hidden max-w-[30rem] pt-2 lg:block"
-          >
-            <p className="eyebrow text-accent">Интерактивное демо · 5 экранов</p>
+          {/* Правая колонка (desktop lg+) */}
+          <aside aria-label="Управление учебной сессией и описание" className="hidden max-w-[30rem] pt-2 lg:block">
+            <p className="eyebrow text-accent">Мини-приложение · Бэкенд + UI</p>
             <h2 className="type-h2 mt-3 text-ink">{screenMeta.title}</h2>
             <p className="type-body mt-4 text-ink-2">{screenMeta.subtitle}</p>
 
-            {/* Заметка «Что смотреть на экране» */}
-            <div className="mt-6 rounded-[1.25rem] bg-surface-soft p-5 ring-1 ring-line">
-              <p className="eyebrow text-[0.6875rem] text-ink-3">Что смотреть на экране</p>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink">
-                {activeScenario ? activeScenario.watchNote : screenMeta.watchFor}
-              </p>
-            </div>
-
-            {/* Список быстрых сценариев */}
-            <div className="mt-8">
-              <div className="flex items-center justify-between gap-4">
-                <p className="eyebrow text-ink-3">Сценарии проверки</p>
+            {/* Быстрый демо-вход в 1 клик */}
+            <div className="mt-7 rounded-[1.5rem] bg-surface p-5 shadow-soft ring-1 ring-line">
+              <div className="flex items-center justify-between gap-3">
+                <p className="eyebrow text-ink-3">Быстрый вход (пресеты)</p>
                 <button
                   type="button"
+                  disabled={busy}
                   onClick={handleReset}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-paper-deep px-3.5 text-[0.8125rem] font-semibold text-ink-2 transition-colors hover:bg-line hover:text-ink"
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-paper-deep px-3 text-[0.75rem] font-semibold text-ink-2 hover:text-ink disabled:opacity-50"
                 >
-                  <RotateCcw aria-hidden="true" size={14} strokeWidth={1.85} />
-                  Сбросить демо
+                  <RotateCcw aria-hidden="true" size={13} />
+                  Новая сессия
                 </button>
               </div>
 
-              <div className="mt-3 divide-y divide-line border-y border-line">
-                {QUICK_SCENARIOS.map((sc) => {
-                  const active = activeScenarioId === sc.id
+              <div className="mt-3 space-y-2">
+                {PRESETS.map((p) => {
+                  const Icon = p.icon
+                  const active = activePreset === p.id
                   return (
                     <button
-                      key={sc.id}
+                      key={p.id}
                       type="button"
+                      disabled={busy}
                       aria-pressed={active}
-                      onClick={() => handleScenario(sc.id)}
+                      onClick={() => void initPreset(p.id)}
                       className={cn(
-                        'group flex w-full items-start justify-between gap-4 py-3.5 text-left transition-colors',
-                        active ? 'text-accent' : 'text-ink hover:text-accent',
+                        'flex w-full items-start gap-3 rounded-2xl p-3 text-left transition-colors ring-1',
+                        active
+                          ? 'bg-accent-soft/75 text-ink ring-accent/35'
+                          : 'bg-paper text-ink-2 ring-line hover:bg-paper-deep',
                       )}
                     >
-                      <div className="min-w-0">
-                        <p className="flex items-center gap-2 text-[0.9375rem] font-semibold">
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              'size-2 shrink-0 rounded-full transition-colors',
-                              active ? 'bg-accent' : 'bg-line-strong group-hover:bg-accent/50',
-                            )}
-                          />
-                          <span>{sc.title}</span>
-                        </p>
-                        <p className="mt-1 pl-4 text-[0.8125rem] leading-snug text-ink-2">
-                          {sc.caption}
-                        </p>
-                      </div>
                       <span
                         className={cn(
-                          'mt-0.5 shrink-0 rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold',
-                          active ? 'bg-accent-soft text-accent' : 'bg-paper-deep text-ink-3',
+                          'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full',
+                          active ? 'bg-accent text-white' : 'bg-surface text-ink-3 ring-1 ring-line',
                         )}
                       >
-                        {SCREEN_META_MAP[sc.screen].tabLabel}
+                        <Icon size={15} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[0.875rem] font-bold text-ink">{p.label}</span>
+                        <span className="block text-[0.75rem] text-ink-2">{p.hint}</span>
                       </span>
                     </button>
                   )
@@ -290,13 +312,21 @@ export function AppDemoWorkbench() {
               </div>
             </div>
 
-            {/* Переходы к связанным разделам */}
+            <div className="mt-6 rounded-[1.25rem] bg-surface-soft p-5 ring-1 ring-line">
+              <p className="eyebrow text-[0.6875rem] text-ink-3">Что можно проверить прямо сейчас</p>
+              <ul className="mt-2.5 space-y-1.5 text-[0.875rem] leading-relaxed text-ink-2">
+                <li>1. Дайте согласие на счёт в банке → мгновенно выпустится виртуальная карта-коллаба (+ пластик 0 BYN).</li>
+                <li>2. Включите автонакопление (% или округление) и проведите покупку у партнёра.</li>
+                <li>3. В «Профиле» загрузите фото, настройте разрешения и переключите статус работодателя-участника (карта 2-в-1 + ЗП 0%).</li>
+              </ul>
+            </div>
+
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href="/presentation" variant="primary" icon={<Presentation size={16} strokeWidth={1.85} />}>
                 Открыть презентацию
               </ButtonLink>
               <ButtonLink href="/simulator" variant="secondary">
-                Командный квест
+                Сетевой квест (2–4 друга)
               </ButtonLink>
             </div>
           </aside>
@@ -305,3 +335,5 @@ export function AppDemoWorkbench() {
     </section>
   )
 }
+
+export default AppDemoWorkbench

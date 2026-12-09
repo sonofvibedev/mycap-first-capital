@@ -47,7 +47,7 @@ export function ScenesTocModal({
           <div>
             <p className="eyebrow text-accent">Оглавление презентации</p>
             <h2 id="toc-title" className="type-h3 mt-1 text-ink">
-              Быстрый переход по 17 сценам
+              Быстрый переход по {PRESENTATION_SCENES.length} сценам
             </h2>
           </div>
           <button
@@ -73,7 +73,7 @@ export function ScenesTocModal({
                 : 'bg-paper text-ink ring-1 ring-line hover:ring-line-strong',
             )}
           >
-            Все 17 сцен
+            Все {PRESENTATION_SCENES.length} сцен
           </button>
           {SPEAKERS.map((sp) => {
             const active = speakerFilter === sp.id
@@ -147,7 +147,7 @@ export function ScenesTocModal({
                 onClick={onOpenReserve}
                 className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline"
               >
-                Открыть «Резерв жюри»
+                Открыть «Резерв FAQ»
                 <ArrowRight size={14} strokeWidth={1.85} aria-hidden="true" />
               </button>
             ) : null}

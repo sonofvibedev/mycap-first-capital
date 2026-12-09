@@ -86,5 +86,9 @@ export const PRESENTATION_LINKS: Record<string, SceneLinks> = {
       { screen: 'bonuses', label: 'Выберите одно поощрение' },
     ],
   },
+  'collaboration-card': { layoutVariant: 'metric-split', deepLinks: [app, { label: 'Учебные партнёры', href: '/marketing#partners' }] },
+  'employer-payroll': { layoutVariant: 'data-focus', deepLinks: [{ label: 'Роль работодателя', href: '/marketing#partners' }, economics[0]] },
+  'services-mix': { layoutVariant: 'metric-split', deepLinks: [{ label: '7P', href: '/marketing#marketing-title' }, { label: 'Путь клиента', href: '/marketing#blueprint' }] },
+  'media-retention': { layoutVariant: 'data-focus', deepLinks: [{ label: 'Каналы', href: '/marketing#channels' }, economics[2]] },
   finish: { layoutVariant: 'hero-question', deepLinks: [wallet, app, { label: 'Вопросы и ответы', href: '/faq' }] },
 }

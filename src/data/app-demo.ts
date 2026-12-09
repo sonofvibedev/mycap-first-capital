@@ -1,3 +1,4 @@
+import { CARD_CONFIG, EMPLOYER_CONFIG, PARTNER_OFFERS } from './partner-card-config'
 import { PILOT_TOTALS } from './economics'
 import { ABC_PARETO } from './marketing'
 import { SIMULATOR_CONFIG as S, type SimulatorBonusChoice } from './simulator'
@@ -16,6 +17,9 @@ export type AppScreen = keyof typeof APP_SCREENS
 
 export const APP_DEMO = {
   budget: W,
+  card: CARD_CONFIG,
+  employer: EMPLOYER_CONFIG,
+  loyaltyOffers: PARTNER_OFFERS,
   goal: 'Поездка с друзьями',
   target: G.targetAmount,
   ticket: S.ticketPrice,
@@ -91,7 +95,7 @@ function transferred(state: AppDemoState) {
 
 // Ползунок задаёт план на весь период. Подтверждается только ещё не переведённая часть.
 export function appWallet(state: AppDemoState) {
-  const wallet = computeWallet(state.contribution)
+  const wallet = computeWallet(state.contribution, state.urgent)
   const paid = transferred(state)
   const available = state.urgent ? wallet.maxSafeContribution : W.freePool
   const pending = state.contribution <= available ? state.contribution - paid : 0
@@ -99,9 +103,6 @@ export function appWallet(state: AppDemoState) {
   return {
     ...wallet,
     cells: buildCells(wallet, state.urgent),
-    deficit: state.urgent ? wallet.deficit : 0,
-    reserveAfter: state.urgent ? wallet.reserveAfter : wallet.reserve,
-    spent: state.urgent ? wallet.spent : 0,
     available, paid, pending,
     autoAmount: enabled && !paused ? Math.min(limit, pending) : 0,
   }

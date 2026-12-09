@@ -12,7 +12,10 @@ export function SiteFooter() {
 
   if (compact) {
     return (
-      <footer className="mt-auto border-t border-line bg-paper-deep/60 text-ink-2">
+      <footer
+        data-presentation-chrome="true"
+        className="mt-auto border-t border-line bg-paper-deep/60 text-ink-2"
+      >
         <div className="shell flex flex-col gap-3 py-5 text-[0.8125rem] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="font-semibold text-ink">MyCap «Первый капитал» · БГЭУ</span>

@@ -4,7 +4,7 @@ import { PresentationDeck } from '@/components/presentation/PresentationDeck'
 export const metadata: Metadata = {
   title: 'Презентация — Режим выступающего',
   description:
-    'Закрытый режим выступающего для защиты проекта MyCap «Первый капитал»: тайминг, реплики спикеров, подсказки действий и резерв жюри.',
+    'Закрытый режим выступающего для презентации проекта MyCap «Первый капитал»: тайминг, реплики спикеров, подсказки действий и резерв FAQ.',
   robots: {
     index: false,
     follow: false,

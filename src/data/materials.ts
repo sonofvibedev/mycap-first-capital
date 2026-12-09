@@ -14,9 +14,9 @@ export const MATERIAL_ITEMS: MaterialItem[] = [
     id: 'questionnaire-docx',
     title: 'Анкета первичного исследования MyCap',
     description:
-      'Полный бланк опроса с логикой отбора (18–30 лет, Беларусь), формулировками одиночных и множественных вопросов о бюджете, непредвиденных тратах, каналах и цене.',
-    format: 'DOCX · 42 КБ',
-    fileName: 'questionnaire.docx',
+      'Интерактивный бланк опроса (28 вопросов, логика отбора 18–30 лет, Беларусь, матрица досуга, бюджет, каналы и цена) в удобном веб-формате вместо сырого Word-файла.',
+    format: 'HTML · Интерактивный бланк',
+    fileName: 'questionnaire.html',
     kind: 'document',
   },
   {
@@ -30,10 +30,10 @@ export const MATERIAL_ITEMS: MaterialItem[] = [
   },
   {
     id: 'spss-html',
-    title: 'Таблицы вывода IBM SPSS Statistics',
+    title: 'Дашборд результатов опроса (IBM SPSS Statistics)',
     description:
-      'Оригинальный экспорт процедур FREQUENCIES (q5, q8, q15, q19), DESCRIPTIVES (индикаторы q21 и q27) и CROSSTABS (q15 × q19) по 48 валидным наблюдениям минской подвыборки.',
-    format: 'HTML · 70 КБ',
+      'Визуальный аналитический дашборд по 48 валидным наблюдениям минской подвыборки: KPI, кольцевые и столбчатые диаграммы, ABC-распределение бонусов, каналы и полные таблицы FREQUENCIES / DESCRIPTIVES / CROSSTABS.',
+    format: 'HTML · Дашборд SPSS',
     fileName: 'spss.html',
     kind: 'data',
   },

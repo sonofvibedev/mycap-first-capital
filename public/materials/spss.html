@@ -1,2324 +1,933 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="ru">
 <head>
-<title>SPSS — результаты.html</title>
-<meta charset="utf-8"/>
-<style>
-.details {visibility:hidden;}
-.procedureTitle{color: #1d3649;font-weight: 600;font-size: 20px;line-height: 24px;margin-left: 32px;font-family: monospace;}
-.pivot{color:#264A60;background-color:#FFFFFF;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#E0E0E0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#F9F9FB;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#F9F9FB;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #AEAEAE;}
-.hDR{border-top:1px none #AEAEAE;}
-.vCR{border-left:1px none #AEAEAE;}
-.vDR{border-left:1px none #AEAEAE;}
-.hCC{border-bottom:1px none #AEAEAE;}
-.hDC{border-bottom:1px none #AEAEAE;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #AEAEAE;}
-.pivot{margin: 80px 40px 40px 80px;}
-.pivot thead.tr.th {padding:0px;border-spacing:0px}
-.hal{text-align:left} .hac{text-align:center} .har{text-align:right}
-.val{vertical-align:left} .vac{vertical-align:center} .var{vertical-align:right}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyCap Survey Analysis · Результаты опроса (IBM SPSS Statistics)</title>
+  <style>
+    :root {
+      --canvas: #e9eef6;
+      --shell: #f6f8fc;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --ink-2: #475569;
+      --ink-3: #64748b;
+      --brand: #6d28d9;
+      --brand-2: #7c3aed;
+      --brand-3: #a78bfa;
+      --brand-dark: #312e81;
+      --brand-soft: #ede9fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(30, 41, 59, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .dash-outer {
+      max-width: 1320px;
+      margin: 20px auto 48px;
+      padding: 0 14px;
+    }
+    .dash-frame {
+      background: var(--shell);
+      border-radius: 20px;
+      border: 1px solid #dbe3f0;
+      box-shadow: 0 20px 54px rgba(15, 23, 42, 0.10);
+      overflow: hidden;
+    }
+
+    /* Header bar matching Photo 3 */
+    .dash-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .dash-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .dash-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--brand); }
+    .tab-btn.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+
+    .dash-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      text-decoration: none;
+    }
+    .pill.solid {
+      background: var(--brand-2);
+      color: #fff;
+    }
+    .pill.link {
+      background: #f1f5f9;
+      color: var(--ink-2);
+      transition: background 0.15s;
+    }
+    .pill.link:hover { background: #e2e8f0; color: var(--ink); }
+
+    /* Content grid */
+    .dash-body {
+      padding: 18px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .col-3 { grid-column: span 3; }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    .kpi-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title span.meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+
+    /* KPI Card like Photo 3 */
+    .kpi-card {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 112px;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+    .kpi-sub strong { color: var(--teal); }
+    .spark { width: 92px; height: 48px; flex-shrink: 0; }
+
+    /* Horizontal bars */
+    .hbar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .hbar-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 165px) 1fr 68px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .hbar-label {
+      color: var(--ink-2);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hbar-track {
+      height: 16px;
+      background: #f1f5f9;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .hbar-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--brand-2), var(--brand-3));
+    }
+    .hbar-fill.dark {
+      background: linear-gradient(90deg, var(--brand-dark), var(--brand));
+    }
+    .hbar-fill.teal {
+      background: linear-gradient(90deg, #0f766e, #14b8a6);
+    }
+    .hbar-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Donut chart layout */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .donut-svg {
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+    }
+    .legend {
+      flex: 1;
+      min-width: 155px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .legend-val {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Vertical bar chart */
+    .vbars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 10px;
+      height: 195px;
+      padding: 18px 6px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .vbar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 0;
+    }
+    .vbar-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .vbar-rect {
+      width: 100%;
+      max-width: 44px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, var(--brand-2), var(--brand-dark));
+    }
+    .vbar-rect.soft {
+      background: linear-gradient(180deg, #c4b5fd, #8b5cf6);
+    }
+    .vbar-lbl {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-align: center;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    /* Grouped bar chart */
+    .gbars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+      height: 205px;
+      padding: 16px 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .g-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .g-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 145px;
+      width: 100%;
+      justify-content: center;
+    }
+    .g-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      width: 28px;
+    }
+    .g-bar {
+      width: 100%;
+      border-radius: 5px 5px 2px 2px;
+    }
+    .g-lbl {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-align: center;
+    }
+
+    /* Executive Data Tables (like Photo 3 bottom) */
+    .table-wrap { overflow-x: auto; }
+    table.spss-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.spss-tbl th, table.spss-tbl td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #edf2f7;
+      text-align: right;
+    }
+    table.spss-tbl th {
+      background: #f8fafc;
+      color: var(--ink-2);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    table.spss-tbl th:first-child, table.spss-tbl td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    table.spss-tbl tr.total-row td {
+      background: #f5f3ff;
+      font-weight: 800;
+      color: var(--brand-dark);
+      border-top: 1.5px solid #ddd6fe;
+    }
+    table.spss-tbl tbody tr:hover td {
+      background: #fafaff;
+    }
+
+    .dash-footer {
+      padding: 12px 22px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 1024px) {
+      .col-3, .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 12; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid-2x2 { grid-template-columns: 1fr; }
+      .hbar-row { grid-template-columns: 115px 1fr 58px; font-size: 12px; }
+      .gbars { grid-template-columns: repeat(2, 1fr); height: auto; }
+      .dash-header { padding: 12px 14px; }
+      .dash-body { padding: 12px; }
+    }
+  </style>
 </head>
 <body>
+  <div class="dash-outer">
+    <div class="dash-frame">
+      <!-- Top Bar -->
+      <header class="dash-header">
+        <div class="dash-brand">
+          <div class="brand-icon">MC</div>
+          <div>
+            <div class="brand-title">MyCap Survey Analysis</div>
+            <div class="brand-sub">IBM SPSS Statistics · Минская подвыборка учащихся (N = 48)</div>
+          </div>
+        </div>
 
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
-<div class="itemBody">
-<table summary="Notes, таблица, 0 уровней заголовков столбцов и 2 уровней заголовков строк, таблица с 3 столбцами и 12 строками" style="width:471px" class="default PivotTable" aria-label="Notes" role="complementary" data-lookName="default" data-rowLabelWidth="2" data-colLabelHeight="0" data-NumRows="11" data-NumCols="1" data-rowLabels="Corner" data-decimal-char="," data-col-labels="" data-row-labels="Output Created ;Comments ;Input Filter; Weight; Split File; N of Rows in Working Data File;Missing Value Handling Definition of Missing; Cases Used;Syntax ;Resources Processor Time; Elapsed Time" data-layer-dimension="" data-column-dimension="" data-row-dimension="Contents;" data-maxColWidth="122">
-<caption class="title" style="width:471px">Notes<span class="details">Notes, таблица, 0 уровней заголовков столбцов и 2 уровней заголовков строк, таблица с 3 столбцами и 12 строками</span></caption>
-<tbody class="PivotBody defaultLayer innerFrameBd">
-<tr>
-<th class="rowLabels dataAreaTop role3" colspan="2">Output Created</th>
-<td class=" o dataAreaTop dataAreaLeft">03-DEC-2026 19:23:03</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role3" colspan="2">Comments</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">&nbsp;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="4">Input</th>
-<th class="rowLabels hCR vCR role3">Filter</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Weight</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Split File</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">N of Rows in Working Data File</th>
-<td class=" e dataAreaLeft hCR">48</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="2">Missing Value Handling</th>
-<th class="rowLabels hCR vCR role3">Definition of Missing</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">User-defined missing values are treated as missing.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Cases Used</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">Statistics are based on all cases with valid data.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role3" colspan="2">Syntax</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">FREQUENCIES VARIABLES=q5 q8 q15 q19.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="2">Resources</th>
-<th class="rowLabels hCR vCR role3">Processor Time</th>
-<td class=" e dataAreaLeft hCR">00:00:00,02</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Elapsed Time</th>
-<td class=" o dataAreaLeft hCR">03-DEC-2026 19:23:03</td>
-</tr>
-<tr>
-<td  style="width:149px;padding:0px;border-spacing:0px"></td>
-<td  style="width:160px;padding:0px;border-spacing:0px"></td>
-<td  style="width:162px;padding:0px;border-spacing:0px"></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
+        <nav class="dash-tabs" role="tablist" aria-label="Разделы дашборда">
+          <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Обзор</button>
+          <button class="tab-btn" data-tab="bonuses" role="tab" aria-selected="false">Бонусы и каналы</button>
+          <button class="tab-btn" data-tab="tables" role="tab" aria-selected="false">Кросс-таблица и SPSS</button>
+        </nav>
 
-<div>
+        <div class="dash-pills">
+          <span class="pill solid">N = 48</span>
+          <span class="pill">25.11–02.12.2026</span>
+          <a class="pill link" href="/materials/spss-raw.html" target="_blank">Сырой SPSS</a>
+          <a class="pill link" href="/materials">← Материалы</a>
+        </div>
+      </header>
 
-<style>
-.pivot{color:#264a60;background-color:#ffffff;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#e0e0e0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#f9f9fb;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#f9f9fb;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #aeaeae;}
-.hDR{border-top:1px none #aeaeae;}
-.vCR{border-left:1px none #aeaeae;}
-.vDR{border-left:1px none #aeaeae;}
-.hCC{border-bottom:1px none #aeaeae;}
-.hDC{border-bottom:1px none #aeaeae;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #aeaeae;}
-</style>
-<table class="pivot" data-rows="1,0,1,2,0,0" data-cols="2,4" data-heights="27,0,21,44,0" data-widths="110,378" data-curCounts="2,4" data-curSizess="2,4">
-<caption colspan="6">Statistics</caption>
-<thead>
-<tr><th class="cornerLabels" colspan="2">&nbsp;</th><th>q5</th><th>q8</th><th>q15</th><th>q19</th></tr>
-</thead>
-<tbody data-rect="0,1,0,3">
-<tr><th rowspan="2" style="min-width:48px">N</th><th style="min-width:62px">Valid</th><td style="min-width:67px">48</td><td style="min-width:67px">48</td><td style="min-width:67px">48</td><td style="min-width:67px">48</td></tr>
-<tr><th>Missing</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
+      <main class="dash-body">
+        <!-- ================= TAB 1: OVERVIEW ================= -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="grid-12">
+            <!-- Left 2x2 KPIs -->
+            <div class="col-5 kpi-grid-2x2">
+              <div class="card kpi-card">
+                <div>
+                  <div class="kpi-label">Валидная выборка</div>
+                  <div class="kpi-val">48</div>
+                  <div class="kpi-sub">из <strong>115</strong> записей (107 РБ)</div>
+                </div>
+                <svg class="spark" viewBox="0 0 92 48" aria-hidden="true">
+                  <rect x="4" y="8" width="10" height="36" rx="3" fill="#c4b5fd"/>
+                  <rect x="20" y="12" width="10" height="32" rx="3" fill="#a78bfa"/>
+                  <rect x="36" y="24" width="10" height="20" rx="3" fill="#7c3aed"/>
+                  <rect x="52" y="27" width="10" height="17" rx="3" fill="#6d28d9"/>
+                  <rect x="68" y="34" width="10" height="10" rx="3" fill="#312e81"/>
+                </svg>
+              </div>
 
-<div>
+              <div class="card kpi-card">
+                <div>
+                  <div class="kpi-label">Пытались копить (6 мес.)</div>
+                  <div class="kpi-val">81,3%</div>
+                  <div class="kpi-sub"><strong>39 из 48</strong> учащихся (q5)</div>
+                </div>
+                <svg class="spark" viewBox="0 0 92 48" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.5"/>
+                      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.03"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M2 38 L22 26 L44 30 L68 12 L90 10 L90 46 L2 46 Z" fill="url(#g1)"/>
+                  <path d="M2 38 L22 26 L44 30 L68 12 L90 10" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+                </svg>
+              </div>
 
-<style>
-.pivot{color:#264a60;background-color:#ffffff;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#e0e0e0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#f9f9fb;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#f9f9fb;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #aeaeae;}
-.hDR{border-top:1px none #aeaeae;}
-.vCR{border-left:1px none #aeaeae;}
-.vDR{border-left:1px none #aeaeae;}
-.hCC{border-bottom:1px none #aeaeae;}
-.hDC{border-bottom:1px none #aeaeae;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #aeaeae;}
-</style>
-<table class="pivot" data-rows="1,0,1,5,0,0" data-cols="2,4" data-heights="27,0,36,140,0" data-widths="208,538" data-curCounts="5,4" data-curSizess="5,4">
-<caption colspan="6">q5</caption>
-<thead>
-<tr><th class="cornerLabels" colspan="2">&nbsp;</th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr>
-</thead>
-<tbody data-rect="0,4,0,3">
-<tr><th rowspan="5" style="min-width:48px">Valid</th><th style="min-width:160px">Да, достиг(ла) цели</th><td style="min-width:76px">8</td><td style="min-width:67px">16,7</td><td style="min-width:91px">16,7</td><td style="min-width:96px">16,7</td></tr>
-<tr><th>Да, приостановил(а) или потратил(а) накопленное</th><td>11</td><td>22,9</td><td>22,9</td><td>39,6</td></tr>
-<tr><th>Да, продолжаю копить</th><td>20</td><td>41,7</td><td>41,7</td><td>81,3</td></tr>
-<tr><th>Не пытался(-ась)</th><td>9</td><td>18,8</td><td>18,8</td><td>100,0</td></tr>
-<tr><th>Total</th><td>48</td><td>100,0</td><td>100,0</td><td class=" hal">&nbsp;</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
+              <div class="card kpi-card">
+                <div>
+                  <div class="kpi-label">Меняли планы (30 дн.)</div>
+                  <div class="kpi-val">85,4%</div>
+                  <div class="kpi-sub"><strong>41 из 48</strong> учащихся (q8)</div>
+                </div>
+                <svg class="spark" viewBox="0 0 92 48" aria-hidden="true">
+                  <path d="M2 40 L24 14 L48 18 L70 30 L90 36 L90 46 L2 46 Z" fill="url(#g1)"/>
+                  <path d="M2 40 L24 14 L48 18 L70 30 L90 36" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                </svg>
+              </div>
 
-<div>
+              <div class="card kpi-card">
+                <div>
+                  <div class="kpi-label">Попробовали бы MyCap</div>
+                  <div class="kpi-val">45,8%</div>
+                  <div class="kpi-sub"><strong>22 из 48</strong> + 20 изучат (q19)</div>
+                </div>
+                <svg class="spark" viewBox="0 0 92 48" aria-hidden="true">
+                  <rect x="6" y="10" width="14" height="34" rx="3" fill="#6d28d9"/>
+                  <rect x="28" y="14" width="14" height="30" rx="3" fill="#8b5cf6"/>
+                  <rect x="50" y="34" width="14" height="10" rx="3" fill="#c4b5fd"/>
+                  <rect x="72" y="39" width="14" height="5" rx="3" fill="#ddd6fe"/>
+                </svg>
+              </div>
+            </div>
 
-<style>
-.pivot{color:#264a60;background-color:#ffffff;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#e0e0e0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#f9f9fb;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#f9f9fb;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #aeaeae;}
-.hDR{border-top:1px none #aeaeae;}
-.vCR{border-left:1px none #aeaeae;}
-.vDR{border-left:1px none #aeaeae;}
-.hCC{border-bottom:1px none #aeaeae;}
-.hDC{border-bottom:1px none #aeaeae;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #aeaeae;}
-</style>
-<table class="pivot" data-rows="1,0,1,6,0,0" data-cols="2,4" data-heights="27,0,36,132,0" data-widths="196,526" data-curCounts="6,4" data-curSizess="6,4">
-<caption colspan="6">q8</caption>
-<thead>
-<tr><th class="cornerLabels" colspan="2">&nbsp;</th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr>
-</thead>
-<tbody data-rect="0,5,0,3">
-<tr><th rowspan="6" style="min-width:48px">Valid</th><th style="min-width:148px">Два-три раза</th><td style="min-width:76px">20</td><td style="min-width:67px">41,7</td><td style="min-width:91px">41,7</td><td style="min-width:96px">41,7</td></tr>
-<tr><th>Не помню</th><td>3</td><td>6,3</td><td>6,3</td><td>47,9</td></tr>
-<tr><th>Ни разу</th><td>4</td><td>8,3</td><td>8,3</td><td>56,3</td></tr>
-<tr><th>Один раз</th><td>16</td><td>33,3</td><td>33,3</td><td>89,6</td></tr>
-<tr><th>Четыре раза или чаще</th><td>5</td><td>10,4</td><td>10,4</td><td>100,0</td></tr>
-<tr><th>Total</th><td>48</td><td>100,0</td><td>100,0</td><td class=" hal">&nbsp;</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
+            <!-- Donut 1: q5 -->
+            <div class="card col-4">
+              <h2 class="card-title">Опыт накоплений за 6 мес. <span class="meta">q5 · N = 48</span></h2>
+              <div class="donut-wrap" id="donutQ5"></div>
+            </div>
 
-<div>
+            <!-- Donut 2: q19 -->
+            <div class="card col-3">
+              <h2 class="card-title">Реакция на MyCap <span class="meta">q19 · N = 48</span></h2>
+              <div class="donut-wrap" id="donutQ19"></div>
+            </div>
 
-<style>
-.pivot{color:#264a60;background-color:#ffffff;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#e0e0e0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#f9f9fb;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#f9f9fb;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #aeaeae;}
-.hDR{border-top:1px none #aeaeae;}
-.vCR{border-left:1px none #aeaeae;}
-.vDR{border-left:1px none #aeaeae;}
-.hCC{border-bottom:1px none #aeaeae;}
-.hDC{border-bottom:1px none #aeaeae;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #aeaeae;}
-</style>
-<table class="pivot" data-rows="1,0,1,5,0,0" data-cols="2,4" data-heights="27,0,36,125,0" data-widths="208,538" data-curCounts="5,4" data-curSizess="5,4">
-<caption colspan="6">q15</caption>
-<thead>
-<tr><th class="cornerLabels" colspan="2">&nbsp;</th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr>
-</thead>
-<tbody data-rect="0,4,0,3">
-<tr><th rowspan="5" style="min-width:48px">Valid</th><th style="min-width:160px">Да, регулярно</th><td style="min-width:76px">19</td><td style="min-width:67px">39,6</td><td style="min-width:91px">39,6</td><td style="min-width:96px">39,6</td></tr>
-<tr><th>Да, эпизодически</th><td>15</td><td>31,3</td><td>31,3</td><td>70,8</td></tr>
-<tr><th>Нет</th><td>11</td><td>22,9</td><td>22,9</td><td>93,8</td></tr>
-<tr><th>Предпочитаю пропустить</th><td>3</td><td>6,3</td><td>6,3</td><td>100,0</td></tr>
-<tr><th>Total</th><td>48</td><td>100,0</td><td>100,0</td><td class=" hal">&nbsp;</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
+            <!-- Bottom Row -->
+            <div class="card col-4">
+              <h2 class="card-title">Каналы внимания <span class="meta">q27 · до 2 ответов</span></h2>
+              <div class="hbar-list" id="hbarChannelsOverview"></div>
+            </div>
 
-<div>
+            <div class="card col-3">
+              <h2 class="card-title">Занятость за 3 мес. <span class="meta">q15 · N = 48</span></h2>
+              <div class="hbar-list" id="hbarWorkOverview"></div>
+            </div>
 
-<style>
-.pivot{color:#264a60;background-color:#ffffff;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#e0e0e0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#f9f9fb;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#f9f9fb;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #aeaeae;}
-.hDR{border-top:1px none #aeaeae;}
-.vCR{border-left:1px none #aeaeae;}
-.vDR{border-left:1px none #aeaeae;}
-.hCC{border-bottom:1px none #aeaeae;}
-.hDC{border-bottom:1px none #aeaeae;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #aeaeae;}
-</style>
-<table class="pivot" data-rows="1,0,1,5,0,0" data-cols="2,4" data-heights="27,0,36,200,0" data-widths="208,538" data-curCounts="5,4" data-curSizess="5,4">
-<caption colspan="6">q19</caption>
-<thead>
-<tr><th class="cornerLabels" colspan="2">&nbsp;</th><th>Frequency</th><th>Percent</th><th>Valid Percent</th><th>Cumulative Percent</th></tr>
-</thead>
-<tbody data-rect="0,4,0,3">
-<tr><th rowspan="5" style="min-width:48px">Valid</th><th style="min-width:160px">Попробовал(а) бы на одной цели</th><td style="min-width:76px">22</td><td style="min-width:67px">45,8</td><td style="min-width:91px">45,8</td><td style="min-width:96px">45,8</td></tr>
-<tr><th>Посмотрел(а) бы условия и решил(а) позже</th><td>20</td><td>41,7</td><td>41,7</td><td>87,5</td></tr>
-<tr><th>Продолжил(а) бы пользоваться своим способом</th><td>4</td><td>8,3</td><td>8,3</td><td>95,8</td></tr>
-<tr><th>Сейчас накопления не актуальны</th><td>2</td><td>4,2</td><td>4,2</td><td>100,0</td></tr>
-<tr><th>Total</th><td>48</td><td>100,0</td><td>100,0</td><td class=" hal">&nbsp;</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
-<div class="itemBody">
-<table summary="Notes, таблица, 0 уровней заголовков столбцов и 2 уровней заголовков строк, таблица с 3 столбцами и 12 строками" style="width:471px" class="default PivotTable" aria-label="Notes" role="complementary" data-lookName="default" data-rowLabelWidth="2" data-colLabelHeight="0" data-NumRows="11" data-NumCols="1" data-rowLabels="Corner" data-decimal-char="," data-col-labels="" data-row-labels="Output Created ;Comments ;Input Filter; Weight; Split File; N of Rows in Working Data File;Missing Value Handling Definition of Missing; Cases Used;Syntax ;Resources Processor Time; Elapsed Time" data-layer-dimension="" data-column-dimension="" data-row-dimension="Contents;" data-maxColWidth="122">
-<caption class="title" style="width:471px">Notes<span class="details">Notes, таблица, 0 уровней заголовков столбцов и 2 уровней заголовков строк, таблица с 3 столбцами и 12 строками</span></caption>
-<tbody class="PivotBody defaultLayer innerFrameBd">
-<tr>
-<th class="rowLabels dataAreaTop role3" colspan="2">Output Created</th>
-<td class=" o dataAreaTop dataAreaLeft">03-DEC-2026 19:23:03</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role3" colspan="2">Comments</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">&nbsp;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="4">Input</th>
-<th class="rowLabels hCR vCR role3">Filter</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Weight</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Split File</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">N of Rows in Working Data File</th>
-<td class=" e dataAreaLeft hCR">48</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="2">Missing Value Handling</th>
-<th class="rowLabels hCR vCR role3">Definition of Missing</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">User defined missing values are treated as missing.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Cases Used</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">All non-missing data are used.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role3" colspan="2">Syntax</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">DESCRIPTIVES VARIABLES=q21_1 q21_2 q21_3 q21_4 q21_5 q21_6 q21_7 q21_8 q21_9 q21_10 q21_11 q27_1 q27_2 q27_3 q27_4 q27_5 q27_6 q27_7 /STATISTICS=SUM MEAN.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="2">Resources</th>
-<th class="rowLabels hCR vCR role3">Processor Time</th>
-<td class=" e dataAreaLeft hCR">00:00:00,00</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Elapsed Time</th>
-<td class=" o dataAreaLeft hCR">03-DEC-2026 19:23:03</td>
-</tr>
-<tr>
-<td  style="width:149px;padding:0px;border-spacing:0px"></td>
-<td  style="width:160px;padding:0px;border-spacing:0px"></td>
-<td  style="width:162px;padding:0px;border-spacing:0px"></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
+            <div class="card col-5">
+              <h2 class="card-title">Смена финансовых планов за 30 дней <span class="meta">q8 · N = 48</span></h2>
+              <div class="vbars" id="vbarQ8"></div>
+            </div>
+          </div>
+        </section>
 
-<div>
+        <!-- ================= TAB 2: BONUSES & CHANNELS ================= -->
+        <section class="tab-panel" id="tab-bonuses">
+          <div class="grid-12">
+            <div class="card col-8">
+              <h2 class="card-title">Предпочитаемые категории бонусов (q21 · до 2 ответов) <span class="meta">71 упоминание по 9 категориям</span></h2>
+              <div class="vbars" id="vbarQ21" style="height: 220px;"></div>
+            </div>
 
-<style>
-.pivot{color:#264a60;background-color:#ffffff;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#e0e0e0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#f9f9fb;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#f9f9fb;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #aeaeae;}
-.hDR{border-top:1px none #aeaeae;}
-.vCR{border-left:1px none #aeaeae;}
-.vDR{border-left:1px none #aeaeae;}
-.hCC{border-bottom:1px none #aeaeae;}
-.hDC{border-bottom:1px none #aeaeae;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #aeaeae;}
-</style>
-<table class="pivot" data-rows="1,0,1,19,0,0" data-cols="1,3" data-heights="27,0,21,553,0" data-widths="160,361" data-curCounts="19,3" data-curSizess="19,3">
-<caption colspan="4">Descriptive Statistics</caption>
-<thead>
-<tr><th class="cornerLabels">&nbsp;</th><th>N</th><th>Sum</th><th>Mean</th></tr>
-</thead>
-<tbody data-rect="0,18,0,2">
-<tr><th style="min-width:160px">q21: Продукты и повседневные покупки</th><td style="min-width:67px">48</td><td style="min-width:67px">24,00</td><td style="min-width:67px">,5000</td></tr>
-<tr><th>q21: Кафе и кофейни</th><td>48</td><td>16,00</td><td>,3333</td></tr>
-<tr><th>q21: Спорт и фитнес</th><td>48</td><td>9,00</td><td>,1875</td></tr>
-<tr><th>q21: Онлайн-развлечения</th><td>48</td><td>6,00</td><td>,1250</td></tr>
-<tr><th>q21: Кино</th><td>48</td><td>5,00</td><td>,1042</td></tr>
-<tr><th>q21: Театры, выставки и музеи</th><td>48</td><td>4,00</td><td>,0833</td></tr>
-<tr><th>q21: Концерты и фестивали</th><td>48</td><td>3,00</td><td>,0625</td></tr>
-<tr><th>q21: Платные аттракционы</th><td>48</td><td>2,00</td><td>,0417</td></tr>
-<tr><th>q21: Киберклубы</th><td>48</td><td>2,00</td><td>,0417</td></tr>
-<tr><th>q21: Бонусы не интересуют</th><td>48</td><td>1,00</td><td>,0208</td></tr>
-<tr><th>q21: Другое</th><td>48</td><td>1,00</td><td>,0208</td></tr>
-<tr><th>q27: В приложении банка</th><td>48</td><td>26,00</td><td>,5417</td></tr>
-<tr><th>q27: В чате группы или вуза</th><td>48</td><td>14,00</td><td>,2917</td></tr>
-<tr><th>q27: В соцсетях</th><td>48</td><td>14,00</td><td>,2917</td></tr>
-<tr><th>q27: По совету друга</th><td>48</td><td>7,00</td><td>,1458</td></tr>
-<tr><th>q27: У заведения-партнёра</th><td>48</td><td>5,00</td><td>,1042</td></tr>
-<tr><th>q27: На работе</th><td>48</td><td>5,00</td><td>,1042</td></tr>
-<tr><th>q27: Другое</th><td>48</td><td>2,00</td><td>,0417</td></tr>
-<tr><th>Valid N (listwise)</th><td>48</td><td class=" hal">&nbsp;</td><td class=" hal">&nbsp;</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
-<div class="itemBody">
-<table summary="Notes, таблица, 0 уровней заголовков столбцов и 2 уровней заголовков строк, таблица с 3 столбцами и 14 строками" style="width:471px" class="default PivotTable" aria-label="Notes" role="complementary" data-lookName="default" data-rowLabelWidth="2" data-colLabelHeight="0" data-NumRows="13" data-NumCols="1" data-rowLabels="Corner" data-decimal-char="," data-col-labels="" data-row-labels="Output Created ;Comments ;Input Filter; Weight; Split File; N of Rows in Working Data File;Missing Value Handling Definition of Missing; Cases Used;Syntax ;Resources Processor Time; Elapsed Time; Dimensions Requested; Cells Available" data-layer-dimension="" data-column-dimension="" data-row-dimension="Contents;" data-maxColWidth="122">
-<caption class="title" style="width:471px">Notes<span class="details">Notes, таблица, 0 уровней заголовков столбцов и 2 уровней заголовков строк, таблица с 3 столбцами и 14 строками</span></caption>
-<tbody class="PivotBody defaultLayer innerFrameBd">
-<tr>
-<th class="rowLabels dataAreaTop role3" colspan="2">Output Created</th>
-<td class=" o dataAreaTop dataAreaLeft">03-DEC-2026 19:23:03</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role3" colspan="2">Comments</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">&nbsp;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="4">Input</th>
-<th class="rowLabels hCR vCR role3">Filter</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Weight</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Split File</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">&lt;none&gt;</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">N of Rows in Working Data File</th>
-<td class=" e dataAreaLeft hCR">48</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="2">Missing Value Handling</th>
-<th class="rowLabels hCR vCR role3">Definition of Missing</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">User-defined missing values are treated as missing.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Cases Used</th>
-<td class=" e dataAreaLeft hCR" style="text-align:left;">Statistics for each table are based on all the cases with valid data in the specified range(s) for all variables in each table.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role3" colspan="2">Syntax</th>
-<td class=" o dataAreaLeft hCR" style="text-align:left;">CROSSTABS /TABLES=q15 BY q19 /CELLS=COUNT ROW.</td>
-</tr>
-<tr>
-<th class="rowLabels hCR role2" rowspan="4">Resources</th>
-<th class="rowLabels hCR vCR role3">Processor Time</th>
-<td class=" e dataAreaLeft hCR">00:00:00,02</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Elapsed Time</th>
-<td class=" o dataAreaLeft hCR">00:00:00,02</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Dimensions Requested</th>
-<td class=" e dataAreaLeft hCR">2</td>
-</tr>
-<tr>
-<th class="rowLabels hCR vCR role3">Cells Available</th>
-<td class=" o dataAreaLeft hCR">03-DEC-2026 19:23:03</td>
-</tr>
-<tr>
-<td  style="width:149px;padding:0px;border-spacing:0px"></td>
-<td  style="width:160px;padding:0px;border-spacing:0px"></td>
-<td  style="width:162px;padding:0px;border-spacing:0px"></td>
-</tr>
-</tbody>
-</table>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
+            <div class="card col-4">
+              <h2 class="card-title">ABC-концентрация бонусов <span class="meta">71 упоминание</span></h2>
+              <div class="donut-wrap" id="donutAbc"></div>
+              <p style="margin: 12px 0 0; font-size: 12px; color: var(--ink-3);">
+                Продукты (24) и кафе (16) вместе формируют <strong>56,3%</strong> всех упоминаний — стартовый фокус партнёров.
+              </p>
+            </div>
 
-<div>
+            <div class="card col-6">
+              <h2 class="card-title">SPSS Descriptive Statistics · Категории бонусов (q21) <span class="meta">Valid N = 48</span></h2>
+              <div class="table-wrap" id="tblDescQ21"></div>
+            </div>
 
-<style>
-.pivot{color:#264a60;background-color:#ffffff;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#e0e0e0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#f9f9fb;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#f9f9fb;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #aeaeae;}
-.hDR{border-top:1px none #aeaeae;}
-.vCR{border-left:1px none #aeaeae;}
-.vDR{border-left:1px none #aeaeae;}
-.hCC{border-bottom:1px none #aeaeae;}
-.hDC{border-bottom:1px none #aeaeae;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #aeaeae;}
-</style>
-<table class="pivot" data-rows="1,0,3,1,0,0" data-cols="1,6" data-heights="27,0,63,22,0" data-widths="72,474" data-curCounts="1,6" data-curSizess="1,6">
-<caption colspan="7">Case Processing Summary</caption>
-<thead>
-<tr><th class="cornerLabels" rowspan="3">&nbsp;</th><th colspan="5">Cases</th></tr>
-<tr><th colspan="2">Valid</th><th colspan="2">Missing</th><th>Total</th></tr>
-<tr><th>N</th><th>Percent</th><th>N</th><th>Percent</th><th>N</th><th>Percent</th></tr>
-</thead>
-<tbody data-rect="0,0,0,5">
-<tr><th style="min-width:72px">q15 * q19</th><td style="min-width:67px">48</td><td style="min-width:67px">100,0%</td><td style="min-width:67px">0</td><td style="min-width:67px">0,0%</td><td style="min-width:67px">48</td><td style="min-width:67px">100,0%</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-<div>
-<style>
-*{
-border-collapse:collapse;
-}
-.default .title{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:bold;
-padding-left:6pt;
-vertical-align:middle;
-font-size:11pt;
-padding-bottom:6pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .layers{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .cornerLabels{
-background-color:#ffffff;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .columnLabels{
-background-color:#ffffff;
-padding-top:2pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:bottom;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:center;
-padding-right:8pt;
-}
-.default .rowLabels{
-background-color:#e0e0e0;
-padding-top:3pt;
-color:#264a60;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .o, .default .e{
-background-color:#f9f9fb;
-padding-top:3pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:2pt;
-font-family:sans-serif;
-text-align:right;
-padding-right:8pt;
-}
-.default .o{
-background-color:null;
-color:null;
-}
-.default .e{
-background-color:#f9f9fb;
-color:#010205;
-}
-.default .caption{
-background-color:#ffffff;
-padding-top:1pt;
-color:#010205;
-font-weight:normal;
-padding-left:6pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:1pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:8pt;
-}
-.default .footnotes{
-background-color:#ffffff;
-padding-top:2pt;
-color:#010205;
-font-weight:normal;
-padding-left:18pt;
-vertical-align:top;
-font-size:9pt;
-padding-bottom:3pt;
-font-family:sans-serif;
-text-align:left;
-padding-right:18pt;
-}
-.default .titleLayerSeparator{
-border-top:1px none #152935;
-}
-.default .innerFrameBd{
-border-top:1px none #152935;
-border-right:1px none #152935;
-border-left:1px none #152935;
-border-bottom:1px solid #152935;
-}
-.default .dataAreaLeft{
-border-left:1px none #152935;
-}
-.default .dataAreaTop{
-border-top:1px solid #152935;
-}
-.default .hCR{
-border-top:1px solid #aeaeae;
-}
-.default .hDR{
-border-top:1px none #aeaeae;
-}
-.default .vCR{
-border-left:1px none #aeaeae;
-}
-.default .vDR{
-border-left:1px none #aeaeae;
-}
-.default .hCC{
-border-bottom:1px none #aeaeae;
-}
-.default .hDC{
-border-bottom:1px none #aeaeae;
-}
-.default .vCC{
-border-right:1px solid #e0e0e0;
-}
-.default .vDC{
-border-right:1px none #aeaeae;
-}
-</style>
-</div>
+            <div class="card col-6">
+              <h2 class="card-title">SPSS Descriptive Statistics · Каналы внимания (q27) <span class="meta">Valid N = 48</span></h2>
+              <div class="table-wrap" id="tblDescQ27"></div>
+            </div>
+          </div>
+        </section>
 
-<div>
+        <!-- ================= TAB 3: CROSSTABS & FULL SPSS ================= -->
+        <section class="tab-panel" id="tab-tables">
+          <div class="grid-12">
+            <div class="card col-7">
+              <h2 class="card-title">Сопряжённость: работа (q15) × готовность попробовать MyCap (q19) <span class="meta">Count · N = 48</span></h2>
+              <div class="gbars" id="groupedQ15Q19"></div>
+              <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:12px; color:var(--ink-2); font-weight:600;">
+                <span><i class="dot" style="display:inline-block;background:#6d28d9;margin-right:5px;"></i>Попробовал(а) бы на одной цели (22)</span>
+                <span><i class="dot" style="display:inline-block;background:#a78bfa;margin-right:5px;"></i>Посмотрел(а) бы условия позже (20)</span>
+                <span><i class="dot" style="display:inline-block;background:#cbd5e1;margin-right:5px;"></i>Свой способ / не актуально (6)</span>
+              </div>
+            </div>
 
-<style>
-.pivot{color:#264a60;background-color:#ffffff;font-family:sans-serif;font-size:9pt;font-weight:normal;}
-.pivot th{font-weight:normal;}
-.pivot caption{padding-top:1pt;color:#010205;font-weight:bold;padding-left:6pt;vertical-align:middle;font-size:11pt;padding-bottom:6pt;text-align:center;padding-right:8pt;}
-.layers{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:bottom;padding-bottom:3pt;text-align:left;padding-right:8pt;}
-.cornerLabels{padding-top:3pt;padding-left:6pt;vertical-align:bottom;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot thead th:not:(.cornerLabels){padding-top:2pt;padding-left:6pt;vertical-align:bottom;padding-bottom:2pt;text-align:center;padding-right:8pt;}
-.pivot tbody th{background-color:#e0e0e0;padding-top:3pt;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:left;padding-right:8pt;}
-.pivot tbody td{background-color:#f9f9fb;padding-top:3pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:2pt;text-align:right;padding-right:8pt;}
-.pivot tbody tr:nth-child(even) td{background-color:#f9f9fb;color:#010205;}
-.caption{padding-top:1pt;color:#010205;padding-left:6pt;vertical-align:top;padding-bottom:1pt;text-align:left;padding-right:8pt;}
-.pivot tfoot tr td{padding-top:2pt;color:#010205;padding-left:18pt;vertical-align:top;padding-bottom:3pt;text-align:left;padding-right:18pt;}
-.titleLayerSeparator{border-top:1px none #152935;}
-.pivot tbody{border-top:1px none #152935;border-right:1px none #152935;border-left:1px none #152935;border-bottom:1px solid #152935;}
-.pivot tbody tr td:first-of-type{border-left:1px none #152935;}
-.pivot tbody tr:first-child td{border-top:1px solid #152935;}
-.pivot tbody tr + tr{border-top:1px solid #aeaeae;}
-.hDR{border-top:1px none #aeaeae;}
-.vCR{border-left:1px none #aeaeae;}
-.vDR{border-left:1px none #aeaeae;}
-.hCC{border-bottom:1px none #aeaeae;}
-.hDC{border-bottom:1px none #aeaeae;}
-.pivot thead th:not(:last-child), .pivot td:not(:last-child){border-right:1px solid #e0e0e0;}
-.vDC{border-right:1px none #aeaeae;}
-</style>
-<table class="pivot" data-rows="1,0,2,10,0,0" data-cols="3,5" data-heights="27,0,102,220,0" data-widths="297,748" data-curCounts="10,5" data-curSizess="10,5">
-<caption colspan="8">q15 * q19 Crosstabulation</caption>
-<thead>
-<tr><th class="cornerLabels" rowspan="2" colspan="3">&nbsp;</th><th colspan="4">q19</th><th rowspan="2">Total</th></tr>
-<tr><th>Попробовал(а) бы на одной цели</th><th>Посмотрел(а) бы условия и решил(а) позже</th><th>Продолжил(а) бы пользоваться своим способом</th><th>Сейчас накопления не актуальны</th></tr>
-</thead>
-<tbody data-rect="0,9,0,4">
-<tr><th rowspan="8" style="min-width:48px">q15</th><th rowspan="2" style="min-width:160px">Да, регулярно</th><th style="min-width:89px">Count</th><td style="min-width:96px">7</td><td style="min-width:96px">8</td><td style="min-width:96px">2</td><td style="min-width:96px">2</td><td style="min-width:67px">19</td></tr>
-<tr><th>% within q15</th><td>36,8%</td><td>42,1%</td><td>10,5%</td><td>10,5%</td><td>100,0%</td></tr>
-<tr><th rowspan="2">Да, эпизодически</th><th>Count</th><td>8</td><td>6</td><td>1</td><td>0</td><td>15</td></tr>
-<tr><th>% within q15</th><td>53,3%</td><td>40,0%</td><td>6,7%</td><td>0,0%</td><td>100,0%</td></tr>
-<tr><th rowspan="2">Нет</th><th>Count</th><td>5</td><td>6</td><td>0</td><td>0</td><td>11</td></tr>
-<tr><th>% within q15</th><td>45,5%</td><td>54,5%</td><td>0,0%</td><td>0,0%</td><td>100,0%</td></tr>
-<tr><th rowspan="2">Предпочитаю пропустить</th><th>Count</th><td>2</td><td>0</td><td>1</td><td>0</td><td>3</td></tr>
-<tr><th>% within q15</th><td>66,7%</td><td>0,0%</td><td>33,3%</td><td>0,0%</td><td>100,0%</td></tr>
-<tr><th rowspan="2" colspan="2">Total</th><th>Count</th><td>22</td><td>20</td><td>4</td><td>2</td><td>48</td></tr>
-<tr><th>% within q15</th><td>45,8%</td><td>41,7%</td><td>8,3%</td><td>4,2%</td><td>100,0%</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+            <div class="card col-5">
+              <h2 class="card-title">Statistics & Case Processing Summary <span class="meta">IBM SPSS · Valid 100,0%</span></h2>
+              <div class="table-wrap">
+                <table class="spss-tbl">
+                  <thead>
+                    <tr><th>Показатель</th><th>q5</th><th>q8</th><th>q15</th><th>q19</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>N Valid</td><td>48</td><td>48</td><td>48</td><td>48</td></tr>
+                    <tr><td>N Missing</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr class="total-row"><td>q15 * q19 Valid Cases</td><td colspan="4">48 (100,0%) · Missing: 0 (0,0%)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin: 12px 0 0; font-size: 12px; color: var(--ink-3);">
+                Все 48 анкет целевой минской подвыборки полные, пропусков по ключевым переменным нет.
+              </p>
+            </div>
+
+            <div class="card col-12">
+              <h2 class="card-title">q15 * q19 Crosstabulation <span class="meta">Count и % within q15</span></h2>
+              <div class="table-wrap" id="tblCrosstab"></div>
+            </div>
+
+            <div class="card col-6">
+              <h2 class="card-title">Frequencies · q5 (Опыт накоплений за 6 мес.)</h2>
+              <div class="table-wrap" id="tblQ5"></div>
+            </div>
+
+            <div class="card col-6">
+              <h2 class="card-title">Frequencies · q8 (Смена планов за 30 дней)</h2>
+              <div class="table-wrap" id="tblQ8"></div>
+            </div>
+
+            <div class="card col-6">
+              <h2 class="card-title">Frequencies · q15 (Оплачиваемая работа за 3 мес.)</h2>
+              <div class="table-wrap" id="tblQ15"></div>
+            </div>
+
+            <div class="card col-6">
+              <h2 class="card-title">Frequencies · q19 (Реакция на предложение MyCap)</h2>
+              <div class="table-wrap" id="tblQ19"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="dash-footer">
+        <span>Источник: первичный опрос БГЭУ (25.11–02.12.2026), обработка IBM SPSS Statistics · Доступная выборка учащихся г. Минска (N = 48).</span>
+        <span>Все числа идентичны исходному экспорту <a href="/materials/spss-raw.html" style="color:var(--brand);font-weight:700;">spss-raw.html</a>.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Exact data from IBM SPSS Statistics output (spss-raw.html)
+    const Q5 = [
+      { label: "Да, продолжаю копить", freq: 20, pct: "41,7", cum: "81,3", color: "#6d28d9" },
+      { label: "Да, приостановил(а) или потратил(а)", freq: 11, pct: "22,9", cum: "39,6", color: "#312e81" },
+      { label: "Не пытался(-ась)", freq: 9, pct: "18,8", cum: "100,0", color: "#cbd5e1" },
+      { label: "Да, достиг(ла) цели", freq: 8, pct: "16,7", cum: "16,7", color: "#a78bfa" }
+    ];
+    const Q5_SPSS_ORDER = [
+      { label: "Да, достиг(ла) цели", freq: 8, pct: "16,7", valid: "16,7", cum: "16,7" },
+      { label: "Да, приостановил(а) или потратил(а) накопленное", freq: 11, pct: "22,9", valid: "22,9", cum: "39,6" },
+      { label: "Да, продолжаю копить", freq: 20, pct: "41,7", valid: "41,7", cum: "81,3" },
+      { label: "Не пытался(-ась)", freq: 9, pct: "18,8", valid: "18,8", cum: "100,0" }
+    ];
+
+    const Q8 = [
+      { label: "Два-три раза", freq: 20, pct: "41,7", valid: "41,7", cum: "41,7" },
+      { label: "Не помню", freq: 3, pct: "6,3", valid: "6,3", cum: "47,9" },
+      { label: "Ни разу", freq: 4, pct: "8,3", valid: "8,3", cum: "56,3" },
+      { label: "Один раз", freq: 16, pct: "33,3", valid: "33,3", cum: "89,6" },
+      { label: "Четыре раза или чаще", freq: 5, pct: "10,4", valid: "10,4", cum: "100,0" }
+    ];
+    const Q8_CHART = [
+      { label: "Два-три раза", freq: 20, pct: "41,7%" },
+      { label: "Один раз", freq: 16, pct: "33,3%" },
+      { label: "4+ раза", freq: 5, pct: "10,4%" },
+      { label: "Ни разу", freq: 4, pct: "8,3%" },
+      { label: "Не помню", freq: 3, pct: "6,3%" }
+    ];
+
+    const Q15 = [
+      { label: "Да, регулярно", freq: 19, pct: "39,6", valid: "39,6", cum: "39,6" },
+      { label: "Да, эпизодически", freq: 15, pct: "31,3", valid: "31,3", cum: "70,8" },
+      { label: "Нет", freq: 11, pct: "22,9", valid: "22,9", cum: "93,8" },
+      { label: "Предпочитаю пропустить", freq: 3, pct: "6,3", valid: "6,3", cum: "100,0" }
+    ];
+
+    const Q19 = [
+      { label: "Попробовал(а) бы на одной цели", freq: 22, pct: "45,8", valid: "45,8", cum: "45,8", color: "#6d28d9" },
+      { label: "Посмотрел(а) бы условия и решил(а) позже", freq: 20, pct: "41,7", valid: "41,7", cum: "87,5", color: "#a78bfa" },
+      { label: "Продолжил(а) бы своим способом", freq: 4, pct: "8,3", valid: "8,3", cum: "95,8", color: "#312e81" },
+      { label: "Сейчас накопления не актуальны", freq: 2, pct: "4,2", valid: "4,2", cum: "100,0", color: "#cbd5e1" }
+    ];
+
+    const Q21 = [
+      { label: "Продукты и повседневные покупки", short: "Продукты", sum: 24, mean: ",5000" },
+      { label: "Кафе и кофейни", short: "Кафе", sum: 16, mean: ",3333" },
+      { label: "Спорт и фитнес", short: "Спорт", sum: 9, mean: ",1875" },
+      { label: "Онлайн-развлечения", short: "Онлайн", sum: 6, mean: ",1250" },
+      { label: "Кино", short: "Кино", sum: 5, mean: ",1042" },
+      { label: "Театры, выставки и музеи", short: "Театры", sum: 4, mean: ",0833" },
+      { label: "Концерты и фестивали", short: "Концерты", sum: 3, mean: ",0625" },
+      { label: "Платные аттракционы", short: "Парки", sum: 2, mean: ",0417" },
+      { label: "Киберклубы", short: "Киберклубы", sum: 2, mean: ",0417" },
+      { label: "Бонусы не интересуют", short: "Не интерес.", sum: 1, mean: ",0208" },
+      { label: "Другое", short: "Другое", sum: 1, mean: ",0208" }
+    ];
+
+    const Q27 = [
+      { label: "В приложении банка", sum: 26, mean: ",5417" },
+      { label: "В чате группы или вуза", sum: 14, mean: ",2917" },
+      { label: "В соцсетях", sum: 14, mean: ",2917" },
+      { label: "По совету друга", sum: 7, mean: ",1458" },
+      { label: "У заведения-партнёра", sum: 5, mean: ",1042" },
+      { label: "На работе", sum: 5, mean: ",1042" },
+      { label: "Другое", sum: 2, mean: ",0417" }
+    ];
+
+    const CROSSTAB = [
+      { work: "Да, регулярно", try1: 7, try1p: "36,8%", later: 8, laterp: "42,1%", own: 2, ownp: "10,5%", na: 2, nap: "10,5%", total: 19 },
+      { work: "Да, эпизодически", try1: 8, try1p: "53,3%", later: 6, laterp: "40,0%", own: 1, ownp: "6,7%", na: 0, nap: "0,0%", total: 15 },
+      { work: "Нет", try1: 5, try1p: "45,5%", later: 6, laterp: "54,5%", own: 0, ownp: "0,0%", na: 0, nap: "0,0%", total: 11 },
+      { work: "Предпочитаю пропустить", try1: 2, try1p: "66,7%", later: 0, laterp: "0,0%", own: 1, ownp: "33,3%", na: 0, nap: "0,0%", total: 3 }
+    ];
+
+    function renderDonut(containerId, items, total, centerLabel, centerVal) {
+      const r = 52;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+      const segs = items.map((it) => {
+        const len = (it.freq / total) * circ;
+        const el = `<circle cx="74" cy="74" r="${r}" fill="none" stroke="${it.color}" stroke-width="20"
+          stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 74 74)"/>`;
+        offset += len;
+        return el;
+      }).join("");
+
+      const legend = items.map((it) => `
+        <div class="legend-item">
+          <div class="legend-left"><span class="dot" style="background:${it.color}"></span><span>${it.label}</span></div>
+          <div class="legend-val">${it.freq} (${it.pct}%)</div>
+        </div>
+      `).join("");
+
+      document.getElementById(containerId).innerHTML = `
+        <svg class="donut-svg" viewBox="0 0 148 148" role="img" aria-label="${centerLabel}">
+          ${segs}
+          <text x="74" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">${centerLabel}</text>
+          <text x="74" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">${centerVal}</text>
+        </svg>
+        <div class="legend">${legend}</div>
+      `;
+    }
+
+    function renderHbars(containerId, items, maxVal, cls = "") {
+      document.getElementById(containerId).innerHTML = items.map((it) => {
+        const w = Math.round((it.val / maxVal) * 100);
+        return `
+          <div class="hbar-row">
+            <div class="hbar-label" title="${it.label}">${it.label}</div>
+            <div class="hbar-track"><div class="hbar-fill ${cls}" style="width:${w}%"></div></div>
+            <div class="hbar-val">${it.display}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderVbars(containerId, items, maxVal, softAfter = 99) {
+      document.getElementById(containerId).innerHTML = items.map((it, idx) => {
+        const h = Math.max(8, Math.round((it.val / maxVal) * 135));
+        return `
+          <div class="vbar-col">
+            <div class="vbar-num">${it.top}</div>
+            <div class="vbar-rect ${idx >= softAfter ? "soft" : ""}" style="height:${h}px"></div>
+            <div class="vbar-lbl">${it.label}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderFreqTable(containerId, rows) {
+      document.getElementById(containerId).innerHTML = `
+        <table class="spss-tbl">
+          <thead>
+            <tr><th>Вариант ответа</th><th>Frequency</th><th>Percent</th><th>Valid %</th><th>Cum. %</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => `
+              <tr>
+                <td>${r.label}</td>
+                <td>${r.freq}</td>
+                <td>${r.pct}</td>
+                <td>${r.valid}</td>
+                <td>${r.cum}</td>
+              </tr>`).join("")}
+            <tr class="total-row"><td>Total</td><td>48</td><td>100,0</td><td>100,0</td><td>—</td></tr>
+          </tbody>
+        </table>`;
+    }
+
+    function renderDescTable(containerId, rows) {
+      document.getElementById(containerId).innerHTML = `
+        <table class="spss-tbl">
+          <thead>
+            <tr><th>Показатель</th><th>N</th><th>Sum</th><th>Mean</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => `
+              <tr>
+                <td>${r.label}</td>
+                <td>48</td>
+                <td>${r.sum},00</td>
+                <td>${r.mean}</td>
+              </tr>`).join("")}
+            <tr class="total-row"><td>Valid N (listwise)</td><td>48</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>`;
+    }
+
+    // Populate Tab 1
+    renderDonut("donutQ5", Q5, 48, "Всего", "48");
+    renderDonut("donutQ19", Q19, 48, "Интерес", "87,5%");
+    renderHbars("hbarChannelsOverview", Q27.map((c) => ({ label: c.label, val: c.sum, display: `${c.sum} (${Math.round(c.sum / 48 * 100)}%)` })), 26);
+    renderHbars("hbarWorkOverview", Q15.map((w) => ({ label: w.label, val: w.freq, display: `${w.freq} (${w.pct}%)` })), 20, "dark");
+    renderVbars("vbarQ8", Q8_CHART.map((x) => ({ label: x.label, val: x.freq, top: `${x.freq} (${x.pct})` })), 20, 2);
+
+    // Populate Tab 2
+    renderVbars("vbarQ21", Q21.map((x) => ({ label: x.short, val: x.sum, top: x.sum })), 24, 5);
+    renderDonut("donutAbc", [
+      { label: "Группа A (A1–A5)", freq: 60, pct: "84,5", color: "#6d28d9" },
+      { label: "Группа B (B6–B7)", freq: 7, pct: "9,9", color: "#a78bfa" },
+      { label: "Группа C (C8–C9)", freq: 4, pct: "5,6", color: "#cbd5e1" }
+    ], 71, "Упоминаний", "71");
+    renderDescTable("tblDescQ21", Q21);
+    renderDescTable("tblDescQ27", Q27);
+
+    // Populate Tab 3
+    document.getElementById("groupedQ15Q19").innerHTML = CROSSTAB.map((r) => {
+      const h1 = Math.max(6, Math.round((r.try1 / 10) * 125));
+      const h2 = Math.max(6, Math.round((r.later / 10) * 125));
+      const h3 = Math.max(6, Math.round(((r.own + r.na) / 10) * 125));
+      return `
+        <div class="g-group">
+          <div class="g-pair">
+            <div class="g-bar-wrap"><span class="vbar-num">${r.try1}</span><div class="g-bar" style="height:${h1}px;background:#6d28d9"></div></div>
+            <div class="g-bar-wrap"><span class="vbar-num">${r.later}</span><div class="g-bar" style="height:${h2}px;background:#a78bfa"></div></div>
+            <div class="g-bar-wrap"><span class="vbar-num">${r.own + r.na}</span><div class="g-bar" style="height:${h3}px;background:#cbd5e1"></div></div>
+          </div>
+          <div class="g-lbl">${r.work} (${r.total})</div>
+        </div>`;
+    }).join("");
+
+    document.getElementById("tblCrosstab").innerHTML = `
+      <table class="spss-tbl">
+        <thead>
+          <tr>
+            <th>q15 (Работа за 3 мес.)</th>
+            <th>Попробовал(а) бы</th>
+            <th>Изучил(а) бы условия</th>
+            <th>Свой способ</th>
+            <th>Не актуально</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${CROSSTAB.map((r) => `
+            <tr>
+              <td>${r.work}</td>
+              <td><strong>${r.try1}</strong> (${r.try1p})</td>
+              <td><strong>${r.later}</strong> (${r.laterp})</td>
+              <td><strong>${r.own}</strong> (${r.ownp})</td>
+              <td><strong>${r.na}</strong> (${r.nap})</td>
+              <td><strong>${r.total}</strong> (100,0%)</td>
+            </tr>`).join("")}
+          <tr class="total-row">
+            <td>Total (N = 48)</td>
+            <td>22 (45,8%)</td>
+            <td>20 (41,7%)</td>
+            <td>4 (8,3%)</td>
+            <td>2 (4,2%)</td>
+            <td>48 (100,0%)</td>
+          </tr>
+        </tbody>
+      </table>`;
+
+    renderFreqTable("tblQ5", Q5_SPSS_ORDER);
+    renderFreqTable("tblQ8", Q8);
+    renderFreqTable("tblQ15", Q15);
+    renderFreqTable("tblQ19", Q19);
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
 </body>
 </html>

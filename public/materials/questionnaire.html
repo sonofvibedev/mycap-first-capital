@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Опрос для вас · Анкета исследования MyCap (БГЭУ)</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --sheet: #fffaf0;
+      --sheet-card: #ffffff;
+      --banner: #0b0f17;
+      --ink: #111827;
+      --ink-2: #374151;
+      --ink-3: #6b7280;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-border: #14b8a6;
+      --warm-border: #eadbc0;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --radius: 18px;
+      --shadow: 0 18px 48px rgba(15, 23, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      transition: background 0.15s;
+    }
+    .back-link:hover { background: #e2e8f0; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .progress-bar-wrap {
+      width: 68px;
+      height: 6px;
+      background: rgba(15, 118, 110, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .docx-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .docx-link:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* Main Survey Sheet (Photo 1 + Photo 2 aesthetic) */
+    .wrap {
+      max-width: 880px;
+      margin: 24px auto 64px;
+      padding: 0 14px;
+    }
+    .sheet {
+      background: var(--sheet);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--warm-border);
+    }
+
+    /* Bold black banner like Photo 2 */
+    .sheet-banner {
+      background: var(--banner);
+      color: #ffffff;
+      text-align: center;
+      padding: 22px 20px 20px;
+    }
+    .sheet-banner h1 {
+      margin: 0;
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .sheet-banner p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    /* Hero intro with Photo 1 3D clipboard illustration */
+    .intro-box {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 24px 28px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--warm-border);
+    }
+    .intro-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .intro-art img {
+      width: 155px;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+    }
+    .intro-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .intro-text {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+    .intro-tags {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .tag.teal {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Sections & Questions */
+    .form-body {
+      padding: 20px 26px 32px;
+    }
+    .section-divider {
+      margin: 28px 0 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #111827;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .section-divider:first-child { margin-top: 6px; }
+    .section-divider h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .section-divider span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .concept-callout {
+      margin: 0 0 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #064e3b;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .concept-callout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f766e;
+    }
+
+    .q-card {
+      background: var(--sheet-card);
+      border: 1px solid var(--warm-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .q-card.answered {
+      border-color: var(--accent-border);
+      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.07);
+    }
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      margin-right: 8px;
+      border-radius: 8px;
+      background: #111827;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .q-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .q-badge.multi { background: #e0f2fe; color: #0369a1; }
+    .q-badge.limit2 { background: #fef3c7; color: #92400e; }
+    .q-badge.open { background: #f3e8ff; color: #6b21a8; }
+
+    .q-note {
+      margin: -4px 0 12px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* Interactive options (no slashes!) */
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+    }
+    .options.single-col {
+      grid-template-columns: 1fr;
+    }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #fafaf9;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--ink);
+      transition: background 0.12s, border-color 0.12s;
+      user-select: none;
+    }
+    .opt:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .opt input {
+      margin: 3px 0 0;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .opt:has(input:checked) {
+      background: #f0fdfa;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Matrix table for Q13 */
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    table.matrix th, table.matrix td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    table.matrix th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    table.matrix td:first-child, table.matrix th:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    table.matrix tr:last-child td { border-bottom: none; }
+    table.matrix input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    textarea.open-input {
+      width: 100%;
+      min-height: 84px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      resize: vertical;
+    }
+    textarea.open-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    /* Footer */
+    .sheet-footer {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--warm-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .thanks-text {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .thanks-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-ghost { background: #f1f5f9; color: var(--ink-2); }
+    .btn-ghost:hover { background: #e2e8f0; }
+
+    .result-toast {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .result-toast.show { display: block; }
+
+    @media (max-width: 680px) {
+      .intro-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 20px 18px;
+      }
+      .intro-tags { justify-content: center; }
+      .form-body { padding: 14px 14px 24px; }
+      .q-card { padding: 15px 14px; }
+      .q-head { flex-direction: column; gap: 6px; }
+      .options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="/materials">← Материалы MyCap</a>
+      <div class="topbar-right">
+        <div class="progress-pill">
+          <span id="progressText">Отвечено: 0 / 28</span>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+        </div>
+        <a class="docx-link" href="/materials/questionnaire.docx" download>Скачать .docx</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form class="sheet" id="surveyForm" novalidate>
+      <div class="sheet-banner">
+        <h1>Опрос для вас</h1>
+        <p>Анкета первичного исследования MyCap «Первый капитал» · БГЭУ</p>
+      </div>
+
+      <section class="intro-box">
+        <div class="intro-art">
+          <img src="/materials/survey-illustration.png" alt="Иллюстрация проведения опроса с бланком анкеты" />
+        </div>
+        <div>
+          <h2 class="intro-title">Личные финансы, работа и досуг молодых людей в Беларуси</h2>
+          <p class="intro-text">
+            Учебное исследование БГЭУ. Нам важен ваш опыт, в том числе если вы сейчас ничего не откладываете или не пользуетесь банковскими бонусами. Участие добровольное. Имена, контакты, точные доходы и названия работодателей указывать не нужно. Можно пропустить любой вопрос о финансах. Результаты представим в обобщённом виде.
+          </p>
+          <div class="intro-tags">
+            <span class="tag teal">28 вопросов</span>
+            <span class="tag">Анонимно · 3–5 минут</span>
+            <span class="tag">Учебный бланк БГЭУ</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-body" id="questionsRoot"></div>
+
+      <div class="form-body" style="padding-top: 0;">
+        <div class="sheet-footer">
+          <div>
+            <p class="thanks-text">Спасибо за участие. Ваш ответ поможет выбрать функции для учебного проекта.</p>
+            <p class="thanks-sub">Интерактивный просмотр полного бланка анкеты (ответы остаются только на вашем экране).</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="resetBtn">Сбросить</button>
+            <button type="submit" class="btn btn-primary">Проверить заполнение</button>
+          </div>
+        </div>
+        <div class="result-toast" id="resultToast"></div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const SECTIONS = [
+      {
+        title: "Вводные вопросы и отбор",
+        range: "Вопросы 1–5",
+        questions: [
+          {
+            num: 1,
+            text: "Ваш возраст?",
+            type: "single",
+            badge: "Один ответ",
+            note: "До 18 и с 31 года — завершение.",
+            options: ["До 18", "18–20", "21–24", "25–30", "31 и старше"]
+          },
+          {
+            num: 2,
+            text: "Где вы сейчас живёте большую часть времени?",
+            type: "single",
+            badge: "Один ответ",
+            options: [
+              "Минск",
+              "Другой областной центр Беларуси",
+              "Другой город Беларуси",
+              "Посёлок или сельская местность Беларуси",
+              "За пределами Беларуси (завершение)"
+            ]
+          },
+          {
+            num: 3,
+            text: "Какая ситуация точнее описывает вас сейчас?",
+            type: "single",
+            badge: "Один ответ",
+            note: "Если учитесь и работаете, выберите место учёбы.",
+            options: [
+              "Учусь в вузе",
+              "Учусь в колледже или учреждении профобразования",
+              "Окончил(а) обучение в последние три года и сейчас работаю",
+              "Другое (завершение)"
+            ]
+          },
+          {
+            num: 4,
+            text: "Откуда за последние 30 дней у вас были деньги на личные расходы?",
+            type: "multi",
+            badge: "Несколько ответов",
+            options: [
+              "Зарплата",
+              "Разовые подработки или самостоятельные заказы",
+              "Стипендия",
+              "Помощь близких",
+              "Ранее накопленные деньги",
+              "Другое",
+              "Поступлений и накоплений не было",
+              "Пропущу вопрос"
+            ]
+          },
+          {
+            num: 5,
+            text: "За последние полгода вы пытались накопить деньги на какую-либо цель?",
+            type: "single",
+            badge: "Один ответ",
+            note: "Если целей было несколько, вспомните самую недавнюю.",
+            options: [
+              "Да, достиг(ла) цели",
+              "Да, продолжаю копить",
+              "Да, приостановил(а) или потратил(а) накопленное",
+              "Не пытался(-ась)"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Как складывался бюджет",
+        range: "Вопросы 6–12",
+        questions: [
+          {
+            num: 6,
+            text: "На что вы в последний раз откладывали?",
+            type: "single",
+            badge: "Один ответ",
+            options: [
+              "Резерв на непредвиденные расходы",
+              "Обучение",
+              "Техника",
+              "Транспорт",
+              "Жильё или переезд",
+              "Поездка или отдых",
+              "Подарок или совместное событие",
+              "Другое",
+              "Цели не было"
+            ]
+          },
+          {
+            num: 7,
+            text: "Как вы отделяли деньги на эту цель?",
+            type: "multi",
+            badge: "Несколько ответов",
+            options: [
+              "Отдельная карта или счёт",
+              "Вклад",
+              "Банковская копилка или автоперевод",
+              "Наличные отдельно",
+              "Оставлял(а) на обычной карте",
+              "Передавал(а) близким",
+              "Другое",
+              "Не откладывал(а)"
+            ]
+          },
+          {
+            num: 8,
+            text: "За последние 30 дней приходилось ли менять планы из-за расхода, которого вы не учли заранее?",
+            type: "single",
+            badge: "Один ответ",
+            options: ["Ни разу", "Один раз", "Два-три раза", "Четыре раза или чаще", "Не помню"]
+          },
+          {
+            num: 9,
+            text: "Вспомните последний такой случай. Что это был за расход?",
+            type: "single",
+            badge: "Один ответ",
+            options: [
+              "Необходимая внезапная трата",
+              "Обычные расходы оказались выше ожидаемого",
+              "Незапланированная покупка по желанию",
+              "Забыл(а) о предстоящем платеже",
+              "Другое",
+              "Такого случая не было или не помню"
+            ]
+          },
+          {
+            num: 10,
+            text: "Как вы тогда поступили?",
+            type: "multi",
+            badge: "Несколько ответов",
+            options: [
+              "Использовал(а) деньги на текущие расходы",
+              "Взял(а) из резерва",
+              "Снял(а) с накоплений на цель или пропустил(а) взнос",
+              "Сократил(а) другие траты",
+              "Занял(а) деньги",
+              "Отложил(а) саму покупку",
+              "Другое",
+              "Случая не было или не помню"
+            ]
+          },
+          {
+            num: 11,
+            text: "Что вы делали после последнего заметного поступления денег?",
+            type: "single",
+            badge: "Один ответ",
+            options: [
+              "Сразу отложил(а) часть",
+              "Сначала оплатил(а) обязательное, затем отложил(а) часть",
+              "Оставил(а) всё на расходы",
+              "Заранее ничего не распределял(а)",
+              "Другое",
+              "Не помню"
+            ]
+          },
+          {
+            num: 12,
+            text: "За последние полгода собирали деньги вместе с другими людьми?",
+            type: "single",
+            badge: "Один ответ",
+            options: [
+              "Да, я организовывал(а) сбор",
+              "Да, участвовал(а)",
+              "Бывал(а) в обеих ролях",
+              "Нет"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Досуг и работа",
+        range: "Вопросы 13–18",
+        questions: [
+          {
+            num: 13,
+            text: "Сколько раз за последние 30 дней вы лично платили в каждой категории?",
+            type: "matrix",
+            badge: "По одному ответу на строку",
+            note: "Бесплатное посещение и покупки, оплаченные другим человеком, не учитывайте.",
+            rows: [
+              "Кинотеатры",
+              "Киберклубы и игровые арены",
+              "Концерты и фестивали",
+              "Театры, выставки и музеи",
+              "Парки с платными аттракционами",
+              "Спорт, фитнес, бассейны",
+              "Кафе и кофейни",
+              "Онлайн-развлечения и подписки"
+            ],
+            cols: ["0", "1", "2–3", "4 и более", "Не помню"]
+          },
+          {
+            num: 14,
+            text: "Какого места или категории здесь не хватает?",
+            type: "open",
+            badge: "Свободный ответ, необязательно",
+            note: "Можно назвать вид досуга и город. Если обычно отдыхаете бесплатно, можно указать, как именно."
+          },
+          {
+            num: 15,
+            text: "Была ли у вас оплачиваемая работа за последние три месяца?",
+            type: "single",
+            badge: "Один ответ",
+            note: "Если «нет» или пропускаете, переходите к вопросу 19.",
+            options: ["Да, регулярно", "Да, эпизодически", "Нет", "Предпочитаю пропустить"]
+          },
+          {
+            num: 16,
+            text: "В какой сфере вы работали больше всего часов за эти три месяца?",
+            type: "single",
+            badge: "Один ответ",
+            options: [
+              "Кафе, рестораны, гостиницы",
+              "Розничная торговля",
+              "Доставка, склады, транспорт",
+              "Информация, связь и ИТ",
+              "Образование и репетиторство",
+              "Культура, спорт и развлечения",
+              "Производство или строительство",
+              "Госуправление",
+              "Финансы и страхование",
+              "Бытовые и персональные услуги",
+              "Другое (уточните)"
+            ]
+          },
+          {
+            num: 17,
+            text: "Как был организован ваш основной заработок?",
+            type: "single",
+            badge: "Один ответ",
+            options: [
+              "Работа по найму с регулярной выплатой",
+              "Смены или разовые задания у нанимателя",
+              "Самостоятельные заказы",
+              "Студенческий отряд",
+              "Другое",
+              "Затрудняюсь ответить"
+            ]
+          },
+          {
+            num: 18,
+            text: "Какие выплаты сверх основной оплаты вы фактически получили за последние три месяца?",
+            type: "multi",
+            badge: "Несколько ответов",
+            options: [
+              "За результаты или выполнение плана",
+              "За стаж или продолжение работы",
+              "За смены сверх согласованного графика",
+              "Другую премию",
+              "Дополнительных выплат не было",
+              "Трудно отличить премию от основной выплаты",
+              "Пропущу вопрос"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Оценка идеи MyCap",
+        range: "Вопросы 19–23",
+        callout: "Представьте бесплатную функцию в мобильном приложении вашего банка. MyCap оценивает сумму, которую можно отложить с учётом известных платежей и выбранного вами резерва. Можно копить одному или вместе, поставить переводы на паузу, направлять на цель кэшбэк за покупки у партнёров. Возможны краткие уроки, сводка поступлений и накоплений («финансовый паспорт») и расчёт влияния платежа по кредиту на бюджет. Решение о кредите принимает банк. При участии нанимателя часть уже выплаченной премии можно переводить на цель по своему правилу.",
+        questions: [
+          {
+            num: 19,
+            text: "Что вы, скорее всего, сделали бы в ближайший месяц при таком предложении?",
+            type: "single",
+            badge: "Один ответ",
+            options: [
+              "Попробовал(а) бы на одной цели",
+              "Посмотрел(а) бы условия и решил(а) позже",
+              "Продолжил(а) бы пользоваться своим способом",
+              "Сейчас накопления не актуальны",
+              "Затрудняюсь ответить"
+            ]
+          },
+          {
+            num: 20,
+            text: "Какие функции вы бы выбрали в первую очередь?",
+            type: "limit2",
+            badge: "До двух ответов",
+            options: [
+              "Прогноз свободной суммы и резерв",
+              "Автоматические взносы на личную цель",
+              "Общая цель с друзьями",
+              "Кэшбэк на цель",
+              "Часть выплаченной премии на цель",
+              "Финансовый паспорт и симулятор платежа",
+              "Мини-курсы",
+              "Ни одну",
+              "Пока не знаю"
+            ]
+          },
+          {
+            num: 21,
+            text: "В каких категориях вы хотели бы получать бонусы?",
+            type: "limit2",
+            badge: "До двух ответов",
+            options: [
+              "Кино",
+              "Киберклубы",
+              "Концерты и фестивали",
+              "Театры, выставки и музеи",
+              "Платные аттракционы",
+              "Спорт и фитнес",
+              "Кафе и кофейни",
+              "Онлайн-развлечения",
+              "Продукты и повседневные покупки",
+              "Другое",
+              "Бонусы не интересуют"
+            ]
+          },
+          {
+            num: 22,
+            text: "Представьте уже запланированную покупку за 20 BYN. Какой вариант вы выберете при одинаковой выгоде в 1 BYN?",
+            type: "single",
+            badge: "Один ответ",
+            note: "Суммы условные.",
+            singleCol: true,
+            options: [
+              "Заплатить 19 BYN сразу",
+              "Заплатить 20 BYN и получить 1 BYN на обычный счёт",
+              "Заплатить 20 BYN и получить 1 BYN на цель",
+              "Без разницы",
+              "Не выбрал(а) бы предложение"
+            ]
+          },
+          {
+            num: 23,
+            text: "Какое управление переводом с основного счёта на цель для вас приемлемо?",
+            type: "single",
+            badge: "Один ответ",
+            singleCol: true,
+            options: [
+              "Каждый раз подтверждать сумму",
+              "Один раз задать лимит и минимальный остаток, затем получать уведомления",
+              "Только смотреть прогноз и переводить вручную",
+              "Не хочу такой функции",
+              "Пока не знаю"
+            ]
+          }
+        ]
+      },
+      {
+        title: "Доверие и выбор",
+        range: "Вопросы 24–28",
+        questions: [
+          {
+            num: 24,
+            text: "Что вы разрешили бы использовать для расчёта прогноза внутри вашего банка?",
+            type: "multi",
+            badge: "Несколько ответов",
+            options: [
+              "Остаток на выбранном счёте",
+              "Суммы и даты поступлений",
+              "Суммы регулярных платежей",
+              "Категории покупок",
+              "Только сведения, которые введу сам(а)",
+              "Ничего",
+              "Трудно ответить"
+            ]
+          },
+          {
+            num: 25,
+            text: "Допустим, вы подаёте заявку на кредит и видите сводку по своим поступлениям и накоплениям. При каком условии вы согласились бы приложить её к заявке?",
+            type: "single",
+            badge: "Один ответ",
+            singleCol: true,
+            options: [
+              "После просмотра сведений и отдельного подтверждения",
+              "Только если смогу выбрать период и состав данных",
+              "Предпочитаю обычную заявку",
+              "Пока не знаю"
+            ]
+          },
+          {
+            num: 26,
+            text: "Какую цену в месяц вы готовы рассматривать за дополнительные функции при бесплатной базовой копилке?",
+            type: "single",
+            badge: "Один ответ",
+            note: "Это вопрос о предпочтении, подписка не оформляется.",
+            options: [
+              "Только бесплатно",
+              "До 2 BYN включительно",
+              "Свыше 2 до 5 BYN включительно",
+              "Свыше 5 BYN",
+              "Такой сервис мне не нужен",
+              "Зависит от состава функций"
+            ]
+          },
+          {
+            num: 27,
+            text: "Где вы скорее обратили бы внимание на такой сервис?",
+            type: "limit2",
+            badge: "До двух ответов",
+            options: [
+              "В приложении банка",
+              "В чате группы или вуза",
+              "По совету друга",
+              "В соцсетях",
+              "На работе",
+              "У заведения-партнёра",
+              "Другое",
+              "Нигде"
+            ]
+          },
+          {
+            num: 28,
+            text: "Что вызвало бы у вас сомнение или, наоборот, стало решающим для использования MyCap?",
+            type: "open",
+            badge: "Свободный ответ, необязательно",
+            note: "Можно описать свой опыт подработки, премий или неожиданной покупки. Не указывайте имя, организацию и реквизиты."
+          }
+        ]
+      }
+    ];
+
+    const root = document.getElementById("questionsRoot");
+
+    SECTIONS.forEach((sec) => {
+      const div = document.createElement("div");
+      div.className = "section-divider";
+      div.innerHTML = `<h2>${sec.title}</h2><span>${sec.range}</span>`;
+      root.appendChild(div);
+
+      if (sec.callout) {
+        const c = document.createElement("div");
+        c.className = "concept-callout";
+        c.innerHTML = `<strong>Описание идеи для оценки</strong>${sec.callout}`;
+        root.appendChild(c);
+      }
+
+      sec.questions.forEach((q) => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.dataset.qnum = q.num;
+
+        const badgeClass =
+          q.type === "multi" ? "multi" :
+          q.type === "limit2" ? "limit2" :
+          q.type === "open" ? "open" : "";
+
+        let bodyHtml = "";
+        if (q.type === "single" || q.type === "multi" || q.type === "limit2") {
+          const inputType = q.type === "single" ? "radio" : "checkbox";
+          const colClass = q.singleCol ? "options single-col" : "options";
+          bodyHtml = `<div class="${colClass}">${q.options.map((opt, idx) => `
+            <label class="opt">
+              <input type="${inputType}" name="q${q.num}" value="${idx}" data-limit="${q.type === "limit2" ? 2 : 0}" />
+              <span>${opt}</span>
+            </label>
+          `).join("")}</div>`;
+        } else if (q.type === "matrix") {
+          bodyHtml = `
+            <div class="matrix-wrap">
+              <table class="matrix">
+                <thead>
+                  <tr>
+                    <th>Категория</th>
+                    ${q.cols.map((c) => `<th>${c}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${q.rows.map((row, rIdx) => `
+                    <tr>
+                      <td>${row}</td>
+                      ${q.cols.map((c, cIdx) => `
+                        <td><input type="radio" name="q${q.num}_r${rIdx}" value="${cIdx}" aria-label="${row}: ${c}" /></td>
+                      `).join("")}
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>`;
+        } else if (q.type === "open") {
+          bodyHtml = `<textarea class="open-input" name="q${q.num}" placeholder="Ваш ответ (необязательно)..."></textarea>`;
+        }
+
+        card.innerHTML = `
+          <div class="q-head">
+            <h3 class="q-title"><span class="q-num">${q.num}</span>${q.text}</h3>
+            <span class="q-badge ${badgeClass}">${q.badge}</span>
+          </div>
+          ${q.note ? `<p class="q-note">${q.note}</p>` : ""}
+          ${bodyHtml}
+        `;
+        root.appendChild(card);
+      });
+    });
+
+    function updateProgress() {
+      let answered = 0;
+      document.querySelectorAll(".q-card").forEach((card) => {
+        const inputs = card.querySelectorAll("input:checked");
+        const ta = card.querySelector("textarea");
+        const isDone = inputs.length > 0 || (ta && ta.value.trim().length > 0);
+        card.classList.toggle("answered", isDone);
+        if (isDone) answered++;
+      });
+      document.getElementById("progressText").textContent = `Отвечено: ${answered} / 28`;
+      document.getElementById("progressFill").style.width = `${Math.round((answered / 28) * 100)}%`;
+    }
+
+    root.addEventListener("change", (e) => {
+      const el = e.target;
+      if (el.type === "checkbox" && el.dataset.limit === "2") {
+        const checked = root.querySelectorAll(`input[name="${el.name}"]:checked`);
+        if (checked.length > 2) {
+          el.checked = false;
+        }
+      }
+      updateProgress();
+    });
+    root.addEventListener("input", updateProgress);
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("surveyForm").reset();
+      document.getElementById("resultToast").classList.remove("show");
+      updateProgress();
+    });
+
+    document.getElementById("surveyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const count = document.querySelectorAll(".q-card.answered").length;
+      const toast = document.getElementById("resultToast");
+      toast.textContent = `Заполнено вопросов: ${count} из 28. Это демонстрационный бланк первичного исследования MyCap (БГЭУ) — ответы используются только для ознакомления со структурой опроса.`;
+      toast.classList.add("show");
+    });
+  </script>
+</body>
+</html>

@@ -3,14 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MyCap · Макет поста для студенческого чата</title>
+  <title>MyCap · Объявление для студенческого чата</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --lime: #d8ff2e;
-      --lime-deep: #c5ee1c;
-      --ink: #0a0d12;
-      --ink-soft: #1f2618;
-      --bg: #11161f;
+      --obsidian: #0a0d0c;
+      --obsidian-2: #121715;
+      --ivory: #f4f4ee;
+      --lime: #b4ef1a;
+      --lime-dim: #9ad114;
+      --white: #f8faf8;
+      --muted-dark: #9ca39e;
+      --muted-light: #525954;
+      --ink: #0f1411;
     }
 
     * { box-sizing: border-box; }
@@ -18,398 +25,551 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 0%, #1d2534 0%, var(--bg) 70%);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      background: #070908;
+      color: var(--white);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Subtle top bar */
     .topbar {
-      max-width: 680px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 14px 16px 6px;
+      padding: 18px 20px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .back-btn {
+    .back-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      color: #d4dad6;
       text-decoration: none;
-      color: #e2e8f0;
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: background 0.15s;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.15s, color 0.15s;
     }
-    .back-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .top-hint {
+    .back-link:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .top-meta {
       font-size: 12px;
-      color: #94a3b8;
-      font-weight: 500;
-    }
-
-    .stage {
-      display: flex;
-      justify-content: center;
-      padding: 12px 14px 40px;
-    }
-
-    /* Acid-lime editorial poster matching reference */
-    .poster {
-      position: relative;
-      width: min(100%, 620px);
-      background: linear-gradient(165deg, #ddff3b 0%, var(--lime) 55%, #cbf524 100%);
-      color: var(--ink);
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-      padding: 0 24px 20px;
-    }
-
-    /* Top 3-column Swiss grid */
-    .poster-grid-top {
-      display: grid;
-      grid-template-columns: 1.2fr 1.05fr 76px;
-      border-bottom: 1.5px solid var(--ink);
-    }
-    .top-cell {
-      padding: 16px 12px 14px 0;
-      font-size: 11px;
-      line-height: 1.38;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      color: var(--muted-dark);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      border-right: 1.5px solid var(--ink);
+      font-weight: 600;
     }
-    .top-cell:nth-child(2) {
-      padding-left: 14px;
+
+    /* 2-card NEXORA campaign grid (Dark Hero + Light Breakdown) */
+    .canvas {
+      max-width: 980px;
+      margin: 10px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
     }
-    .top-cell:last-child {
-      border-right: none;
-      padding: 14px 0 12px 14px;
-      display: flex;
+
+    /* Shared Brand Mark */
+    .brand {
+      display: inline-flex;
       align-items: center;
-      justify-content: flex-end;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    .tg-icon {
-      width: 42px;
-      height: 42px;
+    .brand-mark {
+      width: 18px;
+      height: 18px;
       display: block;
     }
 
-    /* Monumental Display Headline */
-    .hero-block {
-      padding: 18px 0 6px;
-    }
-    .hero-kicker {
-      margin: 0;
-      font-size: clamp(32px, 6.8vw, 52px);
-      font-weight: 900;
-      line-height: 0.96;
-      letter-spacing: -0.04em;
-    }
-    .hero-pre {
-      margin: 4px 0 -4px;
-      font-size: clamp(28px, 6vw, 44px);
-      font-weight: 900;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-    }
-    .hero-mega {
-      margin: 0;
-      font-size: clamp(72px, 16vw, 118px);
-      font-weight: 950;
-      line-height: 0.88;
-      letter-spacing: -0.055em;
-      font-variant-numeric: tabular-nums;
-    }
-    .hero-sub {
-      margin: 14px 0 0;
-      font-size: clamp(20px, 4.2vw, 28px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-
-    /* Lower split: left spec list + CTA, right 3-phone cascade */
-    .lower-split {
+    /* ===== CARD 1: DARK OBSIDIAN POSTER ===== */
+    .poster-dark {
       position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 265px;
-      gap: 14px;
-      align-items: start;
-      margin-top: 22px;
-      min-height: 360px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--obsidian);
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 28px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+    }
+    .poster-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .poster-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(10, 13, 12, 0.88) 0%, rgba(10, 13, 12, 0.48) 38%, rgba(10, 13, 12, 0.12) 68%, rgba(10, 13, 12, 0.84) 100%),
+        linear-gradient(90deg, rgba(10, 13, 12, 0.72) 0%, rgba(10, 13, 12, 0.0) 64%);
+    }
+    .poster-dark > *:not(.poster-bg):not(.poster-scrim) {
+      position: relative;
+      z-index: 2;
     }
 
-    .spec-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1.5px solid var(--ink);
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .spec-list li {
+    .micro-right {
+      text-align: right;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted-dark);
+      font-weight: 500;
+    }
+
+    .dark-headline {
+      margin: 26px 0 0;
+      font-family: "Oswald", "Arial Narrow", Impact, sans-serif;
+      font-size: clamp(40px, 5.4vw, 54px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .dark-headline .lime {
+      color: var(--lime);
+      display: block;
+    }
+
+    .dark-copy {
+      margin: 16px 0 0;
+      max-width: 24ch;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d4dad6;
+      font-weight: 400;
+    }
+    .dark-copy strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .dark-bottom {
+      margin-top: auto;
+      padding-top: 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 2px;
-      border-bottom: 1.5px solid var(--ink);
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      font-variant-numeric: tabular-nums;
-    }
-    .spec-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-      font-weight: 800;
-    }
-
-    .body-note {
-      margin: 14px 0 18px;
-      font-size: 13px;
-      line-height: 1.42;
-      color: var(--ink-soft);
-      font-weight: 500;
-      max-width: 30ch;
-    }
-
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 14px;
-      width: 100%;
-      max-width: 270px;
-      padding: 14px 20px;
-      border: none;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.15;
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.15s;
     }
-    .cta-btn:hover { background: #1e293b; }
-    .cta-btn:active { transform: scale(0.98); }
-    .cta-arrow {
-      font-size: 22px;
-      line-height: 1;
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px 11px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--lime);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.15s;
+    }
+    .cta-pill:hover { background: #c5fa34; }
+    .cta-pill:active { transform: scale(0.97); }
+    .cta-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
       transition: transform 0.2s;
     }
-    .cta-btn[aria-expanded="true"] .cta-arrow {
+    .cta-pill[aria-expanded="true"] .cta-circle {
       transform: rotate(90deg);
     }
 
-    /* Interactive formula drawer */
-    .formula-box {
-      display: none;
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: #0a0d12;
-      color: #f8fafc;
-      font-size: 13.5px;
-      line-height: 1.48;
-      box-shadow: 0 12px 28px rgba(10, 13, 18, 0.25);
+    .dark-footnote {
+      font-size: 11px;
+      color: #a8b0aa;
+      text-align: right;
+      line-height: 1.35;
+      max-width: 18ch;
     }
-    .formula-box.open { display: block; }
-    .formula-eq {
+
+    .formula-drawer {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(10, 13, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(180, 239, 26, 0.35);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e5eae6;
+    }
+    .formula-drawer.open { display: block; }
+    .formula-drawer .eq {
       display: inline-block;
       margin-bottom: 6px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--lime);
-      color: var(--ink);
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
+      font-family: "Oswald", sans-serif;
+      font-size: 17px;
+      letter-spacing: 0.03em;
+      color: var(--lime);
     }
 
-    /* Right cascading 3-phone stack (inspired by reference) */
-    .phones-stage {
+    /* ===== CARD 2: WARM IVORY LIGHT POSTER (NEXORA LIGHT) ===== */
+    .poster-light {
       position: relative;
-      height: 360px;
-      margin-right: -34px;
-    }
-    .phone {
-      position: absolute;
-      width: 158px;
-      border-radius: 26px;
-      background: #0b0f17;
-      padding: 6px;
-      box-shadow: -12px 20px 32px rgba(10, 13, 18, 0.34);
-      border: 2px solid #2b3342;
+      border-radius: 22px;
       overflow: hidden;
-      transition: transform 0.25s ease;
+      background: var(--ivory);
+      color: var(--ink);
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 28px 26px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
     }
-    .phone img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 20px;
+    .light-glow {
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(180, 239, 26, 0.34) 0%, rgba(180, 239, 26, 0) 70%);
+      pointer-events: none;
     }
-    .phone-1 {
-      z-index: 3;
-      left: 0;
-      top: -18px;
-      transform: rotate(-5deg);
-    }
-    .phone-2 {
-      z-index: 2;
-      left: 78px;
-      top: 26px;
-      width: 146px;
-      transform: rotate(-3deg);
-    }
-    .phone-3 {
+    .poster-light > *:not(.light-glow) {
+      position: relative;
       z-index: 1;
-      left: 150px;
-      top: 72px;
-      width: 136px;
-      transform: rotate(-1deg);
     }
-    .phone-1:hover { transform: rotate(-2deg) translateY(-4px); }
+    .poster-light .micro-right {
+      color: var(--muted-light);
+    }
 
-    /* Bottom hairline footer */
-    .poster-footer {
+    .light-headline {
+      margin: 26px 0 0;
+      font-family: "Oswald", "Arial Narrow", Impact, sans-serif;
+      font-size: clamp(34px, 4.4vw, 44px);
+      font-weight: 700;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .light-headline .lime-ink {
+      color: #6f9c08;
+      display: block;
+    }
+
+    .light-lead {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted-light);
+      max-width: 36ch;
+    }
+
+    /* Clean interactive breakdown block */
+    .calc-panel {
       margin-top: 22px;
-      padding-top: 12px;
-      border-top: 1.5px solid var(--ink);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(15, 20, 17, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 20, 17, 0.05);
+    }
+    .calc-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .calc-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+    }
+    .shock-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-soft);
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 20, 17, 0.16);
+      background: var(--ivory);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .shock-toggle.active {
+      background: var(--ink);
+      color: var(--lime);
+      border-color: var(--ink);
     }
 
-    @media (max-width: 600px) {
-      .poster { padding: 0 16px 18px; border-radius: 20px; }
-      .poster-grid-top { grid-template-columns: 1fr 1fr 56px; }
-      .top-cell { font-size: 9.5px; padding: 12px 8px 10px 0; }
-      .top-cell:nth-child(2) { padding-left: 10px; }
-      .tg-icon { width: 32px; height: 32px; }
-      .lower-split {
+    .calc-rows {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-rows li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(15, 20, 17, 0.08);
+      font-size: 14px;
+      color: var(--muted-light);
+    }
+    .calc-rows li strong {
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .calc-rows li.shock-row {
+      display: none;
+      color: #b91c1c;
+    }
+    .calc-rows li.shock-row.show {
+      display: flex;
+    }
+    .calc-rows li.shock-row strong {
+      color: #b91c1c;
+    }
+    .calc-rows li.result-row {
+      border-bottom: none;
+      padding: 14px 0 2px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .calc-rows li.result-row strong {
+      font-family: "Oswald", sans-serif;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--ink);
+      background: var(--lime);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .light-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(15, 20, 17, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .light-disclaimer {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--muted-light);
+      max-width: 30ch;
+    }
+    .circle-arrow-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--ink);
+      text-decoration: none;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .circle-arrow-link:hover {
+      transform: translateX(2px);
+      background: #c5fa34;
+    }
+
+    @media (max-width: 820px) {
+      .canvas {
         grid-template-columns: 1fr;
-        min-height: auto;
+        max-width: 480px;
       }
-      .phones-stage {
-        height: 310px;
-        margin: 8px auto 0;
-        width: 280px;
+      .poster-dark, .poster-light {
+        min-height: 540px;
+        padding: 22px 22px;
       }
-      .phone-1 { width: 142px; left: 4px; top: 0; }
-      .phone-2 { width: 132px; left: 76px; top: 28px; }
-      .phone-3 { width: 122px; left: 146px; top: 56px; }
-      .cta-btn { max-width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a class="back-btn" href="/materials">← Материалы MyCap</a>
-    <span class="top-hint">Макет рекламного поста для Telegram-чата БГЭУ</span>
-  </div>
+  <header class="topbar">
+    <a class="back-link" href="/materials">← Материалы MyCap</a>
+    <span class="top-meta">Макет объявления · Студенческий чат БГЭУ</span>
+  </header>
 
-  <main class="stage">
-    <article class="poster">
-      <!-- Top Swiss Grid -->
-      <header class="poster-grid-top">
-        <div class="top-cell">
-          MyCap · Первый капитал<br />
-          Пост для студенческого<br />
-          Telegram-чата
+  <main class="canvas">
+    <!-- CARD 1: DARK OBSIDIAN STUDIO POSTER -->
+    <article class="poster-dark">
+      <img class="poster-bg" src="/materials/announcement-hero.jpg" alt="Смартфон и 3D-композиция MyCap в тёмной студии" />
+      <div class="poster-scrim" aria-hidden="true"></div>
+
+      <div>
+        <div class="card-top">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#b4ef1a" stroke-width="2.6" />
+              <circle cx="12" cy="12" r="3.5" fill="#b4ef1a" />
+            </svg>
+            <span>MYCAP</span>
+          </div>
+          <div class="micro-right">
+            Первый капитал<br />
+            Понемногу — на своё.
+          </div>
         </div>
-        <div class="top-cell">
-          Понемногу — на своё<br />
-          Защита резерва<br />
-          До стипендии
-        </div>
-        <div class="top-cell" aria-hidden="true">
-          <svg class="tg-icon" viewBox="0 0 48 48" fill="none">
-            <path d="M41.5 8.5L6.5 22.2L19.2 26.8L35.8 14.2L23.6 29.4L34.4 39.2L41.5 8.5Z" stroke="#0a0d12" stroke-width="2.6" stroke-linejoin="round"/>
-            <path d="M19.2 26.8L21.2 37.5L26.8 32.2" stroke="#0a0d12" stroke-width="2.6" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </header>
 
-      <!-- Display Headline -->
-      <section class="hero-block">
-        <h1 class="hero-kicker">Сколько отложить</h1>
-        <p class="hero-pre">до стипендии</p>
-        <p class="hero-mega">50 BYN</p>
-        <p class="hero-sub">Пример расчёта: 300 BYN на счёте</p>
-      </section>
+        <h1 class="dark-headline">
+          Сколько<br />
+          отложить
+          <span class="lime">до стипендии.</span>
+        </h1>
 
-      <!-- Lower Split -->
-      <section class="lower-split">
-        <div>
-          <ul class="spec-list">
-            <li><span>На счёте</span><span class="spec-right">300 BYN <span>→</span></span></li>
-            <li><span>Платежи</span><span class="spec-right">100 BYN <span>→</span></span></li>
-            <li><span>На жизнь</span><span class="spec-right">150 BYN <span>→</span></span></li>
-            <li><span>На цель</span><span class="spec-right">до 50 BYN <span>→</span></span></li>
-          </ul>
+        <p class="dark-copy">
+          Выбери цель и посмотри, сколько останется после взноса. <strong>Изменились планы?</strong> Уменьши сумму или поставь паузу в один тап.
+        </p>
+      </div>
 
-          <p class="body-note">
-            Выбери цель и посмотри, сколько останется после взноса. Изменились планы? Можно уменьшить сумму или пропустить перевод.
-          </p>
-
-          <button type="button" class="cta-btn" id="formulaToggle" aria-expanded="false" aria-controls="formulaBox">
-            <span>Посмотреть,<br />как работает расчёт</span>
-            <span class="cta-arrow" aria-hidden="true">→</span>
+      <div>
+        <div class="dark-bottom">
+          <button type="button" class="cta-pill" id="formulaBtn" aria-expanded="false" aria-controls="formulaDrawer">
+            <span>Посмотреть расчёт</span>
+            <span class="cta-circle" aria-hidden="true">→</span>
           </button>
-
-          <div class="formula-box" id="formulaBox" role="region" aria-live="polite">
-            <div class="formula-eq">300 − 100 − 150 = 50 BYN</div>
-            <div>
-              Если появилась трата на 30 BYN, на цель останется до 20 BYN. Решение о переводе принимаешь ты.
-            </div>
+          <div class="dark-footnote">
+            Личный резерв<br />защищён до взноса
           </div>
         </div>
 
-        <!-- 3 Cascading Phones -->
-        <div class="phones-stage" aria-label="Экраны приложения MyCap">
-          <div class="phone phone-1">
-            <img src="../app-screens/group.png" alt="Экран общей цели с приватностью MyCap" />
-          </div>
-          <div class="phone phone-2">
-            <img src="../app-screens/receipt.png" alt="Экран квитанции и журнала операций MyCap" />
-          </div>
-          <div class="phone phone-3">
-            <img src="../app-screens/bonuses.png" alt="Экран бонусов и партнёров MyCap" />
+        <div class="formula-drawer" id="formulaDrawer" role="region" aria-live="polite">
+          <div class="eq">300 − 100 − 150 = 50 BYN</div>
+          <div>
+            Если появилась трата на 30 BYN, на цель останется до 20 BYN. Решение о переводе принимаешь ты.
           </div>
         </div>
-      </section>
+      </div>
+    </article>
 
-      <footer class="poster-footer">
-        <span>MyCap «Первый капитал» · БГЭУ</span>
-        <span>Учебная демонстрация для совершеннолетних. Счёт здесь не открывается.</span>
+    <!-- CARD 2: WARM IVORY LIGHT POSTER -->
+    <article class="poster-light">
+      <div class="light-glow" aria-hidden="true"></div>
+
+      <div>
+        <div class="card-top">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#0f1411" stroke-width="2.6" />
+              <circle cx="12" cy="12" r="3.5" fill="#9ad114" />
+            </svg>
+            <span>MYCAP</span>
+          </div>
+          <div class="micro-right">
+            Простой расчёт.<br />
+            Без кассового разрыва.<br />
+            На личном счёте.
+          </div>
+        </div>
+
+        <h2 class="light-headline">
+          Меньше стресса.<br />
+          <span class="lime-ink">Больше на цель.</span>
+        </h2>
+
+        <p class="light-lead">
+          Сначала откладываем обязательные платежи и сумму на жизнь — и только потом переводим остаток на цель.
+        </p>
+
+        <section class="calc-panel" aria-label="Пример расчёта бюджета">
+          <div class="calc-head">
+            <span class="calc-eyebrow">Пример расчёта</span>
+            <button type="button" class="shock-toggle" id="shockBtn" aria-pressed="false">
+              + Трата 30 BYN
+            </button>
+          </div>
+
+          <ul class="calc-rows">
+            <li><span>На счёте</span><strong>300 BYN</strong></li>
+            <li><span>Предстоящие платежи</span><strong>100 BYN</strong></li>
+            <li><span>Оставить на жизнь</span><strong>150 BYN</strong></li>
+            <li class="shock-row" id="shockRow"><span>Непредвиденная трата</span><strong>−30 BYN</strong></li>
+            <li class="result-row">
+              <span>Можно отложить</span>
+              <strong id="resultVal">до 50 BYN</strong>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="light-footer">
+        <div class="light-disclaimer">
+          Учебная демонстрация для совершеннолетних. Счёт здесь не открывается.
+        </div>
+        <a class="circle-arrow-link" href="/simulator" title="Открыть интерактивный симулятор MyCap" aria-label="Перейти к симулятору MyCap">
+          →
+        </a>
       </footer>
     </article>
   </main>
 
   <script>
-    const btn = document.getElementById("formulaToggle");
-    const box = document.getElementById("formulaBox");
-    btn.addEventListener("click", () => {
-      const open = box.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
+    const formulaBtn = document.getElementById("formulaBtn");
+    const formulaDrawer = document.getElementById("formulaDrawer");
+    formulaBtn.addEventListener("click", () => {
+      const open = formulaDrawer.classList.toggle("open");
+      formulaBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    const shockBtn = document.getElementById("shockBtn");
+    const shockRow = document.getElementById("shockRow");
+    const resultVal = document.getElementById("resultVal");
+    shockBtn.addEventListener("click", () => {
+      const active = shockBtn.classList.toggle("active");
+      shockBtn.setAttribute("aria-pressed", String(active));
+      shockRow.classList.toggle("show", active);
+      resultVal.textContent = active ? "до 20 BYN" : "до 50 BYN";
     });
   </script>
 </body>

@@ -1,1 +1,416 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyCap · Пост для студенческого чата</title><style>*{box-sizing:border-box}body{margin:0;background:#edefe6;color:#152e27;font:17px/1.5 system-ui;min-height:100vh;display:grid;place-items:center;padding:20px}article{width:min(100%,520px);border-radius:24px;overflow:hidden;background:white}header,section{padding:26px 30px}header{background:#121a2e;color:white}header b{color:#ffb41f}h1{font-size:clamp(34px,6vw,48px);line-height:1.04;margin:22px 0}dl{font-variant-numeric:tabular-nums;margin:0}dl div{display:flex;justify-content:space-between;border-bottom:1px solid #d6e1d9;padding:7px 0}dd{font-weight:bold}summary{cursor:pointer;color:#2748f2;font-weight:bold}small{color:#55645e}p{margin:14px 0}</style><article><header><b>MyCap / Первый капитал</b><h1>Сколько можно отложить до стипендии?</h1><p>Понемногу — на своё.</p></header><img src="../photos/J.jpg" style="width:100%;display:block" alt="Студентка на остановке после занятий"><section><small>Пример расчёта</small><dl><div><dt>На счёте</dt><dd>300 BYN</dd></div><div><dt>Предстоящие платежи</dt><dd>100 BYN</dd></div><div><dt>Оставить на жизнь</dt><dd>150 BYN</dd></div><div><dt>Можно отложить</dt><dd>до 50 BYN</dd></div></dl><p>Выбери цель и посмотри, сколько останется после взноса. Изменились планы? Можно уменьшить сумму или пропустить перевод.</p><details><summary>Посмотреть, как работает расчёт</summary><p>300 − 100 − 150 = 50 BYN. Если появилась трата на 30 BYN, на цель останется до 20 BYN. Решение о переводе принимаешь ты.</p></details><p><small>Учебная демонстрация для совершеннолетних. Счёт здесь не открывается.</small></p></section></article></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyCap · Макет поста для студенческого чата</title>
+  <style>
+    :root {
+      --lime: #d8ff2e;
+      --lime-deep: #c5ee1c;
+      --ink: #0a0d12;
+      --ink-soft: #1f2618;
+      --bg: #11161f;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #1d2534 0%, var(--bg) 70%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.15s;
+    }
+    .back-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .top-hint {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .stage {
+      display: flex;
+      justify-content: center;
+      padding: 12px 14px 40px;
+    }
+
+    /* Acid-lime editorial poster matching reference */
+    .poster {
+      position: relative;
+      width: min(100%, 620px);
+      background: linear-gradient(165deg, #ddff3b 0%, var(--lime) 55%, #cbf524 100%);
+      color: var(--ink);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      padding: 0 24px 20px;
+    }
+
+    /* Top 3-column Swiss grid */
+    .poster-grid-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1.05fr 76px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .top-cell {
+      padding: 16px 12px 14px 0;
+      font-size: 11px;
+      line-height: 1.38;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-right: 1.5px solid var(--ink);
+    }
+    .top-cell:nth-child(2) {
+      padding-left: 14px;
+    }
+    .top-cell:last-child {
+      border-right: none;
+      padding: 14px 0 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .tg-icon {
+      width: 42px;
+      height: 42px;
+      display: block;
+    }
+
+    /* Monumental Display Headline */
+    .hero-block {
+      padding: 18px 0 6px;
+    }
+    .hero-kicker {
+      margin: 0;
+      font-size: clamp(32px, 6.8vw, 52px);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+    .hero-pre {
+      margin: 4px 0 -4px;
+      font-size: clamp(28px, 6vw, 44px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+    .hero-mega {
+      margin: 0;
+      font-size: clamp(72px, 16vw, 118px);
+      font-weight: 950;
+      line-height: 0.88;
+      letter-spacing: -0.055em;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-sub {
+      margin: 14px 0 0;
+      font-size: clamp(20px, 4.2vw, 28px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    /* Lower split: left spec list + CTA, right 3-phone cascade */
+    .lower-split {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 265px;
+      gap: 14px;
+      align-items: start;
+      margin-top: 22px;
+      min-height: 360px;
+    }
+
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1.5px solid var(--ink);
+    }
+    .spec-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 2px;
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+    }
+    .spec-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-weight: 800;
+    }
+
+    .body-note {
+      margin: 14px 0 18px;
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--ink-soft);
+      font-weight: 500;
+      max-width: 30ch;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      max-width: 270px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .cta-btn:hover { background: #1e293b; }
+    .cta-btn:active { transform: scale(0.98); }
+    .cta-arrow {
+      font-size: 22px;
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+    .cta-btn[aria-expanded="true"] .cta-arrow {
+      transform: rotate(90deg);
+    }
+
+    /* Interactive formula drawer */
+    .formula-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #0a0d12;
+      color: #f8fafc;
+      font-size: 13.5px;
+      line-height: 1.48;
+      box-shadow: 0 12px 28px rgba(10, 13, 18, 0.25);
+    }
+    .formula-box.open { display: block; }
+    .formula-eq {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right cascading 3-phone stack (inspired by reference) */
+    .phones-stage {
+      position: relative;
+      height: 360px;
+      margin-right: -34px;
+    }
+    .phone {
+      position: absolute;
+      width: 158px;
+      border-radius: 26px;
+      background: #0b0f17;
+      padding: 6px;
+      box-shadow: -12px 20px 32px rgba(10, 13, 18, 0.34);
+      border: 2px solid #2b3342;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+    .phone img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+    }
+    .phone-1 {
+      z-index: 3;
+      left: 0;
+      top: -18px;
+      transform: rotate(-5deg);
+    }
+    .phone-2 {
+      z-index: 2;
+      left: 78px;
+      top: 26px;
+      width: 146px;
+      transform: rotate(-3deg);
+    }
+    .phone-3 {
+      z-index: 1;
+      left: 150px;
+      top: 72px;
+      width: 136px;
+      transform: rotate(-1deg);
+    }
+    .phone-1:hover { transform: rotate(-2deg) translateY(-4px); }
+
+    /* Bottom hairline footer */
+    .poster-footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 600px) {
+      .poster { padding: 0 16px 18px; border-radius: 20px; }
+      .poster-grid-top { grid-template-columns: 1fr 1fr 56px; }
+      .top-cell { font-size: 9.5px; padding: 12px 8px 10px 0; }
+      .top-cell:nth-child(2) { padding-left: 10px; }
+      .tg-icon { width: 32px; height: 32px; }
+      .lower-split {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .phones-stage {
+        height: 310px;
+        margin: 8px auto 0;
+        width: 280px;
+      }
+      .phone-1 { width: 142px; left: 4px; top: 0; }
+      .phone-2 { width: 132px; left: 76px; top: 28px; }
+      .phone-3 { width: 122px; left: 146px; top: 56px; }
+      .cta-btn { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-btn" href="/materials">← Материалы MyCap</a>
+    <span class="top-hint">Макет рекламного поста для Telegram-чата БГЭУ</span>
+  </div>
+
+  <main class="stage">
+    <article class="poster">
+      <!-- Top Swiss Grid -->
+      <header class="poster-grid-top">
+        <div class="top-cell">
+          MyCap · Первый капитал<br />
+          Пост для студенческого<br />
+          Telegram-чата
+        </div>
+        <div class="top-cell">
+          Понемногу — на своё<br />
+          Защита резерва<br />
+          До стипендии
+        </div>
+        <div class="top-cell" aria-hidden="true">
+          <svg class="tg-icon" viewBox="0 0 48 48" fill="none">
+            <path d="M41.5 8.5L6.5 22.2L19.2 26.8L35.8 14.2L23.6 29.4L34.4 39.2L41.5 8.5Z" stroke="#0a0d12" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M19.2 26.8L21.2 37.5L26.8 32.2" stroke="#0a0d12" stroke-width="2.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </header>
+
+      <!-- Display Headline -->
+      <section class="hero-block">
+        <h1 class="hero-kicker">Сколько отложить</h1>
+        <p class="hero-pre">до стипендии</p>
+        <p class="hero-mega">50 BYN</p>
+        <p class="hero-sub">Пример расчёта: 300 BYN на счёте</p>
+      </section>
+
+      <!-- Lower Split -->
+      <section class="lower-split">
+        <div>
+          <ul class="spec-list">
+            <li><span>На счёте</span><span class="spec-right">300 BYN <span>→</span></span></li>
+            <li><span>Платежи</span><span class="spec-right">100 BYN <span>→</span></span></li>
+            <li><span>На жизнь</span><span class="spec-right">150 BYN <span>→</span></span></li>
+            <li><span>На цель</span><span class="spec-right">до 50 BYN <span>→</span></span></li>
+          </ul>
+
+          <p class="body-note">
+            Выбери цель и посмотри, сколько останется после взноса. Изменились планы? Можно уменьшить сумму или пропустить перевод.
+          </p>
+
+          <button type="button" class="cta-btn" id="formulaToggle" aria-expanded="false" aria-controls="formulaBox">
+            <span>Посмотреть,<br />как работает расчёт</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="formula-box" id="formulaBox" role="region" aria-live="polite">
+            <div class="formula-eq">300 − 100 − 150 = 50 BYN</div>
+            <div>
+              Если появилась трата на 30 BYN, на цель останется до 20 BYN. Решение о переводе принимаешь ты.
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Cascading Phones -->
+        <div class="phones-stage" aria-label="Экраны приложения MyCap">
+          <div class="phone phone-1">
+            <img src="../app-screens/group.png" alt="Экран общей цели с приватностью MyCap" />
+          </div>
+          <div class="phone phone-2">
+            <img src="../app-screens/receipt.png" alt="Экран квитанции и журнала операций MyCap" />
+          </div>
+          <div class="phone phone-3">
+            <img src="../app-screens/bonuses.png" alt="Экран бонусов и партнёров MyCap" />
+          </div>
+        </div>
+      </section>
+
+      <footer class="poster-footer">
+        <span>MyCap «Первый капитал» · БГЭУ</span>
+        <span>Учебная демонстрация для совершеннолетних. Счёт здесь не открывается.</span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const btn = document.getElementById("formulaToggle");
+    const box = document.getElementById("formulaBox");
+    btn.addEventListener("click", () => {
+      const open = box.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  </script>
+</body>
+</html>

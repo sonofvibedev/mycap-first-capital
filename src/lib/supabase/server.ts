@@ -14,7 +14,9 @@ export async function supabaseFetch(path: string, init: RequestInit = {}) {
   if (!configured() || !key) throw new DbError(503)
   const headers = new Headers(init.headers)
   headers.set('apikey', key)
-  headers.set('Authorization', 'Bearer ' + key)
+  if (!key.startsWith('sb_secret_') && !key.startsWith('sb_publishable_')) {
+    headers.set('Authorization', 'Bearer ' + key)
+  }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, '') + path
   const response = await fetch(url, { ...init, headers, cache: 'no-store', signal: AbortSignal.timeout(15000) })
   if (!response.ok) {

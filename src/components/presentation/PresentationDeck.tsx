@@ -106,23 +106,28 @@ export function PresentationDeck({ mode = 'viewer' }: { mode?: DeckMode }) {
     }
   }, [isCompactLandscape, isSpeakerMode, index])
 
-  // Восстановление сцены из URL-хэша (#scene-16, #16 или #game)
+  // Восстановление сцены из URL-хэша (#scene-16, #16 или #game) при загрузке и смене хэша
   useEffect(() => {
     if (typeof window === 'undefined') return
-    const raw = window.location.hash.replace(/^#/, '')
-    if (!raw) return
-    const numMatch = raw.match(/(\d+)/)
-    if (numMatch) {
-      const parsed = Number(numMatch[1])
-      if (parsed >= 1 && parsed <= total) {
-        setIndex(parsed - 1)
+    const applyHash = () => {
+      const raw = window.location.hash.replace(/^#/, '')
+      if (!raw) return
+      const numMatch = raw.match(/(\d+)/)
+      if (numMatch) {
+        const parsed = Number(numMatch[1])
+        if (parsed >= 1 && parsed <= total) {
+          setIndex(parsed - 1)
+        }
+        return
       }
-      return
+      const byId = PRESENTATION_SCENES.findIndex((s) => s.id === raw)
+      if (byId >= 0) {
+        setIndex(byId)
+      }
     }
-    const byId = PRESENTATION_SCENES.findIndex((s) => s.id === raw)
-    if (byId >= 0) {
-      setIndex(byId)
-    }
+    applyHash()
+    window.addEventListener('hashchange', applyHash)
+    return () => window.removeEventListener('hashchange', applyHash)
   }, [total])
 
   // Синхронизация URL-хэша при переключении сцен

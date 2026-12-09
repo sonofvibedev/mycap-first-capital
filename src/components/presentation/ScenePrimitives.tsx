@@ -200,7 +200,7 @@ function AppScreenFallbackContent({ screen }: { screen: AppScreenPngKey }) {
       </div>
 
       <div className="space-y-1.5 border-t border-line pt-2.5">
-        <p className="text-[0.75rem] font-semibold text-ink-3">Топ категорий по опросу (Q21)</p>
+        <p className="text-[0.75rem] font-semibold text-ink-3">Топ категорий по опросу студентов</p>
         {APP_PARTNERS.slice(0, 3).map((cat) => (
           <div key={cat.code} className="flex items-center justify-between text-[0.75rem]">
             <span className="truncate text-ink">{cat.label}</span>

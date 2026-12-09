@@ -118,7 +118,7 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
                 </div>
               ))}
               <p className="pt-1 text-[0.8125rem] text-ink-3">
-                Q27 (N = 48, до 2 ответов): приоритет — банковское приложение и студчаты, соцсети — платный тест.
+                Опрос 48 учащихся Минска (до 2 ответов): приоритет — приложение банка и студчаты, соцсети — платный тест.
               </p>
             </div>
           ) : null}
@@ -253,22 +253,53 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
           ) : null}
 
           {isCustomMarketing ? (
-            <div className="space-y-4">
-              <div className="overflow-hidden rounded-[1.5rem] bg-paper-deep ring-1 ring-line">
-                {/* eslint-disable-next-line @next/next/no-img-element -- статический экспорт */}
-                <img
-                  src={assetPath(scene.id === 'collaboration-card' ? '/app-screens/chat-preview.jpg' : scene.photo)}
-                  alt={getPhotoAlt(scene.photo, scene.title)}
-                  width={1448}
-                  height={1086}
-                  className="aspect-[16/10] w-full object-cover"
-                />
+            scene.id === 'collaboration-card' ? (
+              <div className="space-y-4">
+                <div className="rounded-[1.75rem] bg-paper-deep/90 p-2 ring-1 ring-line">
+                  <div className="overflow-hidden rounded-[calc(1.75rem-0.5rem)] bg-ink shadow-float ring-1 ring-ink/15">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- локальный мокап карты MyCap Card */}
+                    <img
+                      src={assetPath('/app-screens/mycap-card-front.jpg')}
+                      alt="Банковская карта MyCap Card (MyCap × Банк-партнёр)"
+                      width={1024}
+                      height={646}
+                      className="aspect-[1.586/1] w-full object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div className="rounded-2xl bg-paper p-3 ring-1 ring-line">
+                    <p className="num text-[0.9375rem] font-bold text-accent">3 / 5 / 10%</p>
+                    <p className="mt-0.5 text-[0.75rem] text-ink-2">Автонакопление в цель</p>
+                  </div>
+                  <div className="rounded-2xl bg-paper p-3 ring-1 ring-line">
+                    <p className="num text-[0.9375rem] font-bold text-reserve-ink">до −15%</p>
+                    <p className="mt-0.5 text-[0.75rem] text-ink-2">Скидки у партнёров</p>
+                  </div>
+                  <div className="rounded-2xl bg-paper p-3 ring-1 ring-line">
+                    <p className="num text-[0.9375rem] font-bold text-growth-ink">0% ЗП</p>
+                    <p className="mt-0.5 text-[0.75rem] text-ink-2">MyCap Salary 2-в-1</p>
+                  </div>
+                </div>
               </div>
-              <div className="rounded-[1.25rem] bg-paper p-4 ring-1 ring-line">
-                <p className="eyebrow text-accent">{scene.chapter}</p>
-                <p className="mt-1 text-[0.9375rem] font-semibold text-ink">{scene.headlineLabel}</p>
+            ) : (
+              <div className="space-y-4">
+                <div className="overflow-hidden rounded-[1.5rem] bg-paper-deep ring-1 ring-line">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- статический экспорт */}
+                  <img
+                    src={assetPath(scene.photo)}
+                    alt={getPhotoAlt(scene.photo, scene.title)}
+                    width={1448}
+                    height={1086}
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
+                <div className="rounded-[1.25rem] bg-paper p-4 ring-1 ring-line">
+                  <p className="eyebrow text-accent">{scene.chapter}</p>
+                  <p className="mt-1 text-[0.9375rem] font-semibold text-ink">{scene.headlineLabel}</p>
+                </div>
               </div>
-            </div>
+            )
           ) : null}
         </div>
       </div>

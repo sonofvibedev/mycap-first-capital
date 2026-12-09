@@ -25,8 +25,8 @@ import { WalletScreen } from './WalletScreen'
 import { SCREEN_META_MAP, isAppScreen } from './scenarios'
 
 const PRESETS: readonly { id: Preset; label: string; hint: string; icon: typeof User }[] = [
-  { id: 'student', label: 'Студент', hint: 'Базовый учебный счёт и карта-коллаба', icon: User },
-  { id: 'employee', label: 'У работодателя', hint: 'ООО «ТехноСтарт» · карта 2-в-1 (ЗП 0% + бонусы)', icon: Briefcase },
+  { id: 'student', label: 'Студент', hint: 'Базовый учебный счёт и банковская карта MyCap Card', icon: User },
+  { id: 'employee', label: 'У работодателя', hint: 'ООО «ТехноСтарт» · MyCap Salary (ЗП 0% + бонусы)', icon: Briefcase },
   { id: 'custom', label: 'Свой профиль', hint: 'Чистый профиль: ФИО, ник, фото и разрешения', icon: UserPlus },
 ]
 
@@ -315,9 +315,9 @@ export function AppDemoWorkbench() {
             <div className="mt-6 rounded-[1.25rem] bg-surface-soft p-5 ring-1 ring-line">
               <p className="eyebrow text-[0.6875rem] text-ink-3">Что можно проверить прямо сейчас</p>
               <ul className="mt-2.5 space-y-1.5 text-[0.875rem] leading-relaxed text-ink-2">
-                <li>1. Дайте согласие на счёт в банке → мгновенно выпустится виртуальная карта-коллаба (+ пластик 0 BYN).</li>
+                <li>1. Дайте согласие на счёт в банке → мгновенно выпустится виртуальная MyCap Card (пластик 0 BYN).</li>
                 <li>2. Включите автонакопление (% или округление) и проведите покупку у партнёра.</li>
-                <li>3. В «Профиле» загрузите фото, настройте разрешения и переключите статус работодателя-участника (карта 2-в-1 + ЗП 0%).</li>
+                <li>3. В «Профиле» загрузите фото, настройте разрешения и активируйте работодателя-участника (MyCap Salary · ЗП 0%).</li>
               </ul>
             </div>
 

@@ -1,5 +1,5 @@
 export const CARD_CONFIG = {
-  name: 'Банк-партнёр × MyCap', plasticFee: 0,
+  name: 'MyCap Card', partnerLabel: 'MyCap × Банк-партнёр', plasticFee: 0,
   percentOptions: [3, 5, 10], roundupOptions: [1, 5],
 } as const
 

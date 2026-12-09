@@ -18,6 +18,7 @@ import {
   Users,
   Wallet,
 } from 'lucide-react'
+import { assetPath } from '@/data/assets'
 import { CARD_CONFIG, EMPLOYER_CONFIG, PARTNER_OFFERS, type AutoSave, type PartnerId } from '@/data/partner-card-config'
 import type { AccountView, Permissions } from '@/lib/domain/account'
 import { cn } from '@/components/ui/cn'
@@ -106,89 +107,126 @@ export function LiveWalletScreen({
         ) : null}
       </div>
 
-      {/* Карта-коллаба с банком или согласие на открытие счёта */}
+      {/* Банковская карта MyCap Card или согласие на открытие счёта */}
       {!card ? (
-        <div className="rounded-2xl bg-ink p-4 text-white">
-          <div className="flex items-center gap-2 text-reserve">
-            <CreditCard size={16} aria-hidden="true" />
-            <span className="text-[0.6875rem] font-bold uppercase tracking-[0.1em]">Открытие счёта</span>
-          </div>
-          <p className="mt-2 text-[0.9375rem] font-bold leading-snug">
-            Подтвердите согласие на счёт в банке-партнёре
-          </p>
-          <p className="mt-1.5 text-[0.75rem] leading-relaxed text-on-dark-2">
-            Выпустим виртуальную карту-коллабу «{CARD_CONFIG.name}» с автонакоплением и скидками у партнёров. Пластик — 0 BYN по желанию.
-          </p>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void onAction('consent', 'POST', { granted: true })}
-            className="mt-3.5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-reserve px-4 text-[0.8125rem] font-bold text-reserve-ink transition-opacity hover:opacity-95 disabled:opacity-50"
-          >
-            <ShieldCheck size={15} aria-hidden="true" />
-            Дать согласие и выпустить карту
-          </button>
-        </div>
-      ) : (
-        <div className="rounded-2xl bg-ink p-4 text-white shadow-soft">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-[0.625rem] font-bold uppercase tracking-[0.12em] text-on-dark-2">
-                {card.isSalaryCard ? 'ЗП-карта + Бонусы 2-в-1' : 'Карта-коллаба · Накопление + Лояльность'}
-              </p>
-              <p className="mt-0.5 text-[0.9375rem] font-bold">{card.name}</p>
+        <div className="rounded-2xl bg-paper-deep/90 p-1.5 ring-1 ring-line">
+          <div className="rounded-[calc(1rem-2px)] bg-ink p-3.5 text-white">
+            <div className="relative overflow-hidden rounded-xl ring-1 ring-white/15">
+              {/* eslint-disable-next-line @next/next/no-img-element -- локальный мокап карты */}
+              <img
+                src={assetPath('/app-screens/mycap-card-front.jpg')}
+                alt="Банковская карта MyCap Card (MyCap × Банк-партнёр)"
+                className="aspect-[1.586/1] w-full object-cover opacity-55"
+              />
+              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/90 via-ink/35 to-transparent p-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.6875rem] font-semibold text-white backdrop-blur-sm">
+                  <CreditCard size={12} className="text-accent-vivid" aria-hidden="true" />
+                  MyCap Card · ожидание выпуска
+                </span>
+              </div>
             </div>
-            <span
-              className={cn(
-                'rounded-full px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.06em]',
-                card.isSalaryCard ? 'bg-reserve text-reserve-ink' : 'bg-white/15 text-white',
-              )}
-            >
-              {card.type === 'plastic_ordered' ? 'Пластик' : 'Виртуальная'}
-            </span>
-          </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-[0.75rem]">
-            <div>
-              <span className="text-on-dark-2">Баллы: </span>
-              <span className="num font-bold text-reserve">{formatPoints(card.points)}</span>
-            </div>
+            <p className="mt-3 text-[0.875rem] font-bold leading-snug">
+              Откройте счёт в банке-партнёре для выпуска MyCap Card
+            </p>
+            <p className="mt-1 text-[0.75rem] leading-[1.45] text-on-dark-2">
+              Виртуальная карта выпускается мгновенно: автонакопление 3–10% и скидки у партнёров. Заказ пластика 0 BYN.
+            </p>
             <button
               type="button"
-              onClick={() => void copyRef()}
-              className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[0.6875rem] font-semibold text-white hover:bg-white/15"
+              disabled={busy}
+              onClick={() => void onAction('consent', 'POST', { granted: true })}
+              className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-accent px-4 text-[0.8125rem] font-bold text-white transition-colors hover:bg-accent-strong disabled:opacity-50"
             >
-              <Copy size={11} aria-hidden="true" />
-              {copiedCode ? 'Код скопирован' : 'Реф-код'}
+              <ShieldCheck size={15} aria-hidden="true" />
+              Подтвердить счёт и выпустить MyCap Card
             </button>
           </div>
-
-          <div className="mt-3 flex flex-wrap gap-2">
-            {card.type === 'virtual' ? (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void onAction('card/plastic', 'POST', {})}
-                className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-white/15 px-3 text-[0.75rem] font-semibold text-white hover:bg-white/25 disabled:opacity-50"
+        </div>
+      ) : (
+        <div className="rounded-2xl bg-paper-deep/90 p-1.5 ring-1 ring-line">
+          <div className="rounded-[calc(1rem-2px)] bg-surface p-2.5 shadow-soft ring-1 ring-line">
+            {/* Заголовок и статус-бейджи над картой (без перекрытия чипа и логотипа) */}
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5 px-0.5">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[0.75rem] font-bold text-ink">{card.name}</span>
+                <span className="text-[0.6875rem] font-medium text-ink-3">· {CARD_CONFIG.partnerLabel}</span>
+              </div>
+              <span
+                className={cn(
+                  'rounded-full px-2 py-0.5 text-[0.625rem] font-bold tracking-[0.02em]',
+                  card.isSalaryCard
+                    ? 'bg-reserve-soft text-reserve-ink ring-1 ring-reserve/40'
+                    : 'bg-accent-soft text-accent',
+                )}
               >
-                Заказать пластик · 0 BYN
-              </button>
-            ) : (
-              <span className="inline-flex min-h-8 flex-1 items-center justify-center gap-1 rounded-full bg-growth/30 px-3 text-[0.75rem] font-semibold text-white">
-                <CheckCircle2 size={13} aria-hidden="true" />
-                Пластик оформлен бесплатно
+                {card.isSalaryCard ? 'MyCap Salary · ЗП 0% + Бонусы' : 'Виртуальная / Пластик 0 BYN'}
               </span>
-            )}
-            {card.isSalaryCard && employer ? (
+            </div>
+
+            {/* Мокап карты в точной банковской пропорции 1.586:1 */}
+            <div className="relative overflow-hidden rounded-xl bg-ink shadow-float ring-1 ring-ink/15">
+              {/* eslint-disable-next-line @next/next/no-img-element -- локальный мокап карты */}
+              <img
+                src={assetPath('/app-screens/mycap-card-front.jpg')}
+                alt="Банковская карта MyCap Card"
+                className="aspect-[1.586/1] w-full object-cover"
+              />
+            </div>
+
+            {/* Нижняя статусная плашка: формат выпуска, баллы, ЗП 0% и реф-код */}
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[0.75rem]">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-paper px-2.5 py-0.5 text-[0.6875rem] font-semibold text-ink-2 ring-1 ring-line">
+                  {card.type === 'plastic_ordered' ? 'Пластик 0 BYN заказан' : 'Виртуальная активна'}
+                </span>
+                <span className="num rounded-full bg-reserve-soft/85 px-2.5 py-0.5 text-[0.6875rem] font-bold text-reserve-ink">
+                  Баллы: {formatPoints(card.points)}
+                </span>
+                {card.isSalaryCard ? (
+                  <span className="rounded-full bg-growth-soft px-2 py-0.5 text-[0.6875rem] font-bold text-growth-ink">
+                    ЗП 0%
+                  </span>
+                ) : null}
+              </div>
+
               <button
                 type="button"
-                disabled={busy}
-                onClick={() => void onAction('payroll', 'POST', {}, true)}
-                className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-reserve px-3 text-[0.75rem] font-bold text-reserve-ink hover:opacity-95 disabled:opacity-50"
+                onClick={() => void copyRef()}
+                className="inline-flex items-center gap-1 rounded-full bg-paper px-2.5 py-0.5 text-[0.6875rem] font-semibold text-ink-2 ring-1 ring-line hover:bg-paper-deep hover:text-ink"
               >
-                ЗП +{employer.demoSalary} BYN (0%)
+                <Copy size={11} aria-hidden="true" />
+                {copiedCode ? 'Скопировано' : 'Реф-код'}
               </button>
-            ) : null}
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-line pt-2.5">
+              {card.type === 'virtual' ? (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void onAction('card/plastic', 'POST', {})}
+                  className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-paper px-3 text-[0.75rem] font-semibold text-ink ring-1 ring-line hover:bg-paper-deep disabled:opacity-50"
+                >
+                  Заказать пластик · 0 BYN
+                </button>
+              ) : (
+                <span className="inline-flex min-h-8 flex-1 items-center justify-center gap-1 rounded-full bg-growth-soft px-3 text-[0.75rem] font-semibold text-growth-ink">
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                  Пластик 0 BYN оформлен
+                </span>
+              )}
+              {card.isSalaryCard && employer ? (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void onAction('payroll', 'POST', {}, true)}
+                  className="inline-flex min-h-8 flex-1 items-center justify-center rounded-full bg-accent px-3 text-[0.75rem] font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+                >
+                  Получить ЗП +{employer.demoSalary} BYN (0%)
+                </button>
+              ) : null}
+            </div>
           </div>
         </div>
       )}
@@ -545,7 +583,7 @@ export function LiveBonusesScreen({ account }: { account: AccountView }) {
           </span>
         </div>
         <p className="mt-1.5 text-[0.75rem] text-ink-2">
-          Скидка применяется сразу при оплате картой-коллабой. Приглашённых друзей: <strong className="num text-ink">{referrals.count}</strong>.
+          Скидка применяется сразу при оплате картой MyCap Card. Приглашённых друзей: <strong className="num text-ink">{referrals.count}</strong>.
         </p>
       </div>
 
@@ -812,7 +850,7 @@ export function LiveProfileScreen({
           </span>
         </div>
         <p className="mt-1.5 text-[0.72rem] leading-snug text-ink-2">
-          {EMPLOYER_CONFIG.name} (ЮЛ в банке-партнёре): при трудоустройстве карта-коллаба становится обязательной 2-в-1 (ЗП без комиссии + бонусы и реф-код).
+          {EMPLOYER_CONFIG.name} (ЮЛ в банке-партнёре): при трудоустройстве MyCap Card переходит в режим MyCap Salary (ЗП 0% + бонусы и реф-код).
         </p>
         <button
           type="button"

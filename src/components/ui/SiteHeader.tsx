@@ -42,7 +42,7 @@ export function SiteHeader() {
   return (
     <header
       data-presentation-chrome={onPresentation ? 'true' : undefined}
-      className="sticky top-0 z-30 px-3 pt-3 sm:px-4"
+      className="sticky top-0 z-30 px-2.5 pt-2 sm:px-4 sm:pt-3"
     >
       <a
         href="#main"
@@ -53,8 +53,8 @@ export function SiteHeader() {
 
       <div
         className={cn(
-          'relative z-20 mx-auto flex h-16 max-w-[80rem] items-center justify-between gap-3 rounded-full pl-4 pr-2 sm:pl-5',
-          'bg-surface/90 ring-1 ring-line backdrop-blur-xl shadow-soft',
+          'relative z-20 mx-auto flex h-14 max-w-[80rem] items-center justify-between gap-3 rounded-full pl-3.5 pr-1.5 sm:h-16 sm:pl-5 sm:pr-2',
+          'bg-surface/92 ring-1 ring-line backdrop-blur-xl shadow-soft',
           open && 'bg-surface ring-transparent shadow-none',
         )}
       >

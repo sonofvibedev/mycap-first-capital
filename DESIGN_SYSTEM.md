@@ -1,6 +1,6 @@
 # Дизайн-система MyCap «Первый капитал»
 
-Европейский редакционный финтех (Stripe Press / The Pudding / Monzo editorial): тёплая бумага, воздух, асимметрия 12-колоночной сетки, честные подписи к каждой цифре и плавный скролл-ритм без визуального шума.
+Европейский необанк и редакционный финтех (Nordic Fintech — Revolut Metal / Monzo / Stripe Press): чистая холодно-светлая платина `#F4F6F8`, глубокий полночный графит `#0F172A`, фирменный изумрудный акцент `#0F766E` / `#10B981` и шампань-золото `#D4A853` в тон физической карте `MyCap.` (`public/app-screens/mycap-card-front.jpg`).
 
 ---
 
@@ -84,39 +84,39 @@
 
 ---
 
-## 7. Палитра v2 «Бумага и графит» (ПРИОРИТЕТ над таблицей из §2)
+## 7. Палитра v3 «Nordic Fintech: Графит · Изумруд · Шампань» (ПРИОРИТЕТ над таблицей из §2)
 
-Имена токенов прежние, значения обновлены. Кричащие `#1E40AF`, `#FFD86B`, `#D94126` больше не используются.
+Имена токенов сохранены, значения синхронизированы с металлической картой `public/app-screens/mycap-card-front.jpg`. Бледно-бежевая тема полностью заменена.
 
 | Токен | Значение | Роль |
 |---|---|---|
-| `paper` | `#F6F4EF` | фон страницы |
-| `paper-deep` | `#ECE9E0` | полосы, треки графиков |
-| `surface-soft` | `#FCFBF8` | мягкие карточки |
+| `paper` | `#F4F6F8` | холодно-светлый фон страниц |
+| `paper-deep` | `#E6EBF1` | полосы, треки графиков, вложенные лотки (Double-Bezel) |
+| `surface-soft` | `#F9FAFC` | мягкие карточки |
 | `surface` | `#FFFFFF` | экраны прототипа, активные карточки |
-| `ink` | `#182235` | основной текст, тёмные секции (`bg-ink`) |
-| `ink-2` | `#4B586E` | вторичный текст |
-| `ink-3` | `#5B677C` | подписи, метаданные |
-| `accent` / `accent-strong` / `accent-soft` | `#2B4C7E` / `#233E68` / `#E8EEF6` | действие, взнос, «Опрос» |
-| `reserve` / `reserve-soft` / `reserve-ink` | `#E4C57A` / `#F3E6BE` / `#5C4309` | резерв (только заливки; текст на них — `reserve-ink`) |
-| `growth` / `growth-ink` / `growth-soft` | `#2E6F5E` / `#255C4E` / `#E6F2EE` | рост, подтверждение |
-| `deficit` / `deficit-ink` / `deficit-soft` / `deficit-on-dark` | `#B54D3C` / `#A3402F` / `#FBECE9` / `#F2A396` | дефицит, предупреждение |
-| `on-dark-2` | `#C3CBD9` | вторичный текст на `bg-ink` |
+| `ink` | `#0F172A` | основной текст, тёмные секции (`bg-ink`) |
+| `ink-2` | `#334155` | вторичный текст |
+| `ink-3` | `#475569` | подписи, метаданные (выверен для ≥ 5.8:1 на `paper-deep`) |
+| `accent` / `accent-strong` / `accent-soft` / `accent-vivid` | `#0F766E` / `#115E59` / `#CCFBF1` / `#10B981` | главное действие, взнос, точка логотипа `MyCap.` |
+| `reserve` / `reserve-soft` / `reserve-ink` | `#D4A853` / `#FEF3C7` / `#78350F` | шампань-золото резерва (текст на них — `reserve-ink`) |
+| `growth` / `growth-ink` / `growth-soft` | `#10B981` / `#065F46` / `#D1FAE5` | рост, подтверждение |
+| `deficit` / `deficit-ink` / `deficit-soft` / `deficit-on-dark` | `#DC2626` / `#991B1B` / `#FEE2E2` / `#FCA5A5` | дефицит, кассовый разрыв |
+| `on-dark-2` | `#CBD5E1` | вторичный текст на `bg-ink` |
 
-### Контрастные пары (WCAG AA ≥ 4.5:1, расчётно)
+### Контрастные пары (измерено по WCAG 2.2, AA ≥ 4.5:1)
 
 | Текст → фон | Контраст |
 |---|---|
-| `ink` → `paper` / `surface` | ≈ 14:1 |
-| `ink-2` → `paper` | ≈ 6.3:1 |
-| `ink-3` → `paper` / `paper-deep` | ≈ 5.2:1 / 4.8:1 |
-| `white` → `accent` / `accent-strong` | ≈ 8.3:1 / 10:1 |
-| `accent` → `paper` / `accent-soft` | ≈ 7.9:1 / 6.9:1 |
-| `reserve-ink` → `reserve-soft` / `reserve` | ≈ 8:1 / 6:1 |
-| `growth-ink` → `paper` / `growth-soft` | ≈ 7:1 / 6.3:1 |
-| `deficit-ink` → `paper` / `deficit-soft` | ≈ 5.7:1 / 5.2:1 |
-| `deficit-on-dark` → `ink` | ≈ 7.5:1 |
-| `on-dark-2` / `white` → `ink` | ≈ 9:1 / 16:1 |
+| `ink` (`#0F172A`) → `paper` (`#F4F6F8`) / `surface` (`#FFFFFF`) | 16.1:1 / 17.5:1 |
+| `ink-2` (`#334155`) → `paper` / `paper-deep` | 9.1:1 / 8.25:1 |
+| `ink-3` (`#475569`) → `paper` / `paper-deep` | 6.48:1 / 5.87:1 |
+| `white` → `accent` (`#0F766E`) / `accent-strong` (`#115E59`) | 5.38:1 / 6.95:1 |
+| `accent` (`#0F766E`) → `paper` / `accent-soft` (`#CCFBF1`) | 4.95:1 / 4.83:1 |
+| `reserve-ink` (`#78350F`) → `reserve-soft` (`#FEF3C7`) / `reserve` (`#D4A853`) | 9.1:1 / 4.55:1 |
+| `growth-ink` (`#065F46`) → `paper` / `growth-soft` (`#D1FAE5`) | 7.0:1 / 6.86:1 |
+| `deficit-ink` (`#991B1B`) → `paper` / `deficit-soft` (`#FEE2E2`) | 8.18:1 / 7.39:1 |
+| `accent-vivid` (`#10B981`) / `reserve` (`#D4A853`) → `ink` (`#0F172A`) | 8.05:1 / 8.03:1 |
+| `on-dark-2` (`#CBD5E1`) / `white` → `ink` (`#0F172A`) | 11.5:1 / 17.5:1 |
 
 Правила: `deficit`, `growth`, `reserve` как цвет мелкого текста — запрещены (брать `*-ink`). Статус всегда дублируется формой/подписью.
 

@@ -1,7 +1,9 @@
 'use client'
 
+import { ShieldCheck, Smartphone } from 'lucide-react'
 import { PILOT_TOTALS } from '@/data/economics'
 import { ABC_GROUPS, ABC_PARETO } from '@/data/marketing'
+import { WALLET_DEFAULTS } from '@/data/product'
 import { SourceTag } from '@/components/ui/SourceTag'
 import { AppScreenPreview, DeepLinksBar, type AppScreenPngKey, type SceneRenderProps } from '../ScenePrimitives'
 
@@ -71,12 +73,12 @@ export function AppSpotlightScene({ scene, links }: SceneRenderProps) {
             </ol>
           ) : null}
 
-          {/* Для сцены pricing (13) — компактная полоса ABC-анализа Q21 и тарифа */}
+          {/* Для сцены pricing — компактная полоса категорий бонусов и тарифа */}
           {scene.id === 'pricing' ? (
             <div className="mt-4 grid gap-2.5 rounded-2xl bg-surface-soft p-4 ring-1 ring-line sm:grid-cols-2">
               <div>
                 <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-ink-3">
-                  ABC-анализ (Q21 · {ABC_GROUPS[0].totalMentions} упом.)
+                  Категории бонусов ({ABC_GROUPS[0].totalMentions} упом. группы A)
                 </p>
                 <p className="mt-1 text-[0.875rem] text-ink">
                   <strong className="num text-accent">{ABC_PARETO[0].label.split(' ')[0]} (24)</strong> +{' '}
@@ -96,9 +98,61 @@ export function AppSpotlightScene({ scene, links }: SceneRenderProps) {
           <DeepLinksBar links={links.deepLinks} className="mt-6" />
         </div>
 
-        {/* Правая колонка: реальный скриншот смартфона из public/app-screens/ */}
+        {/* Правая колонка: для сцены service — живой каскад без 100 клеток; для остальных — экран приложения */}
         <div className="min-w-0 lg:col-span-5">
-          <AppScreenPreview screen={screenKey} alt={SCREEN_ALTS[screenKey]} />
+          {scene.id === 'service' ? (
+            <div className="mx-auto w-full max-w-[300px] rounded-[2.25rem] bg-ink p-2.5 shadow-float ring-1 ring-white/15">
+              <div className="rounded-[1.75rem] bg-surface p-4 text-ink">
+                <div className="flex items-center justify-between text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-ink-3">
+                  <span>Кошелёк MyCap</span>
+                  <span className="num text-accent">{WALLET_DEFAULTS.horizonDays} дн.</span>
+                </div>
+                <p className="num mt-2 text-[1.75rem] font-bold leading-none tracking-[-0.03em] text-ink">
+                  {WALLET_DEFAULTS.totalBudget} BYN
+                </p>
+                <p className="mt-1 text-[0.75rem] text-ink-2">Каскадный расчёт безопасного взноса</p>
+
+                {/* Каскадная 3-сегментная полоса (без 100 клеток) */}
+                <div className="mt-3.5 flex h-9 w-full overflow-hidden rounded-xl bg-paper-deep ring-1 ring-line">
+                  <div className="bg-hatch flex w-1/2 items-center justify-center text-[0.75rem] font-bold text-ink-2">
+                    50 база
+                  </div>
+                  <div className="flex w-1/5 items-center justify-center bg-accent text-[0.75rem] font-bold text-white">
+                    20
+                  </div>
+                  <div className="flex w-[30%] items-center justify-center bg-reserve text-[0.75rem] font-bold text-reserve-ink">
+                    30 резерв
+                  </div>
+                </div>
+
+                <dl className="mt-3.5 space-y-2 border-t border-line pt-3 text-[0.8125rem]">
+                  <div className="flex items-center justify-between">
+                    <dt className="text-ink-2">Обязательная база</dt>
+                    <dd className="num font-bold text-ink">{WALLET_DEFAULTS.mandatoryTotal} BYN</dd>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <dt className="text-ink-2">Безопасный взнос</dt>
+                    <dd className="num font-bold text-accent">{WALLET_DEFAULTS.safeContribution} BYN</dd>
+                  </div>
+                  <div className="flex items-center justify-between rounded-xl bg-reserve-soft px-2.5 py-1.5 text-reserve-ink">
+                    <dt className="font-semibold">Защищённый резерв</dt>
+                    <dd className="num font-bold">{WALLET_DEFAULTS.safeReserve} BYN</dd>
+                  </div>
+                </dl>
+
+                <p className="mt-3 flex items-center gap-1.5 rounded-xl bg-growth-soft px-2.5 py-2 text-[0.72rem] font-semibold text-growth-ink">
+                  <ShieldCheck size={14} className="shrink-0" aria-hidden="true" />
+                  Срочная трата 30 BYN покрыта полностью
+                </p>
+              </div>
+              <div className="mt-2 flex items-center justify-center gap-1.5 text-[0.6875rem] font-medium text-on-dark-2">
+                <Smartphone size={12} strokeWidth={1.75} aria-hidden="true" />
+                <span>Интерфейс расчёта MyCap</span>
+              </div>
+            </div>
+          ) : (
+            <AppScreenPreview screen={screenKey} alt={SCREEN_ALTS[screenKey]} />
+          )}
         </div>
       </div>
     </article>

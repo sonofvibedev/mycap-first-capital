@@ -162,7 +162,7 @@ export function DataFocusScene({ scene, links }: SceneRenderProps) {
             {/* Пиктограмма 48 респондентов (1 точка = 1 учащийся Минска) */}
             <div className="min-w-0 rounded-[1.5rem] bg-paper p-4 ring-1 ring-line sm:p-6 lg:col-span-6">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-[0.875rem] font-semibold text-ink">48 учащихся Минска · вопрос Q8 (30 дней)</p>
+                <p className="text-[0.875rem] font-semibold text-ink">Опрос 48 учащихся Минска · срывы плана за 30 дней</p>
                 <span className="num text-[0.8125rem] font-bold text-accent">41 / 48</span>
               </div>
               <div className="mt-4 grid grid-cols-8 gap-2 sm:grid-cols-12" aria-label="Пиктограмма 48 респондентов">

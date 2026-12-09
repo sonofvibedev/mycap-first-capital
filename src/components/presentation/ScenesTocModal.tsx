@@ -90,7 +90,7 @@ export function ScenesTocModal({
                     : 'bg-paper text-ink ring-1 ring-line hover:ring-line-strong',
                 )}
               >
-                {isSpeakerMode ? `${sp.label} (${sp.scenesRange.replace('Сцены ', '')})` : sp.role.split(',')[0]}
+                {isSpeakerMode ? `${sp.label} (${sp.scenesRange.replace('Сцены ', '')})` : sp.label}
               </button>
             )
           })}

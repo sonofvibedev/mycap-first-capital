@@ -118,7 +118,7 @@ export function ChannelsAndAdPostSection() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- статический путь через assetPath */}
                 <img
                   src={assetPath('/app-screens/chat-preview.jpg')}
-                  alt="Превью приложения MyCap: карта-коллаба, защита резерва и расчёт взноса"
+                  alt="Превью приложения MyCap: банковская карта MyCap Card, защита резерва и расчёт взноса"
                   className="h-full w-full object-cover"
                 />
               </div>

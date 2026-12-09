@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: assetPath('/app-screens/chat-preview.jpg'),
         width: 1200,
         height: 675,
-        alt: 'MyCap «Первый капитал» — превью мобильного приложения и карты-коллабы',
+        alt: 'MyCap «Первый капитал» — превью мобильного приложения и карты MyCap Card',
       },
     ],
   },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F7F5EE',
+  themeColor: '#F4F6F8',
   width: 'device-width',
   initialScale: 1,
 }

@@ -6,6 +6,7 @@ import {
   PILOT_FUNNEL,
   PILOT_TOTALS,
 } from '@/data/economics'
+import { PILOT_CAMPAIGN_EFFICIENCY } from '@/data/marketing-academic'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -151,6 +152,36 @@ export function PilotFunnelAndBudget() {
           <p className="mt-5 text-[0.875rem] leading-relaxed text-ink-2">
             {MODEL_EXPLANATION.budgetReconciliationRule}
           </p>
+
+          {/* Эффективность рекламной кампании пилота (LTV / ROMI / ДРР / Безубыточность) */}
+          <div className="mt-8 rounded-[1.5rem] bg-surface p-6 ring-1 ring-line">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3.5">
+              <div>
+                <p className="eyebrow text-accent">Эффективность рекламной кампании пилота</p>
+                <h3 className="mt-1 text-[1.0625rem] font-bold text-ink">
+                  LTV, когортный ROMI, ДРР и точка безубыточности
+                </h3>
+              </div>
+              <SourceTag status="Гипотеза" source="ARPU 5,87 · маржа 5,07 BYN/мес." />
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { label: 'LTV клиента (отток 7 %)', value: `${PILOT_CAMPAIGN_EFFICIENCY.ltvFull.toFixed(2).replace('.', ',')} BYN`, note: `LTV / CAC = ${PILOT_CAMPAIGN_EFFICIENCY.ltvCacRatio.toFixed(2).replace('.', ',')}×` },
+                { label: 'ROMI когорты (24 мес.)', value: `+${PILOT_CAMPAIGN_EFFICIENCY.romi24mPercent.toFixed(1).replace('.', ',')} %`, note: `Маржа 12 545 BYN · ДРР ${PILOT_CAMPAIGN_EFFICIENCY.drr24mPercent.toFixed(1).replace('.', ',')} %` },
+                { label: 'Полный когортный ROMI', value: `+${PILOT_CAMPAIGN_EFFICIENCY.romiFullPercent.toFixed(1).replace('.', ',')} %`, note: `Маржа 15 210 BYN · ДРР ${PILOT_CAMPAIGN_EFFICIENCY.drrFullPercent.toFixed(1).replace('.', ',')} %` },
+                { label: 'Окупаемость CAC когорты', value: `${PILOT_CAMPAIGN_EFFICIENCY.cohortPaybackMonth}-й мес.`, note: 'Накопленная маржа 210 клиентов > 10 114 BYN' },
+                { label: 'Покрытие fixed (4 500 BYN)', value: `${PILOT_CAMPAIGN_EFFICIENCY.fixedBreakevenUsers} акт.`, note: '4 500 / 5,07 BYN маржи в месяц' },
+                { label: 'Операционный плюс проекта', value: `${PILOT_CAMPAIGN_EFFICIENCY.monthlyOpPositiveMonth}-й мес.`, note: `Полная окупаемость — ${PILOT_CAMPAIGN_EFFICIENCY.cumulativePaybackMonth}-й мес.` },
+              ].map((m) => (
+                <div key={m.label} className="rounded-xl bg-paper p-4 ring-1 ring-line">
+                  <p className="text-[0.75rem] font-semibold text-ink-3">{m.label}</p>
+                  <p className="num mt-1.5 text-[1.375rem] font-bold text-accent">{m.value}</p>
+                  <p className="mt-1 text-[0.75rem] text-ink-2">{m.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </Reveal>
 
         <Reveal delay={120} className="lg:sticky lg:top-28 lg:col-span-5">

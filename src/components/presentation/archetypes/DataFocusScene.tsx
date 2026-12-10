@@ -2,6 +2,7 @@
 
 import { FORECAST_PROJECTION, FORECAST_SCENARIOS, PILOT_TOTALS } from '@/data/economics'
 import { SERVICE_BLUEPRINT } from '@/data/marketing'
+import { BLUEPRINT_FAIL_POINTS, TAM_SAM_SOM_MONEY } from '@/data/marketing-academic'
 import { MACRO_STATS, MARKET_CAPACITY, PICTOGRAM_STATS } from '@/data/research'
 import { SourceTag } from '@/components/ui/SourceTag'
 import { cn } from '@/components/ui/cn'
@@ -271,10 +272,12 @@ export function DataFocusScene({ scene, links }: SceneRenderProps) {
             <div className="min-w-0 flex flex-col justify-between gap-4 rounded-[1.5rem] bg-paper p-5 ring-1 ring-line lg:col-span-5">
               <div className="divide-y divide-line">
                 <div className="pb-3">
-                  <p className="eyebrow text-ink-3">Подвыборка сегмента (опрос)</p>
-                  <p className="num mt-1 text-[1.5rem] font-bold text-ink">19 из 40</p>
+                  <p className="eyebrow text-accent">Денежная воронка (ARPU 5,87 BYN/мес.)</p>
+                  <p className="num mt-1 text-[1.125rem] font-bold text-ink">
+                    TAM {TAM_SAM_SOM_MONEY.levels[0].valueMoney} → SAM {TAM_SAM_SOM_MONEY.levels[1].valueMoney}
+                  </p>
                   <p className="mt-1 text-[0.8125rem] text-ink-2">
-                    Учащиеся с доходом/стипендией (40 из 48), выразившие готовность попробовать MyCap (заявленное намерение).
+                    SOM: 55,95 тыс. (1-й год) → 206,47 тыс. BYN/год (5-й год). Пики: 20–25 числа (дни стипендии).
                   </p>
                 </div>
                 {MACRO_STATS.slice(0, 2).map((macro) => (
@@ -331,9 +334,20 @@ export function DataFocusScene({ scene, links }: SceneRenderProps) {
               })}
             </ol>
 
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              {BLUEPRINT_FAIL_POINTS.map((fp) => (
+                <div key={fp.code} className="rounded-xl bg-deficit-soft/75 px-3.5 py-2.5 ring-1 ring-deficit/30">
+                  <p className="num text-[0.75rem] font-bold text-deficit-ink">
+                    {fp.code} · Шаг 0{fp.step}: {fp.title}
+                  </p>
+                  <p className="mt-0.5 text-[0.75rem] leading-snug text-ink-2">{fp.mitigation}</p>
+                </div>
+              ))}
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-paper px-4 py-3 text-[0.875rem] ring-1 ring-line">
               <span className="font-semibold text-ink">
-                Единая точка активации: первый подтверждённый собственный взнос (шаг 3)
+                3 линии видимости · Единая точка активации: первый собственный взнос (шаг 3)
               </span>
               <span className="text-ink-2">Приветственный бонус сам по себе активацией не считается.</span>
             </div>

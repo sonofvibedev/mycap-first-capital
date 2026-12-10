@@ -104,7 +104,7 @@ export function EcosystemSwotPestSection() {
           chapter="SWOT-анализ"
           title="Сильные стороны, ограничения и риски проекта"
           status="Гипотеза"
-          source="синтез опроса Q21/Q27, финмодели и правовой рамки"
+          source="синтез опроса 48 студентов, финмодели и правовой рамки"
         />
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -133,26 +133,35 @@ export function EcosystemSwotPestSection() {
         </div>
       </section>
 
-      {/* ---------- 07. PEST-анализ (тёмная контрастная глава) ---------- */}
+      {/* ---------- 07. PESTEL-анализ (тёмная контрастная глава, 6 факторов) ---------- */}
       <section id="pest" aria-labelledby="pest-title" className="mt-12 bg-ink py-20 text-white md:py-24">
         <div className="shell">
           <SectionHeader
             id="pest-title"
             index="07"
-            chapter="PEST-среда"
-            title="Внешние факторы и ответ в конструкции пилота"
-            lead="Каждый фактор среды (право, экономика, социальное давление, технологии) закрыт конкретным проектным ограничением до запуска."
+            chapter="PESTEL-среда"
+            title="Шесть факторов внешней среды и ответ в конструкции пилота"
+            lead="Каждый фактор среды (политика, экономика, общество, технологии, экология/ESG и право РБ) закрыт конкретным проектным ограничением до запуска."
             status="Гипотеза"
-            source="БК РБ ст. 121/197 · Законы № 99-З и № 164-З · НБРБ"
+            source="БК РБ ст. 121/197 · Законы № 99-З, № 164-З, № 225-З · НБРБ"
             tone="dark"
           />
 
           <div className="mt-12 divide-y divide-white/15 border-y border-white/15">
             {PEST_FACTORS.map((row) => (
               <Reveal key={row.factor} className="grid gap-5 py-7 md:grid-cols-12 md:gap-8">
-                <div className="flex items-baseline gap-3 md:col-span-3">
-                  <span className="num text-lg font-extrabold text-reserve">{row.factor}</span>
-                  <h3 className="text-[1.0625rem] font-semibold text-white">{row.title}</h3>
+                <div className="flex items-center gap-3 md:col-span-3">
+                  <span className="num inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-base font-extrabold text-accent ring-1 ring-accent/35">
+                    {row.codeLabel ?? row.factor}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-[1.0625rem] font-semibold text-white">{row.title}</h3>
+                    {row.impact ? (
+                      <span className="mt-0.5 inline-block text-[0.75rem] font-bold text-reserve">
+                        Влияние: {row.impact}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
                 <div className="md:col-span-5">
                   <p className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-white/55">

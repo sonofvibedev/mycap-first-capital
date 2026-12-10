@@ -3,6 +3,7 @@
 import { assetPath } from '@/data/assets'
 import { PILOT_TOTALS, QUALITY_KPIS } from '@/data/economics'
 import { CHANNELS_Q27, STUDENT_CHAT_POST } from '@/data/marketing'
+import { PILOT_CAMPAIGN_EFFICIENCY } from '@/data/marketing-academic'
 import { BUDGET_100, GROUP_GOAL_DEMO, WALLET_DEFAULTS } from '@/data/product'
 import { SourceTag } from '@/components/ui/SourceTag'
 import { cn } from '@/components/ui/cn'
@@ -136,9 +137,15 @@ export function MetricSplitScene({ scene, links }: SceneRenderProps) {
                 <dd className="num font-bold text-ink">4 720 + 5 394 = 10 114 BYN</dd>
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-2 py-3">
-                <dt className="text-ink-2">Контроль качества и сверки</dt>
-                <dd className="font-semibold text-growth-ink">
-                  D30 · возврат 7 дн. · {QUALITY_KPIS[3].target.split('·')[0].trim()}
+                <dt className="text-ink-2">LTV / CAC и когортный ROMI</dt>
+                <dd className="num font-bold text-accent">
+                  {PILOT_CAMPAIGN_EFFICIENCY.ltvFull.toFixed(2).replace('.', ',')} BYN ({PILOT_CAMPAIGN_EFFICIENCY.ltvCacRatio.toFixed(2).replace('.', ',')}×) · ROMI +{PILOT_CAMPAIGN_EFFICIENCY.romiFullPercent.toFixed(1).replace('.', ',')} %
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 py-3">
+                <dt className="text-ink-2">ДРР и безубыточность fixed (4 500 BYN)</dt>
+                <dd className="num font-semibold text-growth-ink">
+                  ДРР {PILOT_CAMPAIGN_EFFICIENCY.drrFullPercent.toFixed(1).replace('.', ',')} % · {PILOT_CAMPAIGN_EFFICIENCY.fixedBreakevenUsers} акт. · {QUALITY_KPIS[3].target.split('·')[0].trim()}
                 </dd>
               </div>
             </dl>

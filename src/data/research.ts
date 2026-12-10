@@ -50,7 +50,7 @@ export const PICTOGRAM_STATS: PictogramStat[] = [
   {
     id: 'saving-attempts-6m',
     title: 'Пытались откладывать деньги за полгода',
-    subtitle: 'Вопрос Q5 · минская подвыборка учащихся (N = 48)',
+    subtitle: 'Опыт накоплений за полгода · минская подвыборка учащихся (N = 48)',
     numerator: 39,
     denominator: 48,
     breakdown: [
@@ -64,7 +64,7 @@ export const PICTOGRAM_STATS: PictogramStat[] = [
   {
     id: 'plan-changes-30d',
     title: 'Меняли финансовые планы за последний месяц',
-    subtitle: 'Вопрос Q8 о неучтённых расходах за 30 дней (N = 48)',
+    subtitle: 'Неучтённые расходы за 30 дней · учащиеся Минска (N = 48)',
     numerator: 41,
     denominator: 48,
     breakdown: [
@@ -93,7 +93,7 @@ export const PICTOGRAM_STATS: PictogramStat[] = [
   {
     id: 'income-and-trial-intent',
     title: 'Имеют доход/стипендию и готовы попробовать сервис',
-    subtitle: 'Сопряжённость наличия дохода (40 из 48) и намерения Q19',
+    subtitle: 'Сопряжённость наличия дохода (40 из 48) и готовности попробовать сервис',
     numerator: 19,
     denominator: 40,
     breakdown: [

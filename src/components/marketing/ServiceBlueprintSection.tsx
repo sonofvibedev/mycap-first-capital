@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Building2, FileCheck2, Handshake, ShieldCheck } from 'lucide-react'
+import { AlertOctagon, Building2, FileCheck2, Handshake, ShieldCheck } from 'lucide-react'
 import { PHOTOS, PHOTO_ALTS } from '@/data/assets'
 import { SERVICE_BLUEPRINT } from '@/data/marketing'
+import { BLUEPRINT_FAIL_POINTS } from '@/data/marketing-academic'
 import type { BlueprintStep } from '@/data/types'
 import { cn } from '@/components/ui/cn'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
@@ -172,6 +173,48 @@ export function ServiceBlueprintSection() {
               meta="Сцена 10 · Точка входа"
               caption="Путь начинается со знакомого студенческого чата или приложения банка — и продолжается прозрачным расчётом до открытия счёта."
             />
+          </div>
+        </div>
+
+        {/* Классическая 5-уровневая сетка Service Blueprint с 3 линиями и точками сбоя F1–F3 */}
+        <div className="mt-10 rounded-[1.75rem] bg-surface p-6 ring-1 ring-line sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="eyebrow text-accent">Линии видимости и критические точки сбоя (Fail Points)</p>
+              <h3 className="mt-1 text-[1.125rem] font-bold text-ink">
+                Архитектура слоёв процесса и 3 точки сбоя F1–F3
+              </h3>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-deficit-soft px-3 py-1 text-[0.75rem] font-bold text-deficit-ink">
+              <AlertOctagon size={13} strokeWidth={2} aria-hidden="true" />F — точка возможного сбоя
+            </span>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {[
+              { line: 'Линия взаимодействия', desc: 'Отделяет действия учащегося (расчёт, выбор цели, подтверждение) от видимого интерфейса и поддержки.' },
+              { line: 'Линия видимости', desc: 'Отделяет экраны приложения и оператора MyCap от фоновой логики расчёта, журнала ID и АБС банка.' },
+              { line: 'Линия внутреннего взаимодействия', desc: 'Отделяет фоновую обработку MyCap/Банка от поддерживающих систем (KYC 18+, Supabase, эквайринг).' },
+            ].map((item) => (
+              <div key={item.line} className="rounded-2xl bg-paper p-4 ring-1 ring-line">
+                <p className="text-[0.8125rem] font-bold text-accent">{item.line}</p>
+                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-ink-2">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {BLUEPRINT_FAIL_POINTS.map((fp) => (
+              <div key={fp.code} className="rounded-2xl bg-deficit-soft/75 p-4 ring-1 ring-deficit/30">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="num inline-flex items-center rounded-full bg-deficit px-2.5 py-0.5 text-[0.75rem] font-bold text-obsidian">
+                    {fp.code} · Шаг 0{fp.step}
+                  </span>
+                </div>
+                <p className="mt-2 text-[0.9375rem] font-bold text-ink">{fp.title}</p>
+                <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-2">{fp.mitigation}</p>
+              </div>
+            ))}
           </div>
         </div>
       </Reveal>

@@ -56,10 +56,26 @@ export const PRESENTATION_LINKS: Record<string, SceneLinks> = {
   },
   market: {
     layoutVariant: 'data-focus',
-    deepLinks: [{ label: 'Ёмкость рынка', href: '/research#capacity' }, { label: 'Выборка', href: '/research#sample' }],
+    deepLinks: [{ label: 'TAM/SAM/SOM и сезонность', href: '/research#tam-sam-som' }, { label: 'Ёмкость рынка', href: '/research#capacity' }],
+  },
+  'segments-positioning': {
+    layoutVariant: 'data-focus',
+    deepLinks: [{ label: 'Сегменты А/Б и 2D-карта', href: '/research#segments' }, { label: 'Конкуренты', href: '/research#competitors' }],
+  },
+  'service-brand-strategy': {
+    layoutVariant: 'data-focus',
+    deepLinks: [{ label: '4 свойства услуги и стандарты', href: '/marketing#service-nature' }, { label: 'Бренд, Котлер 2×2 и Place', href: '/marketing#branding' }],
   },
   channels: { layoutVariant: 'metric-split', deepLinks: [{ label: 'Каналы продвижения', href: '/marketing#channels' }] },
-  funnel: { layoutVariant: 'data-focus', deepLinks: [{ label: 'Service Blueprint: путь клиента', href: '/marketing#blueprint' }, app] },
+  'campaign-smart': {
+    layoutVariant: 'data-focus',
+    deepLinks: [{ label: 'SMART, ИМК, AIDA и 4 носителя', href: '/marketing#campaign' }, { label: 'Медиакалендарь', href: '/marketing#campaign' }],
+  },
+  'pestel-swot': {
+    layoutVariant: 'data-focus',
+    deepLinks: [{ label: 'SWOT-матрица', href: '/marketing#swot' }, { label: 'PESTEL (6 факторов)', href: '/marketing#pest' }],
+  },
+  funnel: { layoutVariant: 'data-focus', deepLinks: [{ label: 'Service Blueprint + F1–F3', href: '/marketing#blueprint' }, app] },
   partners: {
     layoutVariant: 'comparison-cards',
     deepLinks: [

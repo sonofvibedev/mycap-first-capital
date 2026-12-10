@@ -130,7 +130,9 @@ export interface SwotItem {
 }
 
 export interface PestItem {
-  factor: 'P' | 'E' | 'S' | 'T'
+  factor: 'P' | 'E' | 'S' | 'T' | 'Eco' | 'L'
+  codeLabel?: string
+  impact?: '+' | '−' | '±' | '!'
   title: string
   riskOrDriver: string
   pilotResponse: string
